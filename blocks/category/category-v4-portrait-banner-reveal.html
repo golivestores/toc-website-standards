@@ -1,0 +1,252 @@
+<!-- BLOCK: category-v4-portrait-banner-reveal
+     Section: Category
+     Layout: 4 equal-width portrait banners (4:5 aspect) in a row.
+             Hover slides up a dark overlay with title, description,
+             and bordered CTA button via CSS grid-template-rows transition.
+             Mobile becomes horizontal-scrolling at 75% width.
+     Tags: editorial-bold, interactive, dark-premium
+     Tokens: --color-dark, --color-bg-white, --font-heading, --font-body,
+             --radius-button
+     Requires: (none)
+     Responsive: 4-col with hover reveal at desktop, horizontal scroll at ≤768px -->
+
+<style>
+/* category-v4: portrait-banner-reveal */
+
+.category-v4 {
+  margin-bottom: 48px;
+}
+
+.category-v4__grid {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  overscroll-behavior-x: contain;
+  display: grid;
+  align-items: flex-end;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.category-v4__grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.category-v4__item {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--color-bg-white);
+}
+
+.category-v4__link {
+  color: inherit;
+  text-decoration: none;
+  height: auto;
+  display: block;
+}
+
+.category-v4__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.category-v4__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.category-v4__content {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 0fr);
+  transition: grid-template-rows 0.4s 0.4s ease-in-out;
+  max-height: 100%;
+  box-sizing: border-box;
+}
+
+.category-v4__content::after {
+  content: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: -1;
+  background: var(--color-dark);
+  transform: translateY(100%);
+  transition: transform 0.6s ease-in-out;
+}
+
+.category-v4__item:hover .category-v4__content::after,
+.category-v4__item:focus-within .category-v4__content::after {
+  transform: translateY(0);
+}
+
+.category-v4__item:hover .category-v4__content,
+.category-v4__item:focus-within .category-v4__content {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.category-v4__hidden {
+  overflow: hidden;
+}
+
+.category-v4__title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.category-v4__text {
+  margin-top: 0;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.category-v4__btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+}
+
+@media (max-width: 1200px) {
+  .category-v4__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .category-v4__grid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    grid-template-columns: none;
+    grid-auto-columns: 75%;
+    grid-auto-flow: column;
+    gap: 16px;
+    padding-inline-start: 16px;
+  }
+
+  .category-v4__item {
+    color: var(--color-dark);
+  }
+
+  .category-v4__content {
+    position: relative;
+    padding: 8px 0 0;
+    grid-template-rows: auto minmax(0, 0fr);
+  }
+
+  .category-v4__content::after {
+    display: none;
+  }
+
+  .category-v4__item:hover .category-v4__content,
+  .category-v4__item:focus-within .category-v4__content {
+    grid-template-rows: auto minmax(0, 0fr);
+  }
+}
+</style>
+
+<section class="category-v4">
+  <div class="category-v4__grid">
+
+    <div class="category-v4__item">
+      <a href="{{banner_1_url}}" class="category-v4__link">
+        <div class="category-v4__media">
+          <img src="{{banner_1_image}}" alt="{{banner_1_alt}}" width="480" height="600" loading="lazy">
+        </div>
+        <div class="category-v4__content">
+          <h2 class="category-v4__title">{{banner_1_title}}</h2>
+          <div class="category-v4__hidden">
+            <p class="category-v4__text">{{banner_1_description}}</p>
+            <span class="category-v4__btn">{{banner_1_cta_text}}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="category-v4__item">
+      <a href="{{banner_2_url}}" class="category-v4__link">
+        <div class="category-v4__media">
+          <img src="{{banner_2_image}}" alt="{{banner_2_alt}}" width="480" height="600" loading="lazy">
+        </div>
+        <div class="category-v4__content">
+          <h2 class="category-v4__title">{{banner_2_title}}</h2>
+          <div class="category-v4__hidden">
+            <p class="category-v4__text">{{banner_2_description}}</p>
+            <span class="category-v4__btn">{{banner_2_cta_text}}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="category-v4__item">
+      <a href="{{banner_3_url}}" class="category-v4__link">
+        <div class="category-v4__media">
+          <img src="{{banner_3_image}}" alt="{{banner_3_alt}}" width="480" height="600" loading="lazy">
+        </div>
+        <div class="category-v4__content">
+          <h2 class="category-v4__title">{{banner_3_title}}</h2>
+          <div class="category-v4__hidden">
+            <p class="category-v4__text">{{banner_3_description}}</p>
+            <span class="category-v4__btn">{{banner_3_cta_text}}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="category-v4__item">
+      <a href="{{banner_4_url}}" class="category-v4__link">
+        <div class="category-v4__media">
+          <img src="{{banner_4_image}}" alt="{{banner_4_alt}}" width="480" height="600" loading="lazy">
+        </div>
+        <div class="category-v4__content">
+          <h2 class="category-v4__title">{{banner_4_title}}</h2>
+          <div class="category-v4__hidden">
+            <p class="category-v4__text">{{banner_4_description}}</p>
+            <span class="category-v4__btn">{{banner_4_cta_text}}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>

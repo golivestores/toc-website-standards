@@ -1,0 +1,163 @@
+<!-- BLOCK: nav-v4-floating-pill
+     Section: Nav
+     Layout: Fixed floating pill-shaped nav in top-right corner.
+             CTA button (dark bg, uppercase), cart icon, and
+             hamburger/close toggle. Cream bg, rounded corners,
+             subtle box-shadow.
+     Tags: dark-premium, minimal, interactive
+     Tokens: --color-bg-white, --color-dark, --font-body, --transition-base
+     Requires: (none)
+     Responsive: Pill narrows and repositions at <=1200px; CTA text
+             shrinks, reduced padding at <=768px -->
+
+<style>
+/* nav-v4: floating-pill */
+
+.nav-v4-pill {
+  position: fixed;
+  top: 50px;
+  right: 50px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  background: var(--color-bg-white);
+  border-radius: 15px;
+  padding: 5px 28px 5px 5px;
+  min-height: 60px;
+  width: 25.5rem;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.nav-v4-cta {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 44px;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  border: none;
+  border-radius: 11px;
+  transition: opacity var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-v4-cta:hover {
+  opacity: 0.85;
+}
+
+.nav-v4-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark);
+  transition: opacity var(--transition-base);
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-v4-icon:hover {
+  opacity: 0.5;
+}
+
+.nav-v4-icon svg {
+  width: auto;
+  height: auto;
+}
+
+.nav-v4-cart {
+  margin-left: auto;
+}
+
+.nav-v4-menu-trigger {
+  cursor: pointer;
+}
+
+.nav-v4-menu-trigger .nav-v4-hamburger-icon {
+  display: block;
+}
+
+.nav-v4-menu-trigger .nav-v4-close-icon {
+  display: none;
+}
+
+.nav-v4-menu-trigger.is-open .nav-v4-hamburger-icon {
+  display: none;
+}
+
+.nav-v4-menu-trigger.is-open .nav-v4-close-icon {
+  display: block;
+}
+
+@media (max-width: 1200px) {
+  .nav-v4-pill {
+    top: 30px;
+    right: 30px;
+    width: 22rem;
+    gap: 18px;
+    padding: 5px 22px 5px 5px;
+  }
+
+  .nav-v4-cta {
+    padding: 14px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-v4-pill {
+    top: 16px;
+    right: 16px;
+    width: auto;
+    min-height: 50px;
+    gap: 14px;
+    padding: 4px 18px 4px 4px;
+  }
+
+  .nav-v4-cta {
+    padding: 12px 24px;
+    font-size: 0.7rem;
+  }
+}
+</style>
+
+<nav class="nav-v4-pill" id="nav-v4-miniNav">
+  <a href="{{cta_url}}" class="nav-v4-cta"><span>{{cta_text}}</span></a>
+  <a href="{{cart_url}}" class="nav-v4-icon nav-v4-cart" aria-label="Cart">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="24" viewBox="0 0 24 26">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M0.75 7.75L0.75 17.75C0.75 21.0637 3.4363 23.75 6.75 23.75L16.4274 23.75C19.7411 23.75 22.4274 21.0637 22.4274 17.75L22.4274 7.75L0.75 7.75Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7.8943 11.75L7.8943 5.15C7.8943 2.72 9.8841 0.75 12.3387 0.75C14.7933 0.75 16.7832 2.72 16.7832 5.15L16.7832 11.75"/>
+    </svg>
+  </a>
+  <button class="nav-v4-icon nav-v4-menu-trigger" id="nav-v4-menuTrigger" aria-label="Menu">
+    <svg class="nav-v4-hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="26" height="19" viewBox="0 0 29 21">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-miterlimit="10" d="M0.75 1.197L28.533 1.197"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-miterlimit="10" d="M0.75 10L28.533 10"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-miterlimit="10" d="M0.75 18.803L28.533 18.803"/>
+    </svg>
+    <svg class="nav-v4-close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24">
+      <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+</nav>
+
+<script>
+(function() {
+  'use strict';
+  var trigger = document.getElementById('nav-v4-menuTrigger');
+  if (trigger) {
+    trigger.addEventListener('click', function() {
+      this.classList.toggle('is-open');
+    });
+  }
+})();
+</script>

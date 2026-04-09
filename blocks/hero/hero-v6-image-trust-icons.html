@@ -1,0 +1,263 @@
+<!-- BLOCK: hero-v6-image-trust-icons
+     Section: Hero
+     Layout: Near-full-viewport (90vh) hero with full-bleed background image.
+             Content aligned bottom-left. Badge + h1 + subtitle + trust icon row + CTA.
+     Tags: dark-premium, trust-signal, animated
+     Tokens: --color-bg-white, --color-dark, --color-text-muted, --font-heading,
+             --font-body, --radius-button, --transition-base
+     Requires: (none)
+     Responsive: Full-height at <=768px, trust icons shrink, padding adjusts -->
+
+<style>
+/* hero-v6: image-trust-icons */
+
+@keyframes hero-v6-fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-v6-section {
+  position: relative;
+  height: 90vh;
+  max-height: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 190px 40px 140px;
+  overflow: hidden;
+}
+
+.hero-v6-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-v6-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 18% 95%;
+}
+
+.hero-v6-section > *:not(.hero-v6-bg):not(.hero-v6-logo) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-v6-logo {
+  position: absolute;
+  top: 120px;
+  left: 40px;
+  z-index: 2;
+}
+
+.hero-v6-logo-img {
+  width: 120px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.hero-v6-badge {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: hero-v6-fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-v6-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  max-width: 550px;
+  margin-bottom: 24px;
+  color: var(--color-bg-white);
+  opacity: 0;
+  animation: hero-v6-fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-v6-title em {
+  font-style: normal;
+}
+
+.hero-v6-sub {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 490px;
+  margin-bottom: 32px;
+  font-weight: 400;
+  opacity: 0;
+  animation: hero-v6-fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-v6-trust {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: hero-v6-fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-v6-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  max-width: 90px;
+}
+
+.hero-v6-trust-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-v6-trust-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.hero-v6-trust-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--color-bg-white);
+  line-height: 1.3;
+}
+
+.hero-v6-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--color-bg-white);
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  opacity: 0;
+  animation: hero-v6-fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-v6-cta:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
+}
+
+.hero-v6-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition-base);
+}
+
+.hero-v6-cta:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1200px) {
+  .hero-v6-section {
+    padding: 160px 32px 100px;
+  }
+
+  .hero-v6-title {
+    max-width: 480px;
+  }
+
+  .hero-v6-sub {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v6-section {
+    height: 100vh;
+    max-height: none;
+    padding: 134px 20px 50px;
+  }
+
+  .hero-v6-bg img {
+    object-position: 52% 99%;
+  }
+
+  .hero-v6-logo {
+    top: 80px;
+    left: 20px;
+  }
+
+  .hero-v6-logo-img {
+    width: 90px;
+  }
+
+  .hero-v6-trust {
+    gap: 10px;
+  }
+
+  .hero-v6-trust-item {
+    max-width: 72px;
+  }
+}
+</style>
+
+<section class="hero-v6-section" aria-label="Hero">
+  <div class="hero-v6-bg">
+    <img src="{{image}}" alt="{{alt}}" loading="eager" fetchpriority="high">
+  </div>
+  <a href="{{cta_url}}" class="hero-v6-logo" aria-label="Brand">
+    <img src="{{logo_src}}" alt="{{alt}}" class="hero-v6-logo-img">
+  </a>
+  <p class="hero-v6-badge">{{kicker}}</p>
+  <h1 class="hero-v6-title">{{headline}}</h1>
+  <p class="hero-v6-sub">{{subtitle}}</p>
+  <div class="hero-v6-trust">
+    <div class="hero-v6-trust-item">
+      <div class="hero-v6-trust-icon"><img src="{{trust_1_icon}}" alt="{{trust_1_label}}"></div>
+      <span class="hero-v6-trust-label">{{trust_1_label}}</span>
+    </div>
+    <div class="hero-v6-trust-item">
+      <div class="hero-v6-trust-icon"><img src="{{trust_2_icon}}" alt="{{trust_2_label}}"></div>
+      <span class="hero-v6-trust-label">{{trust_2_label}}</span>
+    </div>
+    <div class="hero-v6-trust-item">
+      <div class="hero-v6-trust-icon"><img src="{{trust_3_icon}}" alt="{{trust_3_label}}"></div>
+      <span class="hero-v6-trust-label">{{trust_3_label}}</span>
+    </div>
+    <div class="hero-v6-trust-item">
+      <div class="hero-v6-trust-icon"><img src="{{trust_4_icon}}" alt="{{trust_4_label}}"></div>
+      <span class="hero-v6-trust-label">{{trust_4_label}}</span>
+    </div>
+  </div>
+  <a href="{{cta_url}}" class="hero-v6-cta">
+    {{cta_text}}
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </a>
+</section>

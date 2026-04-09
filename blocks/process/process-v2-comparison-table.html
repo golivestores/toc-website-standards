@@ -1,0 +1,258 @@
+<!-- BLOCK: process-v2-comparison-table
+     Section: Process / Comparison
+     Layout: Full-width background image with dark overlay, header row
+             (bold text + CTA), full-width comparison table with
+             highlighted brand column
+     Tags: dark-premium, data-driven
+     Tokens: --color-dark, --color-bg-neutral, --color-text-muted,
+             --font-heading, --font-body
+     Requires: (none)
+     Responsive: 1200px stack header, 768px compact table -->
+
+<style>
+  .process-v2-section {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-bg-neutral);
+  }
+
+  .process-v2-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .process-v2-bg img {
+    width: 100%;
+    height: calc(100% + 60px);
+    object-fit: cover;
+  }
+
+  .process-v2-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .process-v2-inner {
+    position: relative;
+    z-index: 1;
+    padding: 78px 0 80px;
+  }
+
+  .process-v2-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 3.125rem;
+    margin-bottom: 2rem;
+  }
+
+  .process-v2-header-text {
+    max-width: 50%;
+    font-family: var(--font-body);
+    font-size: clamp(0.9rem, 1.2vw, 1.125rem);
+    line-height: 1.5;
+    color: var(--color-bg-neutral);
+  }
+
+  .process-v2-header-text strong {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .process-v2-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border: 1px solid var(--color-bg-neutral);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-bg-neutral);
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .process-v2-cta-btn:hover {
+    background: var(--color-bg-neutral);
+    color: var(--color-dark);
+  }
+
+  .process-v2-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .process-v2-table td {
+    padding: 1.5625rem 0.75rem;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--color-bg-neutral);
+    border-right: 1px solid var(--color-text-muted);
+    vertical-align: middle;
+  }
+
+  .process-v2-table td:first-child {
+    width: 39%;
+    text-align: left;
+    padding-left: 3.125rem;
+    font-family: var(--font-body);
+  }
+
+  .process-v2-table td:last-child {
+    border-right: none;
+  }
+
+  .process-v2-table tr + tr td {
+    border-top: 0.0625rem solid var(--color-text-muted);
+  }
+
+  .process-v2-table td.process-v2-highlight {
+    background: var(--color-bg-neutral);
+    color: var(--color-dark);
+  }
+
+  .process-v2-table td img {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .process-v2-table td.process-v2-highlight .process-v2-logo {
+    width: auto;
+    height: 24px;
+    max-width: 140px;
+  }
+
+  .process-v2-table td p {
+    margin: 0;
+    font-size: inherit;
+    font-family: inherit;
+  }
+
+  @media (max-width: 1200px) {
+    .process-v2-header {
+      padding: 0 2rem;
+    }
+
+    .process-v2-header-text {
+      max-width: 60%;
+    }
+
+    .process-v2-table td:first-child {
+      padding-left: 2rem;
+      width: 36%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .process-v2-header {
+      flex-direction: column;
+      padding: 0 20px;
+      gap: 1rem;
+    }
+
+    .process-v2-header-text {
+      max-width: 100%;
+    }
+
+    .process-v2-cta-btn {
+      align-self: flex-start;
+    }
+
+    .process-v2-inner {
+      padding: 50px 0 40px;
+    }
+
+    .process-v2-table td {
+      padding: 0.875rem 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    .process-v2-table td:first-child {
+      padding-left: 1.25rem;
+      width: 35%;
+    }
+
+    .process-v2-table td img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+</style>
+
+<section class="process-v2-section reveal">
+  <div class="process-v2-bg">
+    <img src="{{background_image}}" alt="{{background_image_alt}}" loading="lazy">
+  </div>
+  <div class="process-v2-inner">
+    <div class="process-v2-header">
+      <div class="process-v2-header-text">
+        <strong>{{header_bold_text}}</strong> {{header_body_text}}
+      </div>
+      <a href="{{cta_url}}" class="process-v2-cta-btn">{{cta_label}}</a>
+    </div>
+    <table class="process-v2-table">
+      <tbody>
+        <tr>
+          <td></td>
+          <td class="process-v2-highlight"><img class="process-v2-logo" src="{{brand_logo}}" alt="{{brand_name}}"></td>
+          <td><p>{{competitor_1_name}}</p></td>
+          <td><p>{{competitor_2_name}}</p></td>
+          <td><p>{{competitor_3_name}}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{row_1_label}}</p></td>
+          <td class="process-v2-highlight"><img src="{{icon_check}}" alt="Yes"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+        </tr>
+        <tr>
+          <td><p>{{row_2_label}}</p></td>
+          <td class="process-v2-highlight"><img src="{{icon_check}}" alt="Yes"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+        </tr>
+        <tr>
+          <td><p>{{row_3_label}}</p></td>
+          <td class="process-v2-highlight"><img src="{{icon_check}}" alt="Yes"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+        </tr>
+        <tr>
+          <td><p>{{row_4_label}}</p></td>
+          <td class="process-v2-highlight"><img src="{{icon_check}}" alt="Yes"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+        </tr>
+        <tr>
+          <td><p>{{row_5_label}}</p></td>
+          <td class="process-v2-highlight"><img src="{{icon_check}}" alt="Yes"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+          <td><img src="{{icon_x}}" alt="No"></td>
+          <td><img src="{{icon_partial}}" alt="Partial"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

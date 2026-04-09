@@ -1,0 +1,153 @@
+<!-- BLOCK: announcement-v1-rotating-arrows
+     Section: Announcement Bar
+     Layout: Full-width bar with centered rotating text slider
+             and left/right arrow navigation buttons.
+     Tags: clean-warm interactive animated
+     Tokens: --color-primary, --color-bg-white, --font-body, --transition-base
+     Requires: (none)
+     Responsive: Arrows hidden at <=1200px, auto-advances only;
+             font-size reduced at <=768px -->
+
+<style>
+/* announcement-v1: rotating-arrows */
+
+.announcement-v1-bar {
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  position: relative;
+  z-index: 100;
+  font-family: var(--font-body);
+}
+
+.announcement-v1-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-bg-white);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  z-index: 2;
+  transition: opacity var(--transition-base);
+}
+
+.announcement-v1-arrow:hover {
+  opacity: 0.7;
+}
+
+.announcement-v1-arrow--left {
+  left: 0;
+}
+
+.announcement-v1-arrow--right {
+  right: 0;
+}
+
+.announcement-v1-slider {
+  width: 400px;
+  max-width: 60vw;
+  overflow: hidden;
+  height: 100%;
+  position: relative;
+}
+
+.announcement-v1-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.announcement-v1-slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.announcement-v1-text {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+  .announcement-v1-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .announcement-v1-text {
+    font-size: 10px;
+  }
+
+  .announcement-v1-slider {
+    max-width: 85vw;
+  }
+}
+</style>
+
+<div class="announcement-v1-bar">
+  <button class="announcement-v1-arrow announcement-v1-arrow--left" aria-label="Previous announcement">
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 23 38" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.42774 18.9914L19.419 1.00009L21.4277 3.00879L3.43644 21.0001L1.42774 18.9914Z" fill="currentColor" stroke="currentColor"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M19.4181 36.9834L1.42685 18.9921L3.43555 16.9834L21.4268 34.9747L19.4181 36.9834Z" fill="currentColor" stroke="currentColor"/>
+    </svg>
+  </button>
+  <div class="announcement-v1-slider">
+    <div class="announcement-v1-track">
+      <div class="announcement-v1-slide">
+        <span class="announcement-v1-text"><strong>{{announcement_1_text}}</strong></span>
+      </div>
+      <div class="announcement-v1-slide">
+        <span class="announcement-v1-text"><strong>{{announcement_2_text}}</strong></span>
+      </div>
+    </div>
+  </div>
+  <button class="announcement-v1-arrow announcement-v1-arrow--right" aria-label="Next announcement">
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 23 38" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M21.4258 18.992L3.43448 36.9833L1.42578 34.9746L19.4171 16.9833L21.4258 18.992Z" fill="currentColor" stroke="currentColor"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.43537 1L21.4267 18.9913L19.418 21L1.42667 3.0087L3.43537 1Z" fill="currentColor" stroke="currentColor"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  var track = document.querySelector('.announcement-v1-track');
+  var slides = document.querySelectorAll('.announcement-v1-slide');
+  var leftArrow = document.querySelector('.announcement-v1-arrow--left');
+  var rightArrow = document.querySelector('.announcement-v1-arrow--right');
+  var currentIndex = 0;
+  var autoplayInterval;
+  var INTERVAL = 5000;
+  var total = slides.length;
+
+  function goToSlide(index) {
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    currentIndex = index;
+  }
+  function nextSlide() { goToSlide((currentIndex + 1) % total); }
+  function prevSlide() { goToSlide((currentIndex - 1 + total) % total); }
+  function startAutoplay() { autoplayInterval = setInterval(nextSlide, INTERVAL); }
+  function resetAutoplay() { clearInterval(autoplayInterval); startAutoplay(); }
+
+  rightArrow.addEventListener('click', function() { nextSlide(); resetAutoplay(); });
+  leftArrow.addEventListener('click', function() { prevSlide(); resetAutoplay(); });
+
+  var bar = document.querySelector('.announcement-v1-bar');
+  bar.addEventListener('mouseenter', function() { clearInterval(autoplayInterval); });
+  bar.addEventListener('mouseleave', startAutoplay);
+  startAutoplay();
+})();
+</script>

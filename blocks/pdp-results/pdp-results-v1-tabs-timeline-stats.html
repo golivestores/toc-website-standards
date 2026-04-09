@@ -1,0 +1,309 @@
+<!-- BLOCK: pdp-results-v1-tabs-timeline-stats
+     Section: PDP Results
+     Layout: 2-column split (50/50) — left lifestyle image, right tabbed content panel (timeline + stats)
+     Tags: clean-warm, interactive, data-driven
+     Tokens: --color-primary, --color-dark, --color-bg-neutral, --color-bg-white,
+             --font-heading, --font-body, --radius-card, --transition-base
+     Requires: (none)
+     Responsive: 1200px reduces padding; 768px stacks vertically -->
+
+<style>
+  .pdp-results-v1 {
+    padding: 2.5rem 2.5rem 0;
+    max-width: 1360px;
+    margin: 0 auto;
+    font-family: var(--font-body, sans-serif);
+  }
+
+  .pdp-results-v1__inner {
+    display: flex;
+    gap: 1.5rem;
+    height: 560px;
+  }
+
+  .pdp-results-v1__image {
+    flex: 0 0 calc(50% - 0.75rem);
+    border-radius: var(--radius-card, 16px);
+    overflow: hidden;
+  }
+
+  .pdp-results-v1__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pdp-results-v1__content {
+    flex: 1;
+    background: var(--color-bg-neutral, #f5f0ec);
+    border-radius: var(--radius-card, 16px);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .pdp-results-v1__tabs {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+  }
+
+  .pdp-results-v1__tab {
+    background: none;
+    border: none;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.35);
+    padding: 0 0 0.75rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color var(--transition-base, 0.2s), border-color var(--transition-base, 0.2s);
+    cursor: pointer;
+  }
+
+  .pdp-results-v1__tab.active {
+    color: var(--color-dark, #1e1814);
+    border-bottom-color: var(--color-dark, #1e1814);
+  }
+
+  .pdp-results-v1__panel {
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .pdp-results-v1__panel.active {
+    display: flex;
+  }
+
+  /* Timeline tab */
+  .pdp-results-v1__month-label {
+    display: inline-block;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-primary, #e8638b);
+    background: rgba(0,0,0,0.05);
+    padding: 0.25rem 0.625rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .pdp-results-v1__month p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-dark, #1e1814);
+    margin: 0;
+  }
+
+  /* Results / Stats tab */
+  .pdp-results-v1__results-intro {
+    font-family: var(--font-heading, serif);
+    font-size: 1.875rem;
+    color: var(--color-dark, #1e1814);
+    margin: 0;
+  }
+
+  .pdp-results-v1__result {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .pdp-results-v1__result-stat {
+    font-family: var(--font-heading, serif);
+    font-size: 3rem;
+    color: var(--color-dark, #1e1814);
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .pdp-results-v1__result p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-dark, #1e1814);
+    margin: 0;
+  }
+
+  .pdp-results-v1__disclaimer {
+    font-size: 0.6875rem;
+    color: rgba(0,0,0,0.4);
+    margin: 0;
+  }
+
+  .pdp-results-v1__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    background: none;
+    border: 1px solid var(--color-dark, #1e1814);
+    border-radius: 50px;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-dark, #1e1814);
+    cursor: pointer;
+    align-self: flex-start;
+    text-decoration: none;
+    transition: background var(--transition-base, 0.2s), color var(--transition-base, 0.2s);
+  }
+
+  .pdp-results-v1__cta:hover {
+    background: var(--color-dark, #1e1814);
+    color: var(--color-bg-white, #fff);
+  }
+
+  .pdp-results-v1__cta svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* 1200px */
+  @media (max-width: 1200px) {
+    .pdp-results-v1 {
+      padding: 1.875rem 1.875rem 0;
+    }
+    .pdp-results-v1__content {
+      padding: 2.25rem 1.875rem;
+    }
+  }
+
+  /* 768px */
+  @media (max-width: 768px) {
+    .pdp-results-v1 {
+      padding: 1.25rem 1.25rem 0;
+    }
+    .pdp-results-v1__inner {
+      flex-direction: column;
+      gap: 1rem;
+      height: auto;
+    }
+    .pdp-results-v1__image {
+      flex: 0 0 auto;
+      max-height: 360px;
+    }
+    .pdp-results-v1__content {
+      padding: 2rem 1.25rem;
+    }
+    .pdp-results-v1__result-stat {
+      font-size: 2.25rem;
+      min-width: 90px;
+    }
+  }
+</style>
+
+<section class="pdp-results-v1">
+  <div class="pdp-results-v1__inner">
+    <div class="pdp-results-v1__image">
+      <img src="{{lifestyle_image}}" alt="{{lifestyle_alt}}" loading="lazy">
+    </div>
+    <div class="pdp-results-v1__content">
+      <div class="pdp-results-v1__tabs">
+        <button class="pdp-results-v1__tab active" data-pdp-results-v1-tab="expect">{{tab_1_label}}</button>
+        <button class="pdp-results-v1__tab" data-pdp-results-v1-tab="results">{{tab_2_label}}</button>
+      </div>
+
+      <!-- Timeline panel -->
+      <div class="pdp-results-v1__panel active" id="pdp-results-v1-panel-expect">
+        <div class="pdp-results-v1__month">
+          <span class="pdp-results-v1__month-label">{{month_1_label}}</span>
+          <p>{{month_1_text}}</p>
+        </div>
+        <div class="pdp-results-v1__month">
+          <span class="pdp-results-v1__month-label">{{month_2_label}}</span>
+          <p>{{month_2_text}}</p>
+        </div>
+        <div class="pdp-results-v1__month">
+          <span class="pdp-results-v1__month-label">{{month_3_label}}</span>
+          <p>{{month_3_text}}</p>
+        </div>
+      </div>
+
+      <!-- Stats / Results panel -->
+      <div class="pdp-results-v1__panel" id="pdp-results-v1-panel-results">
+        <p class="pdp-results-v1__results-intro">{{results_intro}}</p>
+        <div class="pdp-results-v1__result">
+          <span class="pdp-results-v1__result-stat" data-pdp-results-v1-target="{{stat_1_value}}">0%</span>
+          <p>{{stat_1_text}}</p>
+        </div>
+        <div class="pdp-results-v1__result">
+          <span class="pdp-results-v1__result-stat" data-pdp-results-v1-target="{{stat_2_value}}">0%</span>
+          <p>{{stat_2_text}}</p>
+        </div>
+        <div class="pdp-results-v1__result">
+          <span class="pdp-results-v1__result-stat" data-pdp-results-v1-target="{{stat_3_value}}">0%</span>
+          <p>{{stat_3_text}}</p>
+        </div>
+        <p class="pdp-results-v1__disclaimer">{{disclaimer}}</p>
+      </div>
+
+      <a href="{{cta_url}}" class="pdp-results-v1__cta">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        {{cta_text}}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    'use strict';
+    var root = document.querySelector('.pdp-results-v1');
+    if (!root) return;
+
+    var tabs = root.querySelectorAll('.pdp-results-v1__tab');
+    var panels = root.querySelectorAll('.pdp-results-v1__panel');
+    if (tabs.length === 0) return;
+
+    function animateCountUp(stat) {
+      var target = parseInt(stat.getAttribute('data-pdp-results-v1-target'), 10);
+      if (!target || isNaN(target)) return;
+      var current = 0;
+      var duration = 1200;
+      var step = Math.max(Math.ceil(duration / target), 1);
+      stat.textContent = '0%';
+      var timer = setInterval(function () {
+        current++;
+        stat.textContent = current + '%';
+        if (current >= target) clearInterval(timer);
+      }, step);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+
+        var panelId = 'pdp-results-v1-panel-' + tab.getAttribute('data-pdp-results-v1-tab');
+        panels.forEach(function (p) { p.classList.remove('active'); });
+        var target = document.getElementById(panelId);
+        if (target) target.classList.add('active');
+
+        if (tab.getAttribute('data-pdp-results-v1-tab') === 'results') {
+          var stats = root.querySelectorAll('#pdp-results-v1-panel-results .pdp-results-v1__result-stat');
+          stats.forEach(function (stat) { animateCountUp(stat); });
+        }
+      });
+    });
+  })();
+</script>

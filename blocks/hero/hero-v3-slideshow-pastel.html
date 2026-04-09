@@ -1,0 +1,543 @@
+<!-- BLOCK: hero-v3-slideshow-pastel
+     Section: Hero
+     Layout: Full-viewport (90vh) slideshow with absolute-positioned content
+             per slide (left/right/center). Custom circular cursor follows
+             mouse with left/right arrows. Progress bars + play/pause at bottom.
+     Tags: interactive, animated, editorial-bold
+     Tokens: --color-text-primary, --color-bg-white, --color-dark-lighter,
+             --color-text-secondary, --color-primary-rgb
+     Requires: (none)
+     Responsive: cursor hidden + reduced heights at 768px -->
+
+<style>
+/* hero-v3: slideshow-pastel */
+
+.hero-v3-banner {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 500px;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+}
+
+.hero-v3-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-v3-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateX(0);
+}
+
+.hero-v3-slide.hero-v3-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.hero-v3-slide.hero-v3-exit {
+  opacity: 0;
+  visibility: visible;
+  z-index: 1;
+  transform: translateX(-30%);
+}
+
+.hero-v3-slide.hero-v3-enter {
+  opacity: 0;
+  visibility: visible;
+  z-index: 2;
+  transform: translateX(100%);
+}
+
+.hero-v3-slide.hero-v3-enter.hero-v3-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hero-v3-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-v3-content {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-primary);
+  z-index: 2;
+  max-width: 500px;
+}
+
+.hero-v3-content.hero-v3-content-right {
+  right: 8%;
+  text-align: right;
+}
+
+.hero-v3-content.hero-v3-content-left {
+  left: 8%;
+  text-align: left;
+}
+
+.hero-v3-content.hero-v3-content-center {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hero-v3-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-v3-title {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-v3-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+
+.hero-v3-cta {
+  display: inline-block;
+  padding: 14px 44px;
+  background: var(--color-text-primary);
+  color: var(--color-bg-white);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.hero-v3-cta:hover {
+  background: var(--color-dark-lighter);
+  color: var(--color-bg-white);
+}
+
+/* Custom cursor */
+.hero-v3-cursor {
+  position: fixed;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(var(--color-primary-rgb), 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  color: var(--color-text-secondary);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hero-v3-cursor.hero-v3-cursor-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-v3-cursor-arrow {
+  display: none;
+}
+
+.hero-v3-cursor-arrow.hero-v3-cursor-arrow-active {
+  display: block;
+}
+
+/* Progress bars */
+.hero-v3-progress {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.hero-v3-progress-bar {
+  width: 50px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 1px;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.hero-v3-progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--color-bg-white);
+  border-radius: 1px;
+}
+
+.hero-v3-progress-bar.hero-v3-progress-active span {
+  animation: hero-v3-progressFill 5s linear forwards;
+}
+
+@keyframes hero-v3-progressFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Play/pause button */
+.hero-v3-playpause {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+  z-index: 10;
+  transition: background 0.3s, border-color 0.3s;
+  outline: none;
+  padding: 0;
+}
+
+.hero-v3-playpause:hover {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 1200px) {
+  .hero-v3-banner {
+    height: 80vh;
+  }
+
+  .hero-v3-title {
+    font-size: 42px;
+  }
+
+  .hero-v3-content {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v3-banner {
+    height: 70vh;
+    min-height: 400px;
+    cursor: auto;
+  }
+
+  .hero-v3-cursor {
+    display: none !important;
+  }
+
+  .hero-v3-title {
+    font-size: 32px;
+  }
+
+  .hero-v3-desc {
+    font-size: 13px;
+  }
+
+  .hero-v3-content {
+    max-width: 280px;
+  }
+
+  .hero-v3-content.hero-v3-content-right {
+    right: 5%;
+  }
+
+  .hero-v3-content.hero-v3-content-left {
+    left: 5%;
+  }
+
+  .hero-v3-cta {
+    padding: 12px 30px;
+    font-size: 11px;
+  }
+
+  .hero-v3-playpause {
+    width: 34px;
+    height: 34px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .hero-v3-progress {
+    bottom: 20px;
+  }
+
+  .hero-v3-progress-bar {
+    width: 36px;
+  }
+}
+</style>
+
+<section class="hero-v3-banner" id="heroV3Banner">
+  <div class="hero-v3-slides">
+    <!-- Slide 1 -->
+    <div class="hero-v3-slide hero-v3-active" data-index="0">
+      <div class="hero-v3-bg" style="background-image: url('{{slide_1_image}}')"></div>
+      <div class="hero-v3-content hero-v3-content-left">
+        <span class="hero-v3-label">{{slide_1_label}}</span>
+        <h2 class="hero-v3-title">{{slide_1_title}}</h2>
+        <p class="hero-v3-desc">{{slide_1_description}}</p>
+        <a href="{{slide_1_cta_url}}" class="hero-v3-cta">{{slide_1_cta_text}}</a>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-v3-slide" data-index="1">
+      <div class="hero-v3-bg" style="background-image: url('{{slide_2_image}}')"></div>
+      <div class="hero-v3-content hero-v3-content-right">
+        <span class="hero-v3-label">{{slide_2_label}}</span>
+        <h2 class="hero-v3-title">{{slide_2_title}}</h2>
+        <p class="hero-v3-desc">{{slide_2_description}}</p>
+        <a href="{{slide_2_cta_url}}" class="hero-v3-cta">{{slide_2_cta_text}}</a>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-v3-slide" data-index="2">
+      <div class="hero-v3-bg" style="background-image: url('{{slide_3_image}}')"></div>
+      <div class="hero-v3-content hero-v3-content-center">
+        <span class="hero-v3-label">{{slide_3_label}}</span>
+        <h2 class="hero-v3-title">{{slide_3_title}}</h2>
+        <p class="hero-v3-desc">{{slide_3_description}}</p>
+        <a href="{{slide_3_cta_url}}" class="hero-v3-cta">{{slide_3_cta_text}}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="hero-v3-cursor" id="heroV3Cursor">
+    <svg class="hero-v3-cursor-arrow hero-v3-cursor-arrow-left" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <svg class="hero-v3-cursor-arrow hero-v3-cursor-arrow-right" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+
+  <!-- Progress bars -->
+  <div class="hero-v3-progress">
+    <button class="hero-v3-progress-bar hero-v3-progress-active" data-index="0"><span></span></button>
+    <button class="hero-v3-progress-bar" data-index="1"><span></span></button>
+    <button class="hero-v3-progress-bar" data-index="2"><span></span></button>
+  </div>
+
+  <!-- Play/pause -->
+  <button class="hero-v3-playpause" id="heroV3PlayPause" title="Pause">
+    <svg class="hero-v3-icon-pause" viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="3" width="4" height="18" fill="white"/><rect x="15" y="3" width="4" height="18" fill="white"/></svg>
+    <svg class="hero-v3-icon-play" viewBox="0 0 24 24" width="14" height="14" style="display:none;"><polygon points="6,3 20,12 6,21" fill="white"/></svg>
+  </button>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var banner = document.getElementById('heroV3Banner');
+  if (!banner) return;
+
+  var cursor = document.getElementById('heroV3Cursor');
+  var playPauseBtn = document.getElementById('heroV3PlayPause');
+  var slides = banner.querySelectorAll('.hero-v3-slide');
+  var progressBars = banner.querySelectorAll('.hero-v3-progress-bar');
+  var arrowLeft = cursor.querySelector('.hero-v3-cursor-arrow-left');
+  var arrowRight = cursor.querySelector('.hero-v3-cursor-arrow-right');
+  var iconPause = playPauseBtn.querySelector('.hero-v3-icon-pause');
+  var iconPlay = playPauseBtn.querySelector('.hero-v3-icon-play');
+
+  var currentIndex = 0;
+  var isPlaying = true;
+  var autoplayInterval = null;
+  var autoplayDelay = 5000;
+
+  // Cursor tracking
+  var cursorX = 0;
+  var cursorY = 0;
+  var targetX = 0;
+  var targetY = 0;
+  var easeFactor = 0.14;
+  var animFrameId = null;
+
+  function updateCursorPosition() {
+    cursorX += (targetX - cursorX) * easeFactor;
+    cursorY += (targetY - cursorY) * easeFactor;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    animFrameId = requestAnimationFrame(updateCursorPosition);
+  }
+
+  banner.addEventListener('mouseenter', function() {
+    cursor.classList.add('hero-v3-cursor-visible');
+    animFrameId = requestAnimationFrame(updateCursorPosition);
+  });
+
+  banner.addEventListener('mouseleave', function() {
+    cursor.classList.remove('hero-v3-cursor-visible');
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+  });
+
+  banner.addEventListener('mousemove', function(e) {
+    targetX = e.clientX;
+    targetY = e.clientY;
+
+    var rect = banner.getBoundingClientRect();
+    var midX = rect.left + rect.width / 2;
+
+    if (e.clientX < midX) {
+      arrowLeft.classList.add('hero-v3-cursor-arrow-active');
+      arrowRight.classList.remove('hero-v3-cursor-arrow-active');
+    } else {
+      arrowRight.classList.add('hero-v3-cursor-arrow-active');
+      arrowLeft.classList.remove('hero-v3-cursor-arrow-active');
+    }
+  });
+
+  // Slide navigation
+  function goToSlide(index) {
+    if (index === currentIndex) return;
+
+    slides[currentIndex].classList.remove('hero-v3-active');
+    slides[currentIndex].classList.add('hero-v3-exit');
+
+    slides[index].classList.add('hero-v3-enter');
+
+    // Force reflow
+    void slides[index].offsetWidth;
+
+    slides[index].classList.add('hero-v3-active');
+
+    setTimeout(function() {
+      slides.forEach(function(slide) {
+        slide.classList.remove('hero-v3-exit', 'hero-v3-enter');
+      });
+    }, 800);
+
+    // Update progress bars
+    progressBars.forEach(function(bar) {
+      bar.classList.remove('hero-v3-progress-active');
+      bar.querySelector('span').style.width = '0';
+    });
+
+    currentIndex = index;
+    progressBars[currentIndex].classList.add('hero-v3-progress-active');
+  }
+
+  function nextSlide() {
+    goToSlide((currentIndex + 1) % slides.length);
+  }
+
+  function prevSlide() {
+    goToSlide((currentIndex - 1 + slides.length) % slides.length);
+  }
+
+  // Click navigation
+  banner.addEventListener('click', function(e) {
+    // Ignore clicks on play/pause and progress bars
+    if (e.target.closest('.hero-v3-playpause') || e.target.closest('.hero-v3-progress-bar')) return;
+
+    var rect = banner.getBoundingClientRect();
+    var midX = rect.left + rect.width / 2;
+
+    if (e.clientX < midX) {
+      prevSlide();
+    } else {
+      nextSlide();
+    }
+
+    resetAutoplay();
+  });
+
+  // Progress bar click
+  progressBars.forEach(function(bar) {
+    bar.addEventListener('click', function() {
+      var index = parseInt(this.getAttribute('data-index'), 10);
+      goToSlide(index);
+      resetAutoplay();
+    });
+  });
+
+  // Autoplay
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayInterval = setInterval(nextSlide, autoplayDelay);
+  }
+
+  function stopAutoplay() {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+      autoplayInterval = null;
+    }
+  }
+
+  function resetAutoplay() {
+    if (isPlaying) {
+      startAutoplay();
+    }
+  }
+
+  // Play/pause toggle
+  playPauseBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    isPlaying = !isPlaying;
+
+    if (isPlaying) {
+      iconPause.style.display = '';
+      iconPlay.style.display = 'none';
+      playPauseBtn.title = 'Pause';
+
+      // Restart progress animation
+      progressBars[currentIndex].classList.remove('hero-v3-progress-active');
+      void progressBars[currentIndex].offsetWidth;
+      progressBars[currentIndex].classList.add('hero-v3-progress-active');
+
+      startAutoplay();
+    } else {
+      iconPause.style.display = 'none';
+      iconPlay.style.display = '';
+      playPauseBtn.title = 'Play';
+
+      // Pause progress animation
+      var activeBar = progressBars[currentIndex].querySelector('span');
+      var computedWidth = getComputedStyle(activeBar).width;
+      activeBar.style.width = computedWidth;
+      progressBars[currentIndex].classList.remove('hero-v3-progress-active');
+
+      stopAutoplay();
+    }
+  });
+
+  // Initialize autoplay
+  startAutoplay();
+})();
+</script>

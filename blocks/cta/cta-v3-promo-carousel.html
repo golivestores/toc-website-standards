@@ -1,0 +1,416 @@
+<!-- BLOCK: cta-v3-promo-carousel
+     Section: CTA / Promo
+     Layout: Expanding slide carousel with split text/image panels,
+             infinite loop, auto-advance, dot pagination
+     Tags: editorial-bold, interactive, animated
+     Tokens: --color-text-primary, --color-dark, --color-dark-lighter,
+             --color-dark-card, --color-bg-white, --color-text-muted,
+             --font-heading, --font-body, --transition-base
+     Requires: (none)
+     Responsive: 1200px (adjust active/inactive widths),
+                 768px (active 58% inactive 32%, reduce heights/padding) -->
+
+<style>
+  .cta-v3 {
+    background: var(--color-bg-white);
+    padding: 50px 0 44px;
+    position: relative;
+    user-select: none;
+  }
+  .cta-v3-viewport {
+    overflow: hidden;
+    margin: 0 24px 26px;
+  }
+  .cta-v3-track {
+    display: flex;
+    gap: 12px;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .cta-v3-slide {
+    flex: 0 0 auto;
+    height: 480px;
+    overflow: hidden;
+    cursor: pointer;
+    color: var(--color-bg-white);
+    text-decoration: none;
+    display: block;
+    position: relative;
+    transition: width 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .cta-v3-slide-text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 42%;
+    padding: 24px 22px;
+    transition: left 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                top 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                width 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                height 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                padding 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .cta-v3-slide.is-active .cta-v3-slide-text {
+    width: 50%;
+    height: 100%;
+    justify-content: center;
+    padding: 40px 44px;
+  }
+  .cta-v3-slide-img {
+    position: absolute;
+    overflow: hidden;
+    left: 0;
+    top: 42%;
+    width: 100%;
+    height: 58%;
+    transition: left 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.12s,
+                top 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.12s,
+                width 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.12s,
+                height 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.12s;
+  }
+  .cta-v3-slide.is-active .cta-v3-slide-img {
+    left: 50%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transition-delay: 0s;
+  }
+  .cta-v3-slide-img-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+  }
+  .cta-v3-slide:hover .cta-v3-slide-img-bg {
+    transform: scale(1.03);
+  }
+  .cta-v3-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .cta-v3-title {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .cta-v3-slide.is-active .cta-v3-title {
+    font-size: 32px;
+  }
+  .cta-v3-desc {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    opacity: 0.9;
+  }
+  .cta-v3-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid var(--color-bg-white);
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    width: fit-content;
+    transition: var(--transition-base);
+    text-transform: uppercase;
+    color: var(--color-bg-white);
+    background: transparent;
+  }
+  .cta-v3-btn:hover {
+    background: var(--color-bg-white);
+    color: var(--color-text-primary);
+  }
+  .cta-v3-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .cta-v3-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: color 0.3s;
+    font-size: 16px;
+  }
+  .cta-v3-arrow:hover {
+    color: var(--color-dark);
+  }
+  .cta-v3-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .cta-v3-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s;
+  }
+  .cta-v3-dot.is-active {
+    background: var(--color-text-primary);
+  }
+
+  @media (max-width: 1200px) {
+    .cta-v3-viewport {
+      margin: 0 16px 26px;
+    }
+    .cta-v3-slide {
+      height: 420px;
+    }
+    .cta-v3-slide.is-active .cta-v3-slide-text {
+      padding: 30px 32px;
+    }
+    .cta-v3-slide.is-active .cta-v3-title {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cta-v3-viewport {
+      margin: 0 12px 20px;
+    }
+    .cta-v3-slide {
+      height: 380px;
+    }
+    .cta-v3-title {
+      font-size: 22px;
+    }
+    .cta-v3-slide.is-active .cta-v3-title {
+      font-size: 24px;
+    }
+    .cta-v3-slide.is-active .cta-v3-slide-text {
+      padding: 24px 22px;
+    }
+  }
+</style>
+
+<section class="cta-v3">
+  <div class="cta-v3-viewport">
+    <div class="cta-v3-track" data-slides='[
+      {
+        "label": "{{slide_1_label}}",
+        "title": "{{slide_1_title}}",
+        "desc": "{{slide_1_desc}}",
+        "btn": "{{slide_1_btn_text}}",
+        "btnUrl": "{{slide_1_btn_url}}",
+        "imgSrc": "{{slide_1_image_src}}",
+        "textBg": "dark"
+      },
+      {
+        "label": "{{slide_2_label}}",
+        "title": "{{slide_2_title}}",
+        "desc": "{{slide_2_desc}}",
+        "btn": "{{slide_2_btn_text}}",
+        "btnUrl": "{{slide_2_btn_url}}",
+        "imgSrc": "{{slide_2_image_src}}",
+        "textBg": "dark-lighter"
+      },
+      {
+        "label": "{{slide_3_label}}",
+        "title": "{{slide_3_title}}",
+        "desc": "{{slide_3_desc}}",
+        "btn": "{{slide_3_btn_text}}",
+        "btnUrl": "{{slide_3_btn_url}}",
+        "imgSrc": "{{slide_3_image_src}}",
+        "textBg": "dark-card"
+      },
+      {
+        "label": "{{slide_4_label}}",
+        "title": "{{slide_4_title}}",
+        "desc": "{{slide_4_desc}}",
+        "btn": "{{slide_4_btn_text}}",
+        "btnUrl": "{{slide_4_btn_url}}",
+        "imgSrc": "{{slide_4_image_src}}",
+        "textBg": "dark"
+      }
+    ]'></div>
+  </div>
+  <div class="cta-v3-nav">
+    <button class="cta-v3-arrow cta-v3-prev" aria-label="Previous promo">&larr;</button>
+    <div class="cta-v3-dots"></div>
+    <button class="cta-v3-arrow cta-v3-next" aria-label="Next promo">&rarr;</button>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+
+    var track = document.querySelector('.cta-v3-track');
+    if (!track) return;
+
+    var BG_MAP = {
+      'dark': 'var(--color-dark)',
+      'dark-lighter': 'var(--color-dark-lighter)',
+      'dark-card': 'var(--color-dark-card)'
+    };
+
+    var data = [];
+    try {
+      data = JSON.parse(track.getAttribute('data-slides') || '[]');
+    } catch (e) {
+      return;
+    }
+    if (!data.length) return;
+
+    var setSize = data.length;
+    var displayIdx = setSize;
+    var gap = 12;
+    var autoTimer = null;
+    var autoDelay = 5000;
+    var jumping = false;
+    var slideEls = [];
+
+    var section = track.closest('.cta-v3');
+    var dotsWrap = section.querySelector('.cta-v3-dots');
+    var prevBtn = section.querySelector('.cta-v3-prev');
+    var nextBtn = section.querySelector('.cta-v3-next');
+
+    function getWidths() {
+      var cw = track.parentElement.offsetWidth;
+      var w = window.innerWidth;
+      if (w <= 768) {
+        return { active: cw, inactive: cw, container: cw };
+      }
+      if (w <= 1200) {
+        return { active: Math.round(cw * 0.58), inactive: Math.round(cw * 0.32), container: cw };
+      }
+      return { active: Math.round(cw * 0.55), inactive: Math.round(cw * 0.195), container: cw };
+    }
+
+    function render() {
+      var tripled = data.concat(data, data);
+      track.innerHTML = tripled.map(function(c, i) {
+        var bg = BG_MAP[c.textBg] || 'var(--color-dark)';
+        return '<a href="' + (c.btnUrl || '#') + '" class="cta-v3-slide" data-display="' + i + '" data-real="' + (i % setSize) + '">' +
+          '<div class="cta-v3-slide-text" style="background:' + bg + '">' +
+            (c.label ? '<span class="cta-v3-label">' + c.label + '</span>' : '') +
+            '<h3 class="cta-v3-title">' + c.title + '</h3>' +
+            '<p class="cta-v3-desc">' + c.desc + '</p>' +
+            '<span class="cta-v3-btn">' + c.btn + '</span>' +
+          '</div>' +
+          '<div class="cta-v3-slide-img"><div class="cta-v3-slide-img-bg" style="background:url(\'' + c.imgSrc + '\') center/cover no-repeat"></div></div>' +
+        '</a>';
+      }).join('');
+      slideEls = Array.prototype.slice.call(track.querySelectorAll('.cta-v3-slide'));
+      markActive();
+    }
+
+    function markActive() {
+      slideEls.forEach(function(el, i) {
+        el.classList.toggle('is-active', i === displayIdx);
+      });
+    }
+
+    function updateLayout(animate) {
+      var w = getWidths();
+      if (!animate) {
+        track.style.transition = 'none';
+        slideEls.forEach(function(el) { el.style.transition = 'none'; });
+      }
+      slideEls.forEach(function(el, i) {
+        el.style.width = (i === displayIdx ? w.active : w.inactive) + 'px';
+      });
+      var offset = displayIdx * (w.inactive + gap);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+      if (!animate) {
+        void track.offsetHeight;
+        track.style.removeProperty('transition');
+        slideEls.forEach(function(el) { el.style.removeProperty('transition'); });
+      }
+    }
+
+    function updateDots(realIdx) {
+      var dots = dotsWrap.querySelectorAll('.cta-v3-dot');
+      dots.forEach(function(d, i) {
+        d.classList.toggle('is-active', i === realIdx);
+      });
+    }
+
+    function goTo(direction) {
+      if (jumping) return;
+      displayIdx += direction;
+      markActive();
+      updateLayout(true);
+      var realIdx = ((displayIdx % setSize) + setSize) % setSize;
+      updateDots(realIdx);
+      resetAuto();
+      var lo = setSize;
+      var hi = setSize * 2 - 1;
+      if (displayIdx < lo || displayIdx > hi) {
+        jumping = true;
+        setTimeout(function() {
+          displayIdx = lo + realIdx;
+          markActive();
+          updateLayout(false);
+          jumping = false;
+        }, 750);
+      }
+    }
+
+    function goToReal(realIdx) {
+      if (jumping) return;
+      displayIdx = setSize + realIdx;
+      markActive();
+      updateLayout(true);
+      updateDots(realIdx);
+      resetAuto();
+    }
+
+    function renderDots() {
+      dotsWrap.innerHTML = '';
+      for (var i = 0; i < setSize; i++) {
+        var dot = document.createElement('button');
+        dot.className = 'cta-v3-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.setAttribute('data-idx', i);
+        dot.addEventListener('click', function() {
+          goToReal(parseInt(this.getAttribute('data-idx'), 10));
+        });
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function startAuto() {
+      autoTimer = setInterval(function() { goTo(1); }, autoDelay);
+    }
+
+    function resetAuto() {
+      clearInterval(autoTimer);
+      startAuto();
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function() { goTo(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { goTo(1); });
+
+    render();
+    renderDots();
+    updateLayout(false);
+    startAuto();
+
+    window.addEventListener('resize', function() { updateLayout(false); });
+  })();
+</script>

@@ -1,0 +1,396 @@
+<!-- BLOCK: hero-v4-slideshow-dark-gradient
+     Section: Hero
+     Layout: Full-width image carousel with dark gradient overlay.
+             Radial accent glow at bottom. Centered content (title +
+             subtitle + shimmer CTA). Arrow nav + dot indicators with
+             fill animation. Auto-advance 5s.
+     Tags: dark-premium, animated, conversion
+     Tokens: --color-accent, --color-accent-rgb, --color-text-primary,
+             --color-bg-white, --font-heading
+     Requires: (none)
+     Responsive: 21/9 aspect on desktop, 16/9 on mobile; nav/dots scale down at 768px -->
+
+<style>
+/* hero-v4: slideshow-dark-gradient */
+
+.hero-v4-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-v4-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center bottom, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-v4-carousel {
+  display: flex;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-v4-slide {
+  min-width: 100%;
+  position: relative;
+  aspect-ratio: 21/9;
+}
+
+.hero-v4-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.2) contrast(1.1);
+}
+
+.hero-v4-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 50%, rgba(0, 0, 0, 0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 20px 60px;
+}
+
+.hero-v4-title {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--color-bg-white);
+  animation: hero-v4-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  margin: 0;
+}
+
+@keyframes hero-v4-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    filter: blur(10px);
+  }
+}
+
+.hero-v4-subtitle {
+  font-size: clamp(14px, 2vw, 18px);
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  animation: hero-v4-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero-v4-cta {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 16px 40px;
+  background: var(--color-accent);
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: hero-v4-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-v4-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-v4-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-v4-cta:hover {
+  color: var(--color-text-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(var(--color-accent-rgb), 0.4);
+}
+
+.hero-v4-cta:hover::before {
+  transform: translateX(0);
+}
+
+/* Arrow navigation */
+.hero-v4-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-white);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-v4-nav:hover {
+  background: rgba(var(--color-accent-rgb), 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 30px rgba(var(--color-accent-rgb), 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.hero-v4-nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+.hero-v4-prev {
+  left: 20px;
+}
+
+.hero-v4-next {
+  right: 20px;
+}
+
+/* Dot indicators */
+.hero-v4-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.hero-v4-dot {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.15);
+  border: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-v4-dot::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform: translateX(-101%);
+  transition: transform 5s linear;
+}
+
+.hero-v4-dot.hero-v4-dot-active {
+  background: rgba(var(--color-accent-rgb), 0.3);
+}
+
+.hero-v4-dot.hero-v4-dot-active::before {
+  transform: translateX(0);
+}
+
+.hero-v4-dot:hover {
+  background: rgba(var(--color-accent-rgb), 0.4);
+}
+
+@media (max-width: 1200px) {
+  .hero-v4-nav {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero-v4-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v4-slide {
+    aspect-ratio: 16/9;
+  }
+
+  .hero-v4-overlay {
+    padding: 30px 16px 50px;
+  }
+
+  .hero-v4-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-v4-prev {
+    left: 12px;
+  }
+
+  .hero-v4-next {
+    right: 12px;
+  }
+
+  .hero-v4-nav svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-v4-dots {
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .hero-v4-dot {
+    width: 28px;
+    height: 3px;
+  }
+
+  .hero-v4-cta {
+    padding: 14px 32px;
+    font-size: 11px;
+  }
+}
+</style>
+
+<section class="hero-v4-section">
+  <div class="hero-v4-carousel" id="heroV4Carousel">
+    <!-- Slide 1 -->
+    <div class="hero-v4-slide">
+      <img src="{{slide_1_image}}" alt="{{slide_1_alt}}">
+      <div class="hero-v4-overlay">
+        <h1 class="hero-v4-title">{{slide_1_title}}</h1>
+        <p class="hero-v4-subtitle">{{slide_1_subtitle}}</p>
+        <a href="{{slide_1_cta_url}}" class="hero-v4-cta"><span>{{slide_1_cta_text}}</span></a>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-v4-slide">
+      <img src="{{slide_2_image}}" alt="{{slide_2_alt}}">
+      <div class="hero-v4-overlay">
+        <h1 class="hero-v4-title">{{slide_2_title}}</h1>
+        <p class="hero-v4-subtitle">{{slide_2_subtitle}}</p>
+        <a href="{{slide_2_cta_url}}" class="hero-v4-cta"><span>{{slide_2_cta_text}}</span></a>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-v4-slide">
+      <img src="{{slide_3_image}}" alt="{{slide_3_alt}}">
+      <div class="hero-v4-overlay">
+        <h1 class="hero-v4-title">{{slide_3_title}}</h1>
+        <p class="hero-v4-subtitle">{{slide_3_subtitle}}</p>
+        <a href="{{slide_3_cta_url}}" class="hero-v4-cta"><span>{{slide_3_cta_text}}</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow navigation -->
+  <button class="hero-v4-nav hero-v4-prev" id="heroV4Prev">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-v4-nav hero-v4-next" id="heroV4Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- Dot indicators -->
+  <div class="hero-v4-dots" id="heroV4Dots"></div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var carousel = document.getElementById('heroV4Carousel');
+  var prevBtn = document.getElementById('heroV4Prev');
+  var nextBtn = document.getElementById('heroV4Next');
+  var dotsContainer = document.getElementById('heroV4Dots');
+
+  if (!carousel || !prevBtn || !nextBtn || !dotsContainer) return;
+
+  var slides = carousel.querySelectorAll('.hero-v4-slide');
+  var currentSlide = 0;
+  var slideInterval = null;
+  var autoplayDelay = 5000;
+
+  // Generate dots dynamically
+  slides.forEach(function(_, index) {
+    var dot = document.createElement('button');
+    dot.classList.add('hero-v4-dot');
+    if (index === 0) dot.classList.add('hero-v4-dot-active');
+    dot.addEventListener('click', function() {
+      goToSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  var dots = dotsContainer.querySelectorAll('.hero-v4-dot');
+
+  function updateCarousel() {
+    carousel.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    dots.forEach(function(dot, index) {
+      if (index === currentSlide) {
+        dot.classList.add('hero-v4-dot-active');
+      } else {
+        dot.classList.remove('hero-v4-dot-active');
+      }
+    });
+  }
+
+  function goToSlide(index) {
+    currentSlide = index;
+    updateCarousel();
+    resetInterval();
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    updateCarousel();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    updateCarousel();
+  }
+
+  function resetInterval() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(nextSlide, autoplayDelay);
+  }
+
+  nextBtn.addEventListener('click', function() {
+    nextSlide();
+    resetInterval();
+  });
+
+  prevBtn.addEventListener('click', function() {
+    prevSlide();
+    resetInterval();
+  });
+
+  // Start autoplay
+  slideInterval = setInterval(nextSlide, autoplayDelay);
+})();
+</script>

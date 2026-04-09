@@ -1,0 +1,421 @@
+<!-- BLOCK: products-v4-lifestyle-grid-pricing
+     Section: Products / Lifestyle Grid
+     Layout: Left-aligned section header (tag + title + subtitle).
+             3-column border-separated grid with rounded outer frame.
+             Each card: media area (badge + lifestage + product image
+             with lifestyle hover) + info (name + desc + price with
+             original/sale) + buy button + subscribe text. Bottom link.
+     Tags: editorial-bold, clean-warm, conversion
+     Tokens: --color-dark, --color-bg-neutral, --color-bg-white,
+             --color-sale, --font-heading, --font-body, --radius-card,
+             --radius-button, --transition-base
+     Requires: section-tag, section-title, section-subtitle
+     Responsive: 2-col grid at <=1200px, 1-col stack at <=768px -->
+
+<style>
+/* products-v4: lifestyle-grid-pricing */
+
+.products-v4-section {
+  padding: 90px 0 50px;
+  background: var(--color-bg-white);
+  color: var(--color-dark);
+}
+
+.products-v4-inner {
+  padding: 0 3.125rem;
+}
+
+.products-v4-section .section-tag {
+  text-align: left;
+  color: var(--color-dark);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 20px;
+}
+
+.products-v4-section .section-title {
+  text-align: left;
+  max-width: 700px;
+  margin: 0 0 24px;
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.products-v4-section .section-subtitle {
+  text-align: left;
+  max-width: 540px;
+  margin: 0 0 56px;
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.products-v4-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 100%;
+  margin: 0 3.125rem;
+  border: 1px solid var(--color-dark);
+  border-radius: var(--radius-card, 12px);
+  overflow: hidden;
+}
+
+.products-v4-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow: hidden;
+  border-right: 1px solid var(--color-dark);
+  transition: all 0.4s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.products-v4-card:last-child {
+  border-right: none;
+}
+
+.products-v4-card:hover {
+  background-color: var(--color-bg-neutral);
+}
+
+.products-v4-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  padding: min(29%, 3.125rem) min(5.55%, 1.25rem) min(18%, 3.125rem);
+}
+
+.products-v4-media-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.875rem;
+  padding: min(5.55%, 1.25rem);
+  z-index: 2;
+}
+
+.products-v4-badge {
+  padding: 0.25rem 0.4375rem;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.019375rem;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  background: transparent;
+}
+
+.products-v4-lifestage {
+  text-align: right;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.026875rem;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  line-height: 2.143em;
+  font-weight: 500;
+}
+
+.products-v4-lifestage-age {
+  display: block;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1em;
+}
+
+.products-v4-product-img {
+  width: 42%;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.4s var(--transition-base, ease);
+}
+
+.products-v4-lifestyle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s var(--transition-base, ease);
+}
+
+.products-v4-lifestyle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.products-v4-card:hover .products-v4-lifestyle {
+  opacity: 1;
+}
+
+.products-v4-card:hover .products-v4-product-img {
+  opacity: 0;
+}
+
+.products-v4-info {
+  padding: min(4.2%, 0.9375rem) min(5.55%, 1.25rem) min(3.05%, 0.6875rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.products-v4-name {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.026875rem;
+  text-transform: uppercase;
+  line-height: 2.143em;
+  margin-bottom: 0.25rem;
+  color: var(--color-dark);
+}
+
+.products-v4-desc {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-dark);
+  line-height: 1.375em;
+  font-weight: 400;
+  margin-bottom: 0.4375rem;
+  flex-grow: 1;
+}
+
+.products-v4-price {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.625rem;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.products-v4-price-original {
+  text-decoration: line-through;
+  color: var(--color-dark);
+  opacity: 0.5;
+}
+
+.products-v4-price-sale {
+  font-weight: 500;
+  color: var(--color-sale);
+}
+
+.products-v4-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.9375rem 2.1875rem;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  text-align: center;
+  border-radius: var(--radius-button, 16px);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.products-v4-btn:hover {
+  opacity: 0.85;
+}
+
+.products-v4-sub {
+  display: block;
+  text-align: center;
+  width: 100%;
+  margin-top: 0.625rem;
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  color: var(--color-dark);
+  font-weight: 500;
+  letter-spacing: 0.019375rem;
+  text-transform: uppercase;
+}
+
+.products-v4-bottom-link {
+  display: inline-block;
+  margin: 40px 0 0 3.125rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.products-v4-bottom-link:hover {
+  opacity: 0.7;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+  .products-v4-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-v4-card:nth-child(2) {
+    border-right: none;
+  }
+
+  .products-v4-card:last-child {
+    border-top: 1px solid var(--color-dark);
+  }
+}
+
+@media (max-width: 768px) {
+  .products-v4-section {
+    padding: 56px 0 32px;
+  }
+
+  .products-v4-inner {
+    padding: 0 1.25rem;
+  }
+
+  .products-v4-section .section-title {
+    font-size: 1.6rem;
+  }
+
+  .products-v4-section .section-subtitle {
+    margin-bottom: 32px;
+  }
+
+  .products-v4-grid {
+    grid-template-columns: 1fr;
+    margin: 0 1.25rem;
+  }
+
+  .products-v4-card {
+    border-right: none;
+    border-bottom: 1px solid var(--color-dark);
+  }
+
+  .products-v4-card:last-child {
+    border-bottom: none;
+    border-top: none;
+  }
+
+  .products-v4-bottom-link {
+    margin-left: 1.25rem;
+  }
+}
+</style>
+
+<section class="products-v4-section">
+  <div class="products-v4-inner">
+    <span class="section-tag">{{tag}}</span>
+    <h2 class="section-title">{{title}}</h2>
+    <p class="section-subtitle">{{subtitle}}</p>
+  </div>
+
+  <div class="products-v4-grid">
+
+    <!-- Card 1 -->
+    <div class="products-v4-card">
+      <div class="products-v4-media">
+        <div class="products-v4-media-header">
+          <span class="products-v4-badge">{{product_1_badge}}</span>
+          <div class="products-v4-lifestage">
+            {{product_1_lifestage}}
+            <span class="products-v4-lifestage-age">{{product_1_age}}</span>
+          </div>
+        </div>
+        <img class="products-v4-product-img" src="{{product_1_image}}" alt="{{product_1_alt}}">
+        <div class="products-v4-lifestyle">
+          <img src="{{product_1_lifestyle_image}}" alt="{{product_1_alt}}">
+        </div>
+      </div>
+      <div class="products-v4-info">
+        <h3 class="products-v4-name">{{product_1_title}}</h3>
+        <p class="products-v4-desc">{{product_1_description}}</p>
+        <div class="products-v4-price">
+          <span class="products-v4-price-original">{{product_1_compare_price}}</span>
+          <span class="products-v4-price-sale">{{product_1_price}}</span>
+        </div>
+        <button class="products-v4-btn">{{add_to_cart_text}}</button>
+        <span class="products-v4-sub">{{product_1_subscription_text}}</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="products-v4-card">
+      <div class="products-v4-media">
+        <div class="products-v4-media-header">
+          <span class="products-v4-badge">{{product_2_badge}}</span>
+          <div class="products-v4-lifestage">
+            {{product_2_lifestage}}
+            <span class="products-v4-lifestage-age">{{product_2_age}}</span>
+          </div>
+        </div>
+        <img class="products-v4-product-img" src="{{product_2_image}}" alt="{{product_2_alt}}">
+        <div class="products-v4-lifestyle">
+          <img src="{{product_2_lifestyle_image}}" alt="{{product_2_alt}}">
+        </div>
+      </div>
+      <div class="products-v4-info">
+        <h3 class="products-v4-name">{{product_2_title}}</h3>
+        <p class="products-v4-desc">{{product_2_description}}</p>
+        <div class="products-v4-price">
+          <span class="products-v4-price-original">{{product_2_compare_price}}</span>
+          <span class="products-v4-price-sale">{{product_2_price}}</span>
+        </div>
+        <button class="products-v4-btn">{{add_to_cart_text}}</button>
+        <span class="products-v4-sub">{{product_2_subscription_text}}</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="products-v4-card">
+      <div class="products-v4-media">
+        <div class="products-v4-media-header">
+          <span class="products-v4-badge">{{product_3_badge}}</span>
+          <div class="products-v4-lifestage">
+            {{product_3_lifestage}}
+            <span class="products-v4-lifestage-age">{{product_3_age}}</span>
+          </div>
+        </div>
+        <img class="products-v4-product-img" src="{{product_3_image}}" alt="{{product_3_alt}}">
+        <div class="products-v4-lifestyle">
+          <img src="{{product_3_lifestyle_image}}" alt="{{product_3_alt}}">
+        </div>
+      </div>
+      <div class="products-v4-info">
+        <h3 class="products-v4-name">{{product_3_title}}</h3>
+        <p class="products-v4-desc">{{product_3_description}}</p>
+        <div class="products-v4-price">
+          <span class="products-v4-price-original">{{product_3_compare_price}}</span>
+          <span class="products-v4-price-sale">{{product_3_price}}</span>
+        </div>
+        <button class="products-v4-btn">{{add_to_cart_text}}</button>
+        <span class="products-v4-sub">{{product_3_subscription_text}}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="{{cta_url}}" class="products-v4-bottom-link">{{cta_text}}</a>
+</section>

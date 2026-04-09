@@ -1,0 +1,370 @@
+<!-- BLOCK: collection-support-v1-category-slider
+     Section: Collection Support
+     Layout: Horizontal draggable card slider with portrait category cards.
+             White pill labels at bottom of each card. Progress bar and
+             left/right arrow navigation below the track. Drag snaps to
+             nearest card on release.
+     Tags: interactive, clean-warm, animated
+     Tokens: --color-dark, --color-bg-white,
+             --color-text-primary, --font-heading, --font-body, --radius-card
+     Requires: (none)
+     Responsive: 4-col desktop, 3-col at 1200px, 2-col at 768px -->
+
+<style>
+/* col-support-v1: category-slider */
+
+.col-support-v1 {
+  padding: 72px 0 0;
+  font-family: var(--font-body);
+}
+
+.col-support-v1__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.col-support-v1__title {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 32px;
+  color: var(--color-text-primary);
+}
+
+.col-support-v1__title em {
+  font-style: italic;
+}
+
+/* ---- Slider ---- */
+
+.col-support-v1__slider {
+  overflow: hidden;
+  margin: 0 -8px;
+  cursor: grab;
+}
+
+.col-support-v1__slider:active {
+  cursor: grabbing;
+}
+
+.col-support-v1__track {
+  display: flex;
+  gap: 16px;
+  padding: 0 8px;
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  user-select: none;
+}
+
+/* ---- Card ---- */
+
+.col-support-v1__card {
+  flex-shrink: 0;
+  width: calc((100% - 48px) / 4);
+  position: relative;
+  border-radius: var(--radius-card, 14px);
+  overflow: hidden;
+  aspect-ratio: 0.78;
+  display: block;
+  text-decoration: none;
+}
+
+.col-support-v1__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.col-support-v1__card:hover img {
+  transform: scale(1.04);
+}
+
+.col-support-v1__label {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: var(--color-bg-white, #fff);
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-dark, #1a1a1a);
+  text-align: center;
+}
+
+/* ---- Controls ---- */
+
+.col-support-v1__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  gap: 24px;
+}
+
+.col-support-v1__progress {
+  flex: 1;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.col-support-v1__progress-bar {
+  height: 100%;
+  background: var(--color-dark, #1a1a1a);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 10%;
+}
+
+.col-support-v1__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.col-support-v1__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-dark, #1a1a1a);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, opacity 0.25s ease;
+  padding: 0;
+}
+
+.col-support-v1__arrow:hover {
+  background: var(--color-dark, #1a1a1a);
+}
+
+.col-support-v1__arrow:hover svg {
+  stroke: var(--color-bg-white, #fff);
+}
+
+.col-support-v1__arrow:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.col-support-v1__arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-dark, #1a1a1a);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+  .col-support-v1__card {
+    width: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .col-support-v1__inner {
+    padding: 0 20px;
+  }
+
+  .col-support-v1__title {
+    font-size: 28px;
+  }
+
+  .col-support-v1__card {
+    width: calc((100% - 16px) / 2);
+  }
+}
+</style>
+
+<section class="col-support-v1">
+  <div class="col-support-v1__inner">
+    <h2 class="col-support-v1__title">Find your <em>support</em></h2>
+
+    <div class="col-support-v1__slider" id="col-support-v1-slider">
+      <div class="col-support-v1__track" id="col-support-v1-track">
+
+        <a href="{{category_1_url}}" class="col-support-v1__card">
+          <img src="{{category_1_image}}" alt="{{category_1_title}}">
+          <span class="col-support-v1__label">{{category_1_title}}</span>
+        </a>
+
+        <a href="{{category_2_url}}" class="col-support-v1__card">
+          <img src="{{category_2_image}}" alt="{{category_2_title}}">
+          <span class="col-support-v1__label">{{category_2_title}}</span>
+        </a>
+
+        <a href="{{category_3_url}}" class="col-support-v1__card">
+          <img src="{{category_3_image}}" alt="{{category_3_title}}">
+          <span class="col-support-v1__label">{{category_3_title}}</span>
+        </a>
+
+        <a href="{{category_4_url}}" class="col-support-v1__card">
+          <img src="{{category_4_image}}" alt="{{category_4_title}}">
+          <span class="col-support-v1__label">{{category_4_title}}</span>
+        </a>
+
+        <a href="{{category_5_url}}" class="col-support-v1__card">
+          <img src="{{category_5_image}}" alt="{{category_5_title}}">
+          <span class="col-support-v1__label">{{category_5_title}}</span>
+        </a>
+
+        <a href="{{category_6_url}}" class="col-support-v1__card">
+          <img src="{{category_6_image}}" alt="{{category_6_title}}">
+          <span class="col-support-v1__label">{{category_6_title}}</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="col-support-v1__controls">
+      <div class="col-support-v1__progress">
+        <div class="col-support-v1__progress-bar" id="col-support-v1-progress-bar"></div>
+      </div>
+      <div class="col-support-v1__arrows">
+        <button class="col-support-v1__arrow" id="col-support-v1-prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="col-support-v1__arrow" id="col-support-v1-next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var slider = document.getElementById('col-support-v1-slider');
+  var track = document.getElementById('col-support-v1-track');
+  var prevBtn = document.getElementById('col-support-v1-prev');
+  var nextBtn = document.getElementById('col-support-v1-next');
+  var progressBar = document.getElementById('col-support-v1-progress-bar');
+
+  if (!slider || !track || !prevBtn || !nextBtn || !progressBar) return;
+
+  var scrollPos = 0;
+  var isDragging = false;
+  var hasMoved = false;
+  var startX = 0;
+  var scrollStart = 0;
+
+  function getMaxScroll() {
+    return track.scrollWidth - slider.offsetWidth;
+  }
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function setScroll(val, animate) {
+    scrollPos = clamp(val, 0, getMaxScroll());
+    track.style.transition = animate
+      ? 'transform 0.5s cubic-bezier(0.25,0.1,0.25,1)'
+      : 'none';
+    track.style.transform = 'translateX(' + (-scrollPos) + 'px)';
+    updateProgress();
+    updateButtons();
+  }
+
+  function updateProgress() {
+    var max = getMaxScroll();
+    var pct = max > 0 ? (scrollPos / max) * 100 : 0;
+    progressBar.style.width = Math.max(10, pct) + '%';
+  }
+
+  function updateButtons() {
+    prevBtn.disabled = scrollPos <= 0;
+    nextBtn.disabled = scrollPos >= getMaxScroll() - 1;
+  }
+
+  function getCardWidth() {
+    var card = track.querySelector('.col-support-v1__card');
+    if (!card) return 300;
+    var gap = parseFloat(getComputedStyle(track).gap) || 16;
+    return card.offsetWidth + gap;
+  }
+
+  prevBtn.addEventListener('click', function () {
+    setScroll(scrollPos - getCardWidth(), true);
+  });
+
+  nextBtn.addEventListener('click', function () {
+    setScroll(scrollPos + getCardWidth(), true);
+  });
+
+  /* Mouse drag */
+  slider.addEventListener('mousedown', function (e) {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.clientX;
+    scrollStart = scrollPos;
+    track.style.transition = 'none';
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    var dx = startX - e.clientX;
+    if (Math.abs(dx) > 5) hasMoved = true;
+    if (hasMoved) setScroll(scrollStart + dx, false);
+  });
+
+  document.addEventListener('mouseup', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    if (hasMoved) {
+      var cw = getCardWidth();
+      setScroll(Math.round(scrollPos / cw) * cw, true);
+    }
+  });
+
+  /* Touch drag */
+  slider.addEventListener('touchstart', function (e) {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.touches[0].clientX;
+    scrollStart = scrollPos;
+    track.style.transition = 'none';
+  }, { passive: true });
+
+  slider.addEventListener('touchmove', function (e) {
+    if (!isDragging) return;
+    var dx = startX - e.touches[0].clientX;
+    if (Math.abs(dx) > 5) hasMoved = true;
+    if (hasMoved) setScroll(scrollStart + dx, false);
+  }, { passive: true });
+
+  slider.addEventListener('touchend', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    if (hasMoved) {
+      var cw = getCardWidth();
+      setScroll(Math.round(scrollPos / cw) * cw, true);
+    }
+  });
+
+  /* Prevent link clicks after drag */
+  slider.addEventListener('click', function (e) {
+    if (hasMoved) e.preventDefault();
+  }, true);
+
+  updateProgress();
+  updateButtons();
+
+  window.addEventListener('resize', function () {
+    setScroll(clamp(scrollPos, 0, getMaxScroll()), false);
+  });
+})();
+</script>

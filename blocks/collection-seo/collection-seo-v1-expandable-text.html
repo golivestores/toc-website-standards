@@ -1,0 +1,91 @@
+<!-- BLOCK: collection-seo-v1-expandable-text
+     Section: Collection SEO
+     Layout: Full-width text block with max-height truncation
+             and "Show more/less" toggle button.
+     Tags: minimal
+     Tokens: --color-dark
+     Requires: (none)
+     Responsive: padding reduces at ≤1200px and ≤768px -->
+
+<style>
+/* collection-seo-v1: expandable-text */
+.col-seo-v1-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 56px 40px 48px;
+}
+
+.col-seo-v1-inner {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 40px;
+}
+
+.col-seo-v1-content {
+  max-height: 4.8em;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.col-seo-v1-content.col-seo-v1-expanded {
+  max-height: 600px;
+}
+
+.col-seo-v1-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.col-seo-v1-toggle {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.col-seo-v1-toggle:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 1200px) {
+  .col-seo-v1-wrap {
+    padding: 48px 30px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-seo-v1-wrap {
+    padding: 40px 20px 32px;
+  }
+}
+</style>
+
+<section class="col-seo-v1-wrap">
+  <div class="col-seo-v1-inner">
+    <div class="col-seo-v1-content" data-col-seo-v1-content>
+      <p>{{seo_text}}</p>
+    </div>
+    <button class="col-seo-v1-toggle" data-col-seo-v1-toggle>Show more</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var toggle = document.querySelector('[data-col-seo-v1-toggle]');
+  var content = document.querySelector('[data-col-seo-v1-content]');
+  if (!toggle || !content) return;
+  toggle.addEventListener('click', function () {
+    var expanded = content.classList.toggle('col-seo-v1-expanded');
+    toggle.textContent = expanded ? 'Show less' : 'Show more';
+  });
+})();
+</script>

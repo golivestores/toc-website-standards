@@ -1,0 +1,327 @@
+<!-- BLOCK: hero-v2-video-bg-product-card
+     Section: Hero
+     Layout: Full-viewport section with negative margin overlap. Video
+             background with dark overlay. Centered heading + CTA. Floating
+             product card at bottom-left with image, category, title, dual
+             CTAs. Product card hidden on mobile.
+     Tags: dark-premium, video-bg, conversion
+     Tokens: --color-bg-neutral, --color-bg-white, --color-dark,
+             --color-text-primary, --color-text-muted, --color-accent,
+             --font-heading, --font-body, --radius-button, --radius-card
+     Requires: (none)
+     Responsive: Heading scales up at <=1200px; product card hidden,
+                 heading scales further at <=768px -->
+
+<style>
+/* hero-v2: video-bg-product-card */
+
+.hero-v2 {
+  z-index: 1;
+  background-color: var(--color-bg-neutral);
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  margin-top: -5.8rem;
+  display: flex;
+  position: relative;
+}
+
+.hero-v2__video-wrap {
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-v2__overlay {
+  z-index: 3;
+  background-color: rgba(0, 0, 0, 0.2);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-v2__bg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-v2__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-v2__poster.is-hidden {
+  opacity: 0;
+}
+
+.hero-v2__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.hero-v2__center {
+  z-index: 5;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 60vw;
+  display: flex;
+  position: relative;
+  gap: 0.5rem;
+}
+
+.hero-v2__heading {
+  color: var(--color-bg-white);
+  text-align: center;
+  letter-spacing: -0.1vw;
+  font-size: 6vw;
+  line-height: 0.9;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  margin: 0;
+}
+
+.hero-v2__cta {
+  padding: 0.75rem 1.5rem 0.8rem;
+  border-radius: var(--radius-button, 6px);
+  background-color: var(--color-dark);
+  font-family: var(--font-heading);
+  color: var(--color-bg-white);
+  font-size: 1rem;
+  letter-spacing: 0;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  cursor: pointer;
+  border: none;
+  gap: 0.5rem;
+}
+
+.hero-v2__feature-wrap {
+  z-index: 5;
+  padding-bottom: 0.5rem;
+  padding-left: 0.5rem;
+  position: absolute;
+  inset: auto auto 0 0;
+}
+
+.hero-v2__product {
+  z-index: 5;
+  padding: 0.5rem;
+  background-color: var(--color-bg-neutral);
+  border-radius: var(--radius-card, 0.4rem);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  gap: 0.5rem;
+}
+
+.hero-v2__product-tag {
+  z-index: 10;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-neutral);
+  border-radius: 200rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1;
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  color: var(--color-text-primary);
+}
+
+.hero-v2__product-image-wrap {
+  width: 12vw;
+  min-width: 13rem;
+  margin-bottom: -4rem;
+  padding-left: 0;
+  position: relative;
+}
+
+.hero-v2__product-visual {
+  width: 100%;
+  position: relative;
+}
+
+.hero-v2__product-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-v2__product-info {
+  flex-flow: column;
+  flex: 1;
+  justify-content: space-between;
+  align-items: flex-start;
+  display: flex;
+  padding-right: 0.5rem;
+  gap: 0.5rem;
+}
+
+.hero-v2__product-top {
+  height: auto;
+  padding-left: 0;
+  padding-top: 0.5rem;
+  flex-flow: column;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-v2__product-category {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero-v2__product-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01rem;
+  color: var(--color-text-primary);
+}
+
+.hero-v2__product-buttons {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.hero-v2__btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--color-text-muted);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-button, 6px);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  gap: 0.5rem;
+}
+
+.hero-v2__btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-bg-white);
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-button, 6px);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  gap: 0.5rem;
+}
+
+/* ---- 1200px ---- */
+@media (max-width: 1200px) {
+  .hero-v2__heading {
+    font-size: 8vw;
+  }
+
+  .hero-v2__center {
+    width: 80%;
+  }
+
+  .hero-v2__product-image-wrap {
+    min-width: 10rem;
+  }
+}
+
+/* ---- 768px ---- */
+@media (max-width: 768px) {
+  .hero-v2__heading {
+    font-size: 10vw;
+  }
+
+  .hero-v2__center {
+    width: 90%;
+  }
+
+  .hero-v2__feature-wrap {
+    display: none;
+  }
+}
+</style>
+
+<section class="hero-v2">
+  <div class="hero-v2__video-wrap">
+    <div class="hero-v2__overlay"></div>
+    <div class="hero-v2__bg">
+      <img class="hero-v2__poster" src="{{video_poster}}" alt="{{alt}}" loading="eager" />
+      <video class="hero-v2__video" autoplay loop muted playsinline preload="auto">
+        <source src="{{video_src}}" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <div class="hero-v2__feature-wrap">
+    <div class="hero-v2__product">
+      <span class="hero-v2__product-tag">{{badge_text}}</span>
+      <div class="hero-v2__product-image-wrap">
+        <div class="hero-v2__product-visual">
+          <img class="hero-v2__product-img" src="{{product_image}}" alt="{{product_title}}" />
+        </div>
+      </div>
+      <div class="hero-v2__product-info">
+        <div class="hero-v2__product-top">
+          <span class="hero-v2__product-category">{{product_category}}</span>
+          <span class="hero-v2__product-title">{{product_title}}</span>
+        </div>
+        <div class="hero-v2__product-buttons">
+          <a href="{{product_url}}" class="hero-v2__btn-secondary">{{product_cta_secondary}}</a>
+          <a href="{{product_cta_url}}" class="hero-v2__btn-accent">{{product_cta_primary}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-v2__center">
+    <h1 class="hero-v2__heading">{{headline}}</h1>
+    <a href="{{cta_url}}" class="hero-v2__cta">{{cta_text}}</a>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var poster = document.querySelector('.hero-v2__poster');
+  var video = document.querySelector('.hero-v2__video');
+  if (!poster || !video) return;
+
+  video.addEventListener('playing', function() {
+    poster.classList.add('is-hidden');
+  });
+})();
+</script>

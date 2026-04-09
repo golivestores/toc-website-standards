@@ -1,0 +1,157 @@
+<!-- BLOCK: hero-v5-static-minimal
+     Section: Hero
+     Layout: Full-viewport static hero with background image (picture element).
+             Content vertically centered at left. Kicker + title + subtitle + CTA.
+     Tags: clean-warm, minimal
+     Tokens: --color-bg-neutral, --color-text-primary, --color-bg-white,
+             --font-heading, --font-body, --radius-button
+     Requires: container
+     Responsive: Content max-width narrows at <=1200px, font scales down at <=768px -->
+
+<style>
+/* hero-v5: static-minimal */
+
+.hero-v5-section {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  background: var(--color-bg-neutral);
+  overflow: hidden;
+}
+
+.hero-v5-bg,
+.hero-v5-bg picture,
+.hero-v5-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-v5-bg img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+}
+
+.hero-v5-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.hero-v5-inner {
+  max-width: 24rem;
+  color: var(--color-text-primary);
+  margin-left: 1rem;
+  margin-top: 1rem;
+}
+
+.hero-v5-kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.hero-v5-title {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+  color: var(--color-text-primary);
+}
+
+.hero-v5-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.92;
+  margin-bottom: 27px;
+}
+
+.hero-v5-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-button);
+  border: 1.5px solid var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-bg-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-v5-btn:hover {
+  background: var(--color-bg-white);
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 1200px) {
+  .hero-v5-inner {
+    max-width: 20rem;
+  }
+
+  .hero-v5-title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v5-section {
+    min-height: 600px;
+  }
+
+  .hero-v5-inner {
+    max-width: 18rem;
+    margin-left: 0;
+  }
+
+  .hero-v5-title {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .hero-v5-subtitle {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .hero-v5-btn {
+    height: 40px;
+    padding: 0 20px;
+  }
+}
+</style>
+
+<section class="hero-v5-section" aria-label="Hero">
+  <div class="hero-v5-bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 1023px)" srcset="{{image_mobile}}">
+      <img src="{{image}}" alt="{{alt}}" loading="eager" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-v5-content container">
+    <div class="hero-v5-inner">
+      <p class="hero-v5-kicker">{{kicker}}</p>
+      <h1 class="hero-v5-title">{{headline}}</h1>
+      <p class="hero-v5-subtitle">{{subtitle}}</p>
+      <a class="hero-v5-btn" href="{{cta_url}}">{{cta_text}}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,573 @@
+<!-- BLOCK: footer-v4-brand-story-accordion
+     Section: Footer
+     Layout: CSS grid with named areas — mobile single-column (brand/newsletter/text/social/accordion menus/localization/payment/legal), desktop 6-column grid with brand spanning full width, newsletter left, text+social left / 3-col menus right, localization+payment bottom, legal full width
+     Tags: editorial-bold, interactive
+     Tokens: --color-dark, --color-bg-white, --color-text-muted, --color-text-secondary, --font-body, --font-heading, --radius-card, --transition-base
+     Requires: (none)
+     Responsive: 1200px 6-col grid with visible menu lists; 768px single-col stack with accordion menus -->
+
+<style>
+  .footer-v4 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 24px;
+    padding-inline: 20px;
+    padding-block: 64px 48px;
+    background: var(--color-dark);
+    color: var(--color-bg-white);
+    grid-template-areas:
+      "brand"
+      "text"
+      "newsletter"
+      "social"
+      "menus"
+      "localization"
+      "payment"
+      "legal";
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding-inline: 40px;
+      grid-template-areas:
+        "brand brand brand brand brand brand"
+        "newsletter newsletter newsletter . . ."
+        "text text text menus menus menus"
+        "social social social menus menus menus"
+        "localization localization payment payment . ."
+        "legal legal legal legal legal legal";
+    }
+  }
+
+  /* Brand SVG wordmark */
+  .footer-v4-brand {
+    grid-area: brand;
+    margin-block-end: 32px;
+  }
+
+  .footer-v4-brand svg {
+    width: 100%;
+    height: auto;
+    fill: var(--color-bg-white);
+  }
+
+  /* Newsletter */
+  .footer-v4-newsletter {
+    grid-area: newsletter;
+  }
+
+  .footer-v4-newsletter-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin-bottom: 8px;
+  }
+
+  .footer-v4-newsletter-title {
+    text-transform: lowercase;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0;
+    color: var(--color-bg-white);
+  }
+
+  .footer-v4-blinking-square {
+    width: 1em;
+    height: 1em;
+    background: var(--color-bg-white);
+    animation: footer-v4-blink 1s steps(1) infinite;
+  }
+
+  @keyframes footer-v4-blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .footer-v4-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (min-width: 608px) {
+    .footer-v4-form {
+      flex-direction: row;
+    }
+  }
+
+  .footer-v4-field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .footer-v4-field-input {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-card);
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: 14px;
+    flex: 1;
+  }
+
+  .footer-v4-field-input::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .footer-v4-submit-btn {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-card);
+    color: inherit;
+    text-transform: lowercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+  }
+
+  .footer-v4-submit-btn:hover {
+    background: var(--color-bg-white);
+    color: var(--color-dark);
+    border-color: var(--color-bg-white);
+  }
+
+  /* Brand description text */
+  .footer-v4-text {
+    grid-area: text;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: lowercase;
+    line-height: 1.5;
+    color: var(--color-bg-white);
+  }
+
+  .footer-v4-text p {
+    margin: 0;
+  }
+
+  /* Social links */
+  .footer-v4-social {
+    grid-area: social;
+  }
+
+  .footer-v4-social-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-v4-social-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    font-size: 20px;
+    transition: opacity var(--transition-base);
+  }
+
+  .footer-v4-social-link:hover {
+    opacity: 0.7;
+  }
+
+  /* Accordion nav menus (mobile) / 3-column (desktop) */
+  .footer-v4-menus {
+    grid-area: menus;
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menus {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(10rem, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .footer-v4-menu {
+    display: grid;
+    grid-template-rows: min-content minmax(0, 0fr);
+    border-top: 1px solid var(--color-bg-white);
+    transition: grid-template-rows var(--transition-base);
+    padding-block: 16px;
+  }
+
+  .footer-v4-menu:last-child {
+    border-bottom: 1px solid var(--color-bg-white);
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menu {
+      border: none;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding-block: 0;
+    }
+
+    .footer-v4-menu:last-child {
+      border: none;
+    }
+  }
+
+  .footer-v4-menu[data-expanded="true"] {
+    grid-template-rows: min-content minmax(0, 1fr);
+  }
+
+  .footer-v4-menu-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .footer-v4-menu-title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: lowercase;
+    margin: 0;
+  }
+
+  .footer-v4-menu-icon {
+    transition: transform var(--transition-base);
+    font-size: 10px;
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menu-icon {
+      display: none;
+    }
+  }
+
+  .footer-v4-menu[data-expanded="true"] .footer-v4-menu-icon {
+    transform: rotate(180deg);
+  }
+
+  .footer-v4-menu-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 8px;
+    padding-block-start: 12px;
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menu-list {
+      padding-block-start: 0;
+    }
+
+    .footer-v4-menu-list[hidden] {
+      display: flex;
+    }
+  }
+
+  .footer-v4-menu-item-link {
+    text-decoration: none;
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: opacity var(--transition-base);
+  }
+
+  .footer-v4-menu-item-link:hover {
+    opacity: 0.7;
+  }
+
+  /* Desktop header vs mobile header */
+  .footer-v4-menu-header--mobile {
+    display: block;
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menu-header--mobile {
+      display: none;
+    }
+  }
+
+  .footer-v4-menu-header--desktop {
+    display: none;
+  }
+
+  @media (min-width: 1201px) {
+    .footer-v4-menu-header--desktop {
+      display: block;
+      margin-bottom: 8px;
+    }
+  }
+
+  /* Localization */
+  .footer-v4-localization {
+    grid-area: localization;
+  }
+
+  .footer-v4-localization-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-card);
+    cursor: pointer;
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: background var(--transition-base), color var(--transition-base);
+  }
+
+  .footer-v4-localization-trigger:hover {
+    background: var(--color-bg-white);
+    color: var(--color-dark);
+  }
+
+  /* Payment icons */
+  .footer-v4-payment {
+    display: flex;
+    grid-area: payment;
+    filter: saturate(0);
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Legal */
+  .footer-v4-legal {
+    grid-area: legal;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-family: var(--font-body);
+    color: var(--color-text-muted);
+    align-items: center;
+  }
+
+  .footer-v4-terms-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-v4-terms-menu a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity var(--transition-base);
+  }
+
+  .footer-v4-terms-menu a:hover {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 1200px) {
+    .footer-v4 {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-v4 {
+      padding-inline: 16px;
+      padding-block: 48px 32px;
+      gap: 20px;
+    }
+
+    .footer-v4-brand {
+      margin-block-end: 16px;
+    }
+
+    .footer-v4-text {
+      font-size: 14px;
+    }
+
+    .footer-v4-legal {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>
+
+<footer class="footer-v4">
+  <!-- Brand SVG Wordmark -->
+  <div class="footer-v4-brand">
+    {{logo_svg}}
+  </div>
+
+  <!-- Newsletter -->
+  <section class="footer-v4-newsletter">
+    <div class="footer-v4-newsletter-title-wrapper">
+      <h2 class="footer-v4-newsletter-title">{{newsletter_title}}</h2>
+      <div class="footer-v4-blinking-square"></div>
+    </div>
+    <form class="footer-v4-form" action="#" method="post">
+      <div>
+        <label for="footer-v4-email" class="footer-v4-field-label">Email</label>
+        <input id="footer-v4-email" type="email" name="contact[email]" placeholder="{{email_placeholder}}" class="footer-v4-field-input" required>
+      </div>
+      <button type="submit" class="footer-v4-submit-btn">{{subscribe_label}}</button>
+    </form>
+  </section>
+
+  <!-- Brand Description -->
+  <div class="footer-v4-text">
+    <p>{{brand_description}}</p>
+  </div>
+
+  <!-- Social Links -->
+  <div class="footer-v4-social">
+    <ul class="footer-v4-social-list">
+      <li>
+        <a href="{{social_url_1}}" class="footer-v4-social-link" target="_blank" rel="noopener noreferrer" aria-label="{{social_label_1}}">
+          {{icon_svg_1}}
+        </a>
+      </li>
+      <li>
+        <a href="{{social_url_2}}" class="footer-v4-social-link" target="_blank" rel="noopener noreferrer" aria-label="{{social_label_2}}">
+          {{icon_svg_2}}
+        </a>
+      </li>
+      <li>
+        <a href="{{social_url_3}}" class="footer-v4-social-link" target="_blank" rel="noopener noreferrer" aria-label="{{social_label_3}}">
+          {{icon_svg_3}}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Accordion Nav Menus -->
+  <div class="footer-v4-menus">
+    <!-- Menu 1 -->
+    <nav aria-label="{{menu_1_label}}" class="footer-v4-menu">
+      <h3 class="footer-v4-menu-header--desktop">
+        <span class="footer-v4-menu-title">{{menu_1_title}}</span>
+      </h3>
+      <h3 class="footer-v4-menu-header--mobile">
+        <button class="footer-v4-menu-trigger" type="button" aria-expanded="false">
+          <span class="footer-v4-menu-title">{{menu_1_title}}</span>
+          <span class="footer-v4-menu-icon">
+            <svg width="1em" height="1em" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M0.343262 31.3137L11.657 20L50.0001 58.3431L88.3433 20L99.657 31.3137L50.0001 80.9706L0.343262 31.3137Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </button>
+      </h3>
+      <ul class="footer-v4-menu-list" hidden>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_1_link_1_url}}">{{menu_1_link_1_text}}</a></li>
+      </ul>
+    </nav>
+
+    <!-- Menu 2 -->
+    <nav aria-label="{{menu_2_label}}" class="footer-v4-menu">
+      <h3 class="footer-v4-menu-header--desktop">
+        <span class="footer-v4-menu-title">{{menu_2_title}}</span>
+      </h3>
+      <h3 class="footer-v4-menu-header--mobile">
+        <button class="footer-v4-menu-trigger" type="button" aria-expanded="false">
+          <span class="footer-v4-menu-title">{{menu_2_title}}</span>
+          <span class="footer-v4-menu-icon">
+            <svg width="1em" height="1em" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M0.343262 31.3137L11.657 20L50.0001 58.3431L88.3433 20L99.657 31.3137L50.0001 80.9706L0.343262 31.3137Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </button>
+      </h3>
+      <ul class="footer-v4-menu-list" hidden>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_2_link_1_url}}">{{menu_2_link_1_text}}</a></li>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_2_link_2_url}}">{{menu_2_link_2_text}}</a></li>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_2_link_3_url}}">{{menu_2_link_3_text}}</a></li>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_2_link_4_url}}">{{menu_2_link_4_text}}</a></li>
+      </ul>
+    </nav>
+
+    <!-- Menu 3 -->
+    <nav aria-label="{{menu_3_label}}" class="footer-v4-menu">
+      <h3 class="footer-v4-menu-header--desktop">
+        <span class="footer-v4-menu-title">{{menu_3_title}}</span>
+      </h3>
+      <h3 class="footer-v4-menu-header--mobile">
+        <button class="footer-v4-menu-trigger" type="button" aria-expanded="false">
+          <span class="footer-v4-menu-title">{{menu_3_title}}</span>
+          <span class="footer-v4-menu-icon">
+            <svg width="1em" height="1em" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M0.343262 31.3137L11.657 20L50.0001 58.3431L88.3433 20L99.657 31.3137L50.0001 80.9706L0.343262 31.3137Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </button>
+      </h3>
+      <ul class="footer-v4-menu-list" hidden>
+        <li><a class="footer-v4-menu-item-link" href="{{menu_3_link_1_url}}">{{menu_3_link_1_text}}</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Localization -->
+  <div class="footer-v4-localization">
+    <button type="button" class="footer-v4-localization-trigger">
+      <span class="footer-v4-localization-icon">
+        <svg width="1em" height="1em" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M51.939 91.4758C51.4613 91.4919 50.9816 91.5 50.5 91.5C50.275 91.5 50.0504 91.4982 49.8262 91.4947C43.6748 84.9588 39.0998 77.176 36.3514 68.75H65.6132C62.8053 77.184 58.1632 84.9624 51.939 91.4758ZM63.0667 89.5877C73.835 86.2155 82.7377 78.6242 87.8386 68.75H73.3125C71.1194 76.2156 67.6599 83.2698 63.0667 89.5877ZM75.0627 61.25H90.8343C91.9186 57.5213 92.5 53.5786 92.5 49.5C92.5 45.7842 92.0175 42.1811 91.1116 38.75H75.2297C75.7925 42.283 76.0802 45.8767 76.0802 49.5C76.0802 53.4658 75.7355 57.396 75.0627 61.25ZM67.7771 38.75H34.367C33.694 42.3854 33.3485 46.1001 33.3485 49.851C33.3485 53.7045 33.7131 57.5197 34.423 61.25H67.5894C68.3438 57.4082 68.7317 53.4744 68.7317 49.5C68.7317 45.8697 68.4081 42.2733 67.7771 38.75ZM65.9365 31.25H36.255C39.0906 22.4029 43.9358 14.2545 50.5028 7.5C50.9835 7.50003 51.4623 7.50814 51.939 7.52419C58.4084 14.2942 63.1687 22.4309 65.9365 31.25ZM73.598 31.25H88.3384C83.3321 20.8892 74.1957 12.8975 63.0667 9.41232C67.8645 16.0116 71.4253 23.4142 73.598 31.25ZM28.6656 68.75C30.8487 76.3313 34.3353 83.4949 38.9872 89.9025C27.7467 86.7056 18.4278 78.9445 13.1614 68.75H28.6656ZM26 49.851C26 46.1076 26.3071 42.3958 26.9074 38.75H9.88836C8.98253 42.1811 8.5 45.7842 8.5 49.5C8.5 53.5786 9.08135 57.5213 10.1657 61.25H26.9571C26.3241 57.5085 26 53.6965 26 49.851ZM28.5806 31.25C30.8566 23.2084 34.5972 15.6304 39.6381 8.91806C27.7397 12.0946 17.9213 20.3648 12.6616 31.25H28.5806ZM100 49.5C100 76.8381 77.8381 99 50.5 99C23.1619 99 1 76.8381 1 49.5C1 22.1619 23.1619 0 50.5 0C77.8381 0 100 22.1619 100 49.5Z"/>
+        </svg>
+      </span>
+      <span class="footer-v4-localization-label">{{localization_label}}</span>
+    </button>
+  </div>
+
+  <!-- Payment Icons -->
+  <div class="footer-v4-payment">
+    {{payment_icons}}
+  </div>
+
+  <!-- Legal -->
+  <div class="footer-v4-legal">
+    {{copyright_text}}
+    <ul class="footer-v4-terms-menu">
+      <li><a href="{{terms_url}}">{{terms_text}}</a></li>
+      <li><a href="{{privacy_url}}">{{privacy_text}}</a></li>
+      <li><a href="{{cookie_url}}">{{cookie_text}}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    'use strict';
+
+    document.querySelectorAll('.footer-v4-menu-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var menu = this.closest('.footer-v4-menu');
+        var expanded = menu.getAttribute('data-expanded') === 'true';
+        var list = menu.querySelector('.footer-v4-menu-list');
+
+        if (expanded) {
+          menu.setAttribute('data-expanded', 'false');
+          this.setAttribute('aria-expanded', 'false');
+          list.setAttribute('hidden', '');
+        } else {
+          menu.setAttribute('data-expanded', 'true');
+          this.setAttribute('aria-expanded', 'true');
+          list.removeAttribute('hidden');
+        }
+      });
+    });
+  })();
+</script>

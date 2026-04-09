@@ -1,0 +1,543 @@
+<!-- BLOCK: products-v2-video-reel-carousel
+     Section: Products / Video Reels
+     Layout: Centered title. Horizontal video reel carousel with
+             inactive cards smaller, active card enlarged with
+             auto-playing video and shimmer overlay. Below: active
+             product info card, dot indicators, prev/next arrows.
+             Triple-rendered track for infinite loop illusion.
+     Tags: interactive, animated, editorial-bold
+     Tokens: --font-heading, --font-body, --color-bg-white, --color-text-primary,
+             --color-text-secondary, --transition-base
+     Requires: (none)
+     Responsive: smaller cards at <=1200px, compact layout at <=768px -->
+
+<style>
+/* products-v2: video-reel-carousel */
+
+.products-v2-section {
+  padding: 60px 0 50px;
+  background: var(--color-bg-white);
+  text-align: center;
+}
+
+.products-v2-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin-bottom: 35px;
+}
+
+.products-v2-viewport {
+  overflow: hidden;
+  height: 564px;
+}
+
+.products-v2-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 0 calc(50vw - 140px);
+  height: 100%;
+}
+
+.products-v2-reel-card {
+  flex: 0 0 220px;
+  cursor: pointer;
+  transition: flex-basis 0.4s ease;
+}
+
+.products-v2-reel-card.active {
+  flex: 0 0 280px;
+}
+
+.products-v2-media {
+  position: relative;
+  height: 380px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: height 0.4s ease, box-shadow 0.4s ease;
+}
+
+.products-v2-reel-card.active .products-v2-media {
+  height: 500px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.products-v2-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.products-v2-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  background: rgba(0,0,0,0.15);
+}
+
+.products-v2-play-overlay svg {
+  width: 48px;
+  height: 48px;
+  opacity: 0.9;
+}
+
+.products-v2-reel-card.active .products-v2-play-overlay {
+  display: none;
+}
+
+.products-v2-mute-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.3);
+  border: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  color: rgba(255,255,255,0.9);
+}
+
+.products-v2-reel-card.active .products-v2-mute-btn {
+  display: flex;
+}
+
+.products-v2-text-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  z-index: 2;
+  display: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.products-v2-reel-card.active .products-v2-text-overlay {
+  display: block;
+}
+
+.products-v2-active-product {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+  min-height: 55px;
+}
+
+.products-v2-product-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-bg-white);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 10px 16px;
+  max-width: 300px;
+  text-decoration: none;
+  transition: box-shadow var(--transition-base);
+}
+
+.products-v2-product-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.products-v2-product-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.products-v2-product-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.products-v2-product-price {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.products-v2-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.products-v2-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: background 0.3s;
+  border: none;
+  padding: 0;
+}
+
+.products-v2-dot.active {
+  background: var(--color-text-primary);
+}
+
+.products-v2-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.products-v2-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  background: var(--color-bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: border-color var(--transition-base);
+}
+
+.products-v2-nav-btn:hover {
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+.products-v2-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes products-v2-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.products-v2-reel-card.active .products-v2-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+  background-size: 200% 200%;
+  animation: products-v2-shimmer 3s ease infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+  .products-v2-viewport {
+    height: 474px;
+  }
+  .products-v2-track {
+    padding: 0 calc(50vw - 115px);
+  }
+  .products-v2-reel-card {
+    flex: 0 0 170px;
+  }
+  .products-v2-reel-card.active {
+    flex: 0 0 230px;
+  }
+  .products-v2-media {
+    height: 310px;
+  }
+  .products-v2-reel-card.active .products-v2-media {
+    height: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-v2-section {
+    padding: 40px 0 30px;
+  }
+  .products-v2-title {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+  .products-v2-viewport {
+    height: 404px;
+  }
+  .products-v2-track {
+    padding: 0 calc(50vw - 100px);
+  }
+  .products-v2-reel-card {
+    flex: 0 0 150px;
+  }
+  .products-v2-reel-card.active {
+    flex: 0 0 200px;
+  }
+  .products-v2-media {
+    height: 270px;
+  }
+  .products-v2-reel-card.active .products-v2-media {
+    height: 360px;
+  }
+}
+</style>
+
+<section class="products-v2-section">
+  <h2 class="products-v2-title">{{title}}</h2>
+
+  <div class="products-v2-viewport">
+    <div class="products-v2-track" data-products-v2-track>
+      <!-- Track is rendered by JS with triple-copy for infinite loop -->
+    </div>
+  </div>
+
+  <div class="products-v2-active-product" data-products-v2-active-product>
+    <!-- Active product card inserted by JS -->
+  </div>
+
+  <div class="products-v2-dots" data-products-v2-dots>
+    <!-- Dots inserted by JS -->
+  </div>
+
+  <div class="products-v2-nav">
+    <button class="products-v2-nav-btn" data-products-v2-prev aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="products-v2-nav-btn" data-products-v2-next aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var items = [
+    {
+      video: '{{product_1_video}}',
+      poster: '{{product_1_poster}}',
+      overlay: '{{product_1_overlay_text}}',
+      thumb: '{{product_1_thumb}}',
+      name: '{{product_1_title}}',
+      price: '{{product_1_price}}',
+      url: '{{product_1_url}}'
+    },
+    {
+      video: '{{product_2_video}}',
+      poster: '{{product_2_poster}}',
+      overlay: '{{product_2_overlay_text}}',
+      thumb: '{{product_2_thumb}}',
+      name: '{{product_2_title}}',
+      price: '{{product_2_price}}',
+      url: '{{product_2_url}}'
+    },
+    {
+      video: '{{product_3_video}}',
+      poster: '{{product_3_poster}}',
+      overlay: '{{product_3_overlay_text}}',
+      thumb: '{{product_3_thumb}}',
+      name: '{{product_3_title}}',
+      price: '{{product_3_price}}',
+      url: '{{product_3_url}}'
+    },
+    {
+      video: '{{product_4_video}}',
+      poster: '{{product_4_poster}}',
+      overlay: '{{product_4_overlay_text}}',
+      thumb: '{{product_4_thumb}}',
+      name: '{{product_4_title}}',
+      price: '{{product_4_price}}',
+      url: '{{product_4_url}}'
+    },
+    {
+      video: '{{product_5_video}}',
+      poster: '{{product_5_poster}}',
+      overlay: '{{product_5_overlay_text}}',
+      thumb: '{{product_5_thumb}}',
+      name: '{{product_5_title}}',
+      price: '{{product_5_price}}',
+      url: '{{product_5_url}}'
+    }
+  ];
+
+  var track = document.querySelector('[data-products-v2-track]');
+  var dotsContainer = document.querySelector('[data-products-v2-dots]');
+  var activeProductContainer = document.querySelector('[data-products-v2-active-product]');
+  var prevBtn = document.querySelector('[data-products-v2-prev]');
+  var nextBtn = document.querySelector('[data-products-v2-next]');
+
+  if (!track) return;
+
+  var count = items.length;
+  var currentIndex = 0;
+  var isMuted = true;
+
+  // Triple render: [copy1][original][copy2] for infinite loop
+  function buildTrack() {
+    var html = '';
+    for (var set = 0; set < 3; set++) {
+      for (var i = 0; i < count; i++) {
+        var item = items[i];
+        html += '<div class="products-v2-reel-card" data-index="' + i + '" data-set="' + set + '">' +
+          '<div class="products-v2-media" style="background-image:url(' + item.poster + ')">' +
+            '<video class="products-v2-video" src="' + item.video + '" loop muted playsinline preload="none" poster="' + item.poster + '"></video>' +
+            '<div class="products-v2-play-overlay">' +
+              '<svg viewBox="0 0 48 48" fill="rgba(255,255,255,0.9)"><path d="M16 10v28l22-14z"/></svg>' +
+            '</div>' +
+            '<button class="products-v2-mute-btn" aria-label="Toggle mute">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="products-v2-mute-slash" d="M23 9l-6 6M17 9l6 6"/></svg>' +
+            '</button>' +
+            '<div class="products-v2-text-overlay">' + item.overlay + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+    }
+    track.innerHTML = html;
+  }
+
+  function getCardWidth() {
+    var card = track.querySelector('.products-v2-reel-card');
+    if (!card) return 234;
+    return card.offsetWidth + 14; // flex gap
+  }
+
+  function scrollToIndex(index, animate) {
+    var middleOffset = count; // start of middle set
+    var cardWidth = getCardWidth();
+    var offset = (middleOffset + index) * cardWidth;
+    track.style.transition = animate ? 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)' : 'none';
+    track.style.transform = 'translateX(-' + offset + 'px)';
+  }
+
+  function setActive(index) {
+    currentIndex = ((index % count) + count) % count;
+    var allCards = track.querySelectorAll('.products-v2-reel-card');
+
+    // Pause all videos, remove active
+    allCards.forEach(function(card) {
+      card.classList.remove('active');
+      var video = card.querySelector('.products-v2-video');
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    // Activate cards with matching index
+    allCards.forEach(function(card) {
+      if (parseInt(card.getAttribute('data-index')) === currentIndex) {
+        card.classList.add('active');
+        var video = card.querySelector('.products-v2-video');
+        if (video && parseInt(card.getAttribute('data-set')) === 1) {
+          video.muted = isMuted;
+          video.play().catch(function() {});
+        }
+      }
+    });
+
+    scrollToIndex(currentIndex, true);
+    updateDots();
+    updateActiveProduct();
+  }
+
+  function updateDots() {
+    var dots = dotsContainer.querySelectorAll('.products-v2-dot');
+    dots.forEach(function(dot, i) {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  function updateActiveProduct() {
+    var item = items[currentIndex];
+    activeProductContainer.innerHTML =
+      '<a href="' + item.url + '" class="products-v2-product-card">' +
+        '<img src="' + item.thumb + '" alt="' + item.name + '" class="products-v2-product-thumb">' +
+        '<div>' +
+          '<div class="products-v2-product-name">' + item.name + '</div>' +
+          '<div class="products-v2-product-price">' + item.price + '</div>' +
+        '</div>' +
+      '</a>';
+  }
+
+  function buildDots() {
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      html += '<button class="products-v2-dot' + (i === 0 ? ' active' : '') + '" data-dot="' + i + '" aria-label="Go to reel ' + (i + 1) + '"></button>';
+    }
+    dotsContainer.innerHTML = html;
+
+    dotsContainer.addEventListener('click', function(e) {
+      var dot = e.target.closest('[data-dot]');
+      if (dot) setActive(parseInt(dot.getAttribute('data-dot')));
+    });
+  }
+
+  // Jump back to middle set when transition ends to maintain infinite feel
+  track.addEventListener('transitionend', function() {
+    // Already centered on middle set, no jump needed for normal navigation
+  });
+
+  function goNext() { setActive(currentIndex + 1); }
+  function goPrev() { setActive(currentIndex - 1); }
+
+  if (prevBtn) prevBtn.addEventListener('click', goPrev);
+  if (nextBtn) nextBtn.addEventListener('click', goNext);
+
+  // Click on card to activate
+  track.addEventListener('click', function(e) {
+    var card = e.target.closest('.products-v2-reel-card');
+    if (!card) return;
+
+    // Handle mute button click
+    if (e.target.closest('.products-v2-mute-btn')) {
+      isMuted = !isMuted;
+      var activeVideo = track.querySelector('.products-v2-reel-card.active[data-set="1"] .products-v2-video');
+      if (activeVideo) activeVideo.muted = isMuted;
+      // Toggle mute icon visibility
+      var slashPaths = track.querySelectorAll('.products-v2-mute-slash');
+      slashPaths.forEach(function(p) {
+        p.style.display = isMuted ? '' : 'none';
+      });
+      return;
+    }
+
+    var idx = parseInt(card.getAttribute('data-index'));
+    if (idx !== currentIndex) setActive(idx);
+  });
+
+  // Initialize
+  buildTrack();
+  buildDots();
+  scrollToIndex(0, false);
+  // Activate first item after layout
+  requestAnimationFrame(function() {
+    setActive(0);
+  });
+})();
+</script>

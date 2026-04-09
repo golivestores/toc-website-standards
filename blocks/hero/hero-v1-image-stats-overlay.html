@@ -1,0 +1,297 @@
+<!-- BLOCK: hero-v1-image-stats-overlay
+     Section: Hero
+     Layout: Full-width section with side padding. Rounded-corner container
+             with full-bleed image. Text overlay bottom-left, frosted-glass
+             stats carousel bottom-right with fade-up/exit transitions.
+     Tags: clean-warm, animated, data-driven
+     Tokens: --color-bg-neutral, --color-text-primary, --color-accent,
+             --color-accent-hover, --color-bg-white, --font-heading,
+             --radius-card, --transition-base
+     Requires: (none)
+     Responsive: Container padding shrinks at <=1200px; image min-height,
+                 title size, content positioning reduce at <=768px -->
+
+<style>
+/* hero-v1: image-stats-overlay */
+
+.hero-v1 {
+  padding: 0 40px;
+  margin-bottom: 0;
+}
+
+.hero-v1__container {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  border-radius: var(--radius-card, 16px);
+  overflow: hidden;
+  background: var(--color-bg-neutral);
+}
+
+.hero-v1__image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-height: 500px;
+  object-fit: cover;
+}
+
+.hero-v1__content {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+  z-index: 2;
+  max-width: 500px;
+}
+
+.hero-v1__title {
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: hero-v1-fadeUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.hero-v1__title em {
+  font-style: italic;
+}
+
+.hero-v1__subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: hero-v1-fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.hero-v1__cta {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-bg-white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 48px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-base, 0.3s ease),
+              transform 0.2s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: hero-v1-fadeUp 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.hero-v1__cta:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.03);
+}
+
+.hero-v1__stats {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 14px 20px;
+  z-index: 3;
+  min-width: 220px;
+  opacity: 0;
+  animation: hero-v1-fadeUp 0.8s ease forwards;
+  animation-delay: 0.8s;
+}
+
+.hero-v1__stats-inner {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+}
+
+.hero-v1__stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  white-space: nowrap;
+}
+
+.hero-v1__stat.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-v1__stat.exiting {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.hero-v1__stat-number {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-bg-white);
+  line-height: 1;
+}
+
+.hero-v1__stat-divider {
+  flex-shrink: 0;
+}
+
+.hero-v1__stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-bg-white);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+@keyframes hero-v1-fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- 1200px ---- */
+@media (max-width: 1200px) {
+  .hero-v1 {
+    padding: 0 24px;
+  }
+
+  .hero-v1__content {
+    left: 40px;
+    bottom: 60px;
+    max-width: 420px;
+  }
+
+  .hero-v1__title {
+    font-size: 44px;
+  }
+}
+
+/* ---- 768px ---- */
+@media (max-width: 768px) {
+  .hero-v1 {
+    padding: 0 16px;
+  }
+
+  .hero-v1__container {
+    border-radius: 12px;
+  }
+
+  .hero-v1__image img {
+    min-height: 400px;
+  }
+
+  .hero-v1__content {
+    left: 24px;
+    bottom: 40px;
+    max-width: 280px;
+  }
+
+  .hero-v1__title {
+    font-size: 32px;
+  }
+
+  .hero-v1__subtitle {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .hero-v1__cta {
+    padding: 14px 36px;
+    font-size: 12px;
+  }
+}
+</style>
+
+<section class="hero-v1">
+  <div class="hero-v1__container">
+    <picture class="hero-v1__image">
+      <source media="(max-width: 749px)" srcset="{{image_mobile}}">
+      <img src="{{image}}" alt="{{alt}}" loading="eager">
+    </picture>
+    <div class="hero-v1__content">
+      <h1 class="hero-v1__title">{{headline}}</h1>
+      <p class="hero-v1__subtitle">{{subtitle}}</p>
+      <a href="{{cta_url}}" class="hero-v1__cta">{{cta_text}}</a>
+    </div>
+    <div class="hero-v1__stats">
+      <div class="hero-v1__stats-inner">
+        <div class="hero-v1__stat active">
+          <span class="hero-v1__stat-number">{{stat_1_number}}</span>
+          <svg class="hero-v1__stat-divider" width="1" height="18" viewBox="0 0 1 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0.5" y1="0" x2="0.5" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+          </svg>
+          <span class="hero-v1__stat-label">{{stat_1_label}}</span>
+        </div>
+        <div class="hero-v1__stat">
+          <span class="hero-v1__stat-number">{{stat_2_number}}</span>
+          <svg class="hero-v1__stat-divider" width="1" height="18" viewBox="0 0 1 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0.5" y1="0" x2="0.5" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+          </svg>
+          <span class="hero-v1__stat-label">{{stat_2_label}}</span>
+        </div>
+        <div class="hero-v1__stat">
+          <span class="hero-v1__stat-number">{{stat_3_number}}</span>
+          <svg class="hero-v1__stat-divider" width="1" height="18" viewBox="0 0 1 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0.5" y1="0" x2="0.5" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+          </svg>
+          <span class="hero-v1__stat-label">{{stat_3_label}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var stats = document.querySelectorAll('.hero-v1__stat');
+  if (stats.length < 2) return;
+
+  var currentIndex = 0;
+  var INTERVAL = 4000;
+
+  function nextStat() {
+    var current = stats[currentIndex];
+    var nextIndex = (currentIndex + 1) % stats.length;
+    var next = stats[nextIndex];
+
+    current.classList.remove('active');
+    current.classList.add('exiting');
+    next.classList.remove('exiting');
+    next.classList.add('active');
+
+    setTimeout(function() {
+      current.classList.remove('exiting');
+    }, 500);
+
+    currentIndex = nextIndex;
+  }
+
+  setInterval(nextStat, INTERVAL);
+})();
+</script>

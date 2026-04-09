@@ -1,0 +1,205 @@
+<!-- BLOCK: press-v1-interactive-quote-logos
+     Section: Press / Testimonial Quotes
+     Layout: Centered — background image, quote text, logo row
+     Tags: dark-premium, interactive
+     Tokens: --color-bg-neutral, --font-heading
+     Requires: (none)
+     Responsive: 1200px minor adjustments, 768px compact layout -->
+
+<style>
+  .press-v1-section {
+    position: relative;
+    padding: 30px 0;
+    overflow: hidden;
+    color: var(--color-bg-neutral);
+  }
+
+  .press-v1-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .press-v1-bg img {
+    width: 100%;
+    height: calc(100% + 60px);
+    object-fit: cover;
+  }
+
+  .press-v1-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.21);
+  }
+
+  .press-v1-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 54px 3.125rem;
+  }
+
+  .press-v1-quote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-bg-neutral);
+    text-align: center;
+    width: 50%;
+    max-width: calc(100% - 11.25rem);
+    margin: auto 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .press-v1-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-top: auto;
+    padding-top: 40px;
+    width: 100%;
+  }
+
+  .press-v1-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.875rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .press-v1-logo img {
+    display: block;
+    height: 5rem;
+    width: auto;
+    object-fit: contain;
+    transition: all 0.4s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .press-v1-logo:not(.active) img {
+    opacity: 0.5;
+  }
+
+  .press-v1-logo:hover img {
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 1200px) {
+    .press-v1-quote {
+      width: 65%;
+    }
+
+    .press-v1-logo {
+      padding: 0 1.25rem;
+    }
+
+    .press-v1-logo img {
+      height: 4rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .press-v1-quote {
+      width: calc(100% - 4.25rem);
+      max-width: 100%;
+    }
+
+    .press-v1-inner {
+      min-height: 280px;
+      padding: 40px 20px;
+    }
+
+    .press-v1-logo {
+      padding: 0 0.75rem;
+    }
+
+    .press-v1-logo img {
+      height: 3rem;
+    }
+  }
+</style>
+
+<section class="press-v1-section reveal">
+  <div class="press-v1-bg">
+    <img src="{{bg_image}}" alt="{{bg_alt}}" loading="lazy">
+  </div>
+  <div class="press-v1-inner">
+    <p class="press-v1-quote">{{press_1_quote}}</p>
+    <div class="press-v1-logos">
+      <div class="press-v1-logo active" data-index="0" data-quote="{{press_1_quote}}">
+        <img src="{{press_1_logo}}" alt="{{press_1_alt}}">
+      </div>
+      <div class="press-v1-logo" data-index="1" data-quote="{{press_2_quote}}">
+        <img src="{{press_2_logo}}" alt="{{press_2_alt}}">
+      </div>
+      <div class="press-v1-logo" data-index="2" data-quote="{{press_3_quote}}">
+        <img src="{{press_3_logo}}" alt="{{press_3_alt}}">
+      </div>
+      <div class="press-v1-logo" data-index="3" data-quote="{{press_4_quote}}">
+        <img src="{{press_4_logo}}" alt="{{press_4_alt}}">
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+
+    var section = document.currentScript.previousElementSibling;
+    while (section && !section.classList.contains('press-v1-section')) {
+      section = section.previousElementSibling;
+    }
+    if (!section) return;
+
+    var quoteEl = section.querySelector('.press-v1-quote');
+    var logos = section.querySelectorAll('.press-v1-logo');
+    var autoTimer;
+
+    if (!quoteEl || !logos.length) return;
+
+    function switchQuote(index) {
+      var targetLogo = logos[index];
+      if (!targetLogo) return;
+
+      quoteEl.style.opacity = '0';
+      setTimeout(function() {
+        quoteEl.textContent = targetLogo.getAttribute('data-quote');
+        quoteEl.style.opacity = '1';
+      }, 250);
+
+      logos.forEach(function(l) { l.classList.remove('active'); });
+      targetLogo.classList.add('active');
+    }
+
+    function startAutoRotate() {
+      autoTimer = setInterval(function() {
+        var current = section.querySelector('.press-v1-logo.active');
+        var currentIdx = parseInt(current ? current.getAttribute('data-index') : '0', 10);
+        var next = (currentIdx + 1) % logos.length;
+        switchQuote(next);
+      }, 6000);
+    }
+
+    logos.forEach(function(logo) {
+      logo.addEventListener('click', function() {
+        var idx = parseInt(logo.getAttribute('data-index'), 10);
+        switchQuote(idx);
+        clearInterval(autoTimer);
+        startAutoRotate();
+      });
+    });
+
+    startAutoRotate();
+  })();
+</script>

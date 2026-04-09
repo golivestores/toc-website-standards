@@ -1,0 +1,356 @@
+<!-- BLOCK: products-v5-minimal-editorial-slider
+     Section: Products / Featured Editorial
+     Layout: Header with left title + right controls (view-all link, prev/next arrows).
+             Horizontal scroll grid (grid-auto-flow: column, scroll-snap). Each card:
+             dual images (hover swap) + type + title link + price + variant. Sold-out badge.
+     Tags: editorial-bold, minimal, interactive
+     Tokens: --font-heading, --font-body, --color-text-primary, --color-text-secondary,
+             --color-text-muted, --color-bg-white, --color-accent, --radius-card,
+             --color-badge-bg, --color-badge-text
+     Requires: container
+     Responsive: 3-col grid default, 3-col reduced padding at ≤1200px, single-col 75% at ≤768px -->
+
+<style>
+/* products-v5: minimal-editorial-slider */
+
+.products-v5-section {
+  padding-block: 24px 48px;
+  padding-inline: 24px;
+}
+
+.products-v5-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  color: var(--color-text-primary);
+}
+
+.products-v5-title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.products-v5-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.products-v5-view-all {
+  display: inline-block;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  text-transform: lowercase;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.products-v5-view-all:hover {
+  border-bottom-color: transparent;
+}
+
+.products-v5-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.products-v5-nav-btn {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-size: 28px;
+}
+
+.products-v5-nav-btn:hover {
+  color: var(--color-accent);
+}
+
+.products-v5-nav-btn:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+  pointer-events: none;
+}
+
+.products-v5-nav-btn svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  display: block;
+}
+
+.products-v5-list {
+  scrollbar-width: none;
+  overflow-y: hidden;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  display: grid;
+  grid-auto-columns: calc((100% - 16px * 2) / 3);
+  grid-auto-flow: column;
+  gap: 16px;
+  scroll-snap-type: x mandatory;
+}
+
+.products-v5-list::-webkit-scrollbar {
+  display: none;
+}
+
+.products-v5-item {
+  scroll-snap-align: start;
+}
+
+.products-v5-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: "media" auto "content" 1fr;
+}
+
+.products-v5-card-media {
+  grid-area: media;
+  width: 100%;
+  border-radius: var(--radius-card);
+  display: block;
+}
+
+.products-v5-card-hover-media {
+  position: relative;
+  display: none;
+  z-index: -1;
+  grid-area: media;
+  width: 100%;
+  border-radius: var(--radius-card);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .products-v5-card:hover .products-v5-card-hover-media {
+    display: block;
+    z-index: 1;
+  }
+}
+
+.products-v5-card-content {
+  padding-left: 4px;
+  padding-top: 4px;
+  grid-area: content;
+}
+
+.products-v5-card-type {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  text-transform: lowercase;
+  margin-bottom: 2px;
+  color: var(--color-text-secondary);
+}
+
+.products-v5-card-title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.products-v5-card-price {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.products-v5-card-variant {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+.products-v5-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.products-v5-card-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.products-v5-badge {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  z-index: 2;
+  padding: 4px;
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+}
+
+.products-v5-badge-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  display: block;
+}
+
+@media (max-width: 1200px) {
+  .products-v5-section {
+    padding-inline: 16px;
+  }
+
+  .products-v5-list {
+    grid-auto-columns: calc((100% - 16px * 2) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .products-v5-section {
+    padding-block: 24px;
+    padding-inline: 12px;
+  }
+
+  .products-v5-list {
+    grid-auto-columns: 75%;
+  }
+
+  .products-v5-nav {
+    display: none;
+  }
+
+  .products-v5-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section class="products-v5-section">
+  <div class="container">
+    <div class="products-v5-header">
+      <h2 class="products-v5-title">{{title}}</h2>
+      <div class="products-v5-controls">
+        <a href="{{view_all_url}}" class="products-v5-view-all">{{view_all_text}}</a>
+        <div class="products-v5-nav">
+          <button class="products-v5-nav-btn" data-dir="prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button class="products-v5-nav-btn" data-dir="next" aria-label="Next">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="products-v5-list">
+      <li class="products-v5-item">
+        <div class="products-v5-card">
+          <span class="products-v5-badge"><span class="products-v5-badge-text">{{product_1_badge}}</span></span>
+          <img class="products-v5-card-media" src="{{product_1_image}}" alt="{{product_1_alt}}" loading="lazy">
+          <img class="products-v5-card-hover-media" src="{{product_1_hover_image}}" alt="{{product_1_alt}}" loading="lazy">
+          <div class="products-v5-card-content">
+            <p class="products-v5-card-type">{{product_1_type}}</p>
+            <h3 class="products-v5-card-title">
+              <a href="{{product_1_url}}" class="products-v5-card-link">{{product_1_title}}</a>
+            </h3>
+            <p class="products-v5-card-price">{{product_1_price}}</p>
+            <p class="products-v5-card-variant">{{product_1_variant}}</p>
+          </div>
+        </div>
+      </li>
+      <li class="products-v5-item">
+        <div class="products-v5-card">
+          <img class="products-v5-card-media" src="{{product_2_image}}" alt="{{product_2_alt}}" loading="lazy">
+          <img class="products-v5-card-hover-media" src="{{product_2_hover_image}}" alt="{{product_2_alt}}" loading="lazy">
+          <div class="products-v5-card-content">
+            <p class="products-v5-card-type">{{product_2_type}}</p>
+            <h3 class="products-v5-card-title">
+              <a href="{{product_2_url}}" class="products-v5-card-link">{{product_2_title}}</a>
+            </h3>
+            <p class="products-v5-card-price">{{product_2_price}}</p>
+            <p class="products-v5-card-variant">{{product_2_variant}}</p>
+          </div>
+        </div>
+      </li>
+      <li class="products-v5-item">
+        <div class="products-v5-card">
+          <img class="products-v5-card-media" src="{{product_3_image}}" alt="{{product_3_alt}}" loading="lazy">
+          <img class="products-v5-card-hover-media" src="{{product_3_hover_image}}" alt="{{product_3_alt}}" loading="lazy">
+          <div class="products-v5-card-content">
+            <p class="products-v5-card-type">{{product_3_type}}</p>
+            <h3 class="products-v5-card-title">
+              <a href="{{product_3_url}}" class="products-v5-card-link">{{product_3_title}}</a>
+            </h3>
+            <p class="products-v5-card-price">{{product_3_price}}</p>
+            <p class="products-v5-card-variant">{{product_3_variant}}</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var section = document.querySelector('.products-v5-section');
+  if (!section) return;
+
+  var list = section.querySelector('.products-v5-list');
+  var prevBtn = section.querySelector('[data-dir="prev"]');
+  var nextBtn = section.querySelector('[data-dir="next"]');
+
+  if (!list || !prevBtn || !nextBtn) return;
+
+  function getScrollAmount() {
+    var item = list.querySelector('.products-v5-item');
+    if (!item) return 300;
+    return item.offsetWidth + 16;
+  }
+
+  function updateButtons() {
+    var scrollLeft = Math.round(list.scrollLeft);
+    var maxScroll = list.scrollWidth - list.clientWidth;
+    prevBtn.disabled = scrollLeft <= 0;
+    nextBtn.disabled = scrollLeft >= maxScroll - 1;
+  }
+
+  prevBtn.addEventListener('click', function() {
+    list.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', function() {
+    list.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+  });
+
+  list.addEventListener('scroll', updateButtons, { passive: true });
+  updateButtons();
+})();
+</script>

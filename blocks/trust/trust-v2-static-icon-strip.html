@@ -1,0 +1,110 @@
+<!-- BLOCK: trust-v2-static-icon-strip
+     Section: Trust Bar
+     Layout: Dark background horizontal strip with centered
+             flex row of icon+text items. Static, no animation.
+             Wraps on smaller screens.
+     Tags: dark-premium trust-signal minimal
+     Tokens: --color-dark, --color-bg-white
+     Requires: (none)
+     Responsive: Reduced gap and padding at <=1200px,
+                 further reduced at <=768px with wrapping -->
+
+<style>
+/* trust-v2: static-icon-strip */
+
+.trust-v2-strip {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 24px 40px 29px;
+  background: var(--color-dark);
+  flex-wrap: wrap;
+}
+
+.trust-v2-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05375rem;
+  text-transform: uppercase;
+  color: var(--color-bg-white);
+  line-height: 1.333;
+}
+
+.trust-v2-icon {
+  height: 55px;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-v2-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.trust-v2-icon img {
+  height: 55px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 1200px */
+@media (max-width: 1200px) {
+  .trust-v2-strip {
+    gap: 24px;
+    padding: 24px 30px;
+  }
+  .trust-v2-icon,
+  .trust-v2-icon img {
+    height: 48px;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .trust-v2-strip {
+    gap: 20px;
+    padding: 32px 20px;
+  }
+  .trust-v2-icon,
+  .trust-v2-icon img {
+    height: 42px;
+  }
+  .trust-v2-item {
+    font-size: 0.65rem;
+  }
+}
+</style>
+
+<div class="trust-v2-strip">
+  <div class="trust-v2-item">
+    <span class="trust-v2-icon">
+      <img src="{{trust_1_icon}}" alt="{{trust_1_alt}}" loading="lazy">
+    </span>
+    {{trust_1_text}}
+  </div>
+  <div class="trust-v2-item">
+    <span class="trust-v2-icon">
+      <img src="{{trust_2_icon}}" alt="{{trust_2_alt}}" loading="lazy">
+    </span>
+    {{trust_2_text}}
+  </div>
+  <div class="trust-v2-item">
+    <span class="trust-v2-icon">
+      <img src="{{trust_3_icon}}" alt="{{trust_3_alt}}" loading="lazy">
+    </span>
+    {{trust_3_text}}
+  </div>
+  <div class="trust-v2-item">
+    <span class="trust-v2-icon">
+      <img src="{{trust_4_icon}}" alt="{{trust_4_alt}}" loading="lazy">
+    </span>
+    {{trust_4_text}}
+  </div>
+</div>

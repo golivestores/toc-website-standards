@@ -1,0 +1,250 @@
+<!-- BLOCK: pdp-hero-v1-gallery-info-ugc
+     Section: PDP Hero
+     Layout: Left gallery with thumbnail nav and arrows + right info card
+             with variant selector, accordion, ATC button + UGC video section.
+     Tags: clean-warm, interactive, conversion
+     Tokens: --color-primary, --color-primary-dark, --color-dark,
+             --color-bg-white, --color-bg-neutral, --color-text-secondary,
+             --color-dark-card, --font-heading, --font-body, --color-star,
+             --color-star-empty, --radius-card, --radius-button
+     Requires: (none)
+     Responsive: stacked at ≤1200px, single-col at ≤768px -->
+<section class="pdp-hero-v1">
+  <!-- Gallery -->
+  <div class="pdp-hero-v1-gallery">
+    <div class="pdp-hero-v1-gallery__main">
+      <img class="pdp-hero-v1-gallery__img" src="{{main_image}}" alt="{{main_image_alt}}" data-index="0">
+      <button class="pdp-hero-v1-gallery__arrow pdp-hero-v1-gallery__arrow--prev" aria-label="Previous image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="pdp-hero-v1-gallery__arrow pdp-hero-v1-gallery__arrow--next" aria-label="Next image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
+      </button>
+      <div class="pdp-hero-v1-gallery__thumbs">
+        <button class="pdp-hero-v1-gallery__thumb active" data-index="0"><img src="{{thumb_1_image}}" alt="Thumb 1"></button>
+        <button class="pdp-hero-v1-gallery__thumb" data-index="1"><img src="{{thumb_2_image}}" alt="Thumb 2"></button>
+        <button class="pdp-hero-v1-gallery__thumb" data-index="2"><img src="{{thumb_3_image}}" alt="Thumb 3"></button>
+        <button class="pdp-hero-v1-gallery__thumb" data-index="3"><img src="{{thumb_4_image}}" alt="Thumb 4"></button>
+        <button class="pdp-hero-v1-gallery__thumb" data-index="4"><img src="{{thumb_5_image}}" alt="Thumb 5"></button>
+      </div>
+    </div>
+  </div>
+  <!-- Info -->
+  <div class="pdp-hero-v1-info">
+    <div class="pdp-hero-v1-card">
+      <h1 class="pdp-hero-v1-title">{{product_title}}</h1>
+      <p class="pdp-hero-v1-subtitle">{{product_subtitle}}</p>
+      <div class="pdp-hero-v1-rating">
+        <span class="pdp-hero-v1-rating__stars" aria-label="{{rating}} out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-star-empty)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+        </span>
+        <span class="pdp-hero-v1-rating__count">{{review_count}} Reviews</span>
+      </div>
+      <hr class="pdp-hero-v1-divider">
+      <!-- Callout Carousel -->
+      <div class="pdp-hero-v1-callout">
+        <svg class="pdp-hero-v1-callout__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div class="pdp-hero-v1-callout__slider">
+          <div class="pdp-hero-v1-callout__track">
+            <div class="pdp-hero-v1-callout__slide">{{callout_1}}</div>
+            <div class="pdp-hero-v1-callout__slide">{{callout_2}}</div>
+            <div class="pdp-hero-v1-callout__slide">{{callout_3}}</div>
+          </div>
+        </div>
+        <button class="pdp-hero-v1-callout__next" aria-label="Next callout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </div>
+      <hr class="pdp-hero-v1-divider">
+      <p class="pdp-hero-v1-desc">{{product_description}}</p>
+      <a href="#supplement-facts" class="pdp-hero-v1-supplement">VIEW SUPPLEMENT FACTS</a>
+      <p class="pdp-hero-v1-size-label">Size:</p>
+      <div class="pdp-hero-v1-variants">
+        <button class="pdp-hero-v1-variant active" data-price="{{variant_1_price}}">{{variant_1_label}}</button>
+        <button class="pdp-hero-v1-variant" data-price="{{variant_2_price}}">{{variant_2_label}}</button>
+      </div>
+      <div class="pdp-hero-v1-purchase">
+        <input type="radio" name="pdp-hero-v1-freq" id="pdp-hero-v1-onetime" checked>
+        <label for="pdp-hero-v1-onetime">One-time purchase</label>
+        <span class="pdp-hero-v1-purchase__price">{{product_price}}</span>
+      </div>
+      <button class="pdp-hero-v1-atc">{{add_to_cart_text}}</button>
+      <p class="pdp-hero-v1-loyalty">LOYALTY POINTS ON EVERY ORDER</p>
+      <!-- Accordions -->
+      <div class="pdp-hero-v1-accordions">
+        <div class="pdp-hero-v1-accordion">
+          <button class="pdp-hero-v1-accordion__header" aria-expanded="false">INGREDIENTS<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="pdp-hero-v1-accordion__body"><p>Ingredient details go here.</p></div>
+        </div>
+        <div class="pdp-hero-v1-accordion">
+          <button class="pdp-hero-v1-accordion__header" aria-expanded="false">BENEFITS<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="pdp-hero-v1-accordion__body"><ul><li>Benefit one</li><li>Benefit two</li></ul></div>
+        </div>
+        <div class="pdp-hero-v1-accordion">
+          <button class="pdp-hero-v1-accordion__header" aria-expanded="false">HOW TO USE<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="pdp-hero-v1-accordion__body"><p>Usage instructions go here.</p></div>
+        </div>
+      </div>
+      <a href="#faq" class="pdp-hero-v1-faq">More questions? Jump to FAQs</a>
+    </div>
+    <!-- UGC Videos -->
+    <div class="pdp-hero-v1-ugc">
+      <div class="pdp-hero-v1-ugc__header">
+        <h2 class="pdp-hero-v1-ugc__title">Loved by thousands</h2>
+        <span class="pdp-hero-v1-ugc__rating">{{rating}} <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--color-star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg> ({{review_count}})</span>
+      </div>
+      <div class="pdp-hero-v1-ugc__grid">
+        <div class="pdp-hero-v1-ugc__card">
+          <video class="pdp-hero-v1-ugc__video" src="{{ugc_video_1_src}}" poster="{{ugc_video_1_poster}}" playsinline preload="none" muted loop></video>
+          <button class="pdp-hero-v1-ugc__play" aria-label="Play video">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--color-bg-white)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <div class="pdp-hero-v1-ugc__quote">{{ugc_quote_1}}</div>
+        </div>
+        <div class="pdp-hero-v1-ugc__card">
+          <video class="pdp-hero-v1-ugc__video" src="{{ugc_video_2_src}}" poster="{{ugc_video_2_poster}}" playsinline preload="none" muted loop></video>
+          <button class="pdp-hero-v1-ugc__play" aria-label="Play video">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--color-bg-white)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <div class="pdp-hero-v1-ugc__quote">{{ugc_quote_2}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pdp-hero-v1{display:flex;gap:24px;max-width:1360px;margin:0 auto;padding:16px 40px 60px;align-items:flex-start;font-family:var(--font-body)}
+.pdp-hero-v1-gallery{flex:1;min-width:0}
+.pdp-hero-v1-gallery__main{position:relative;background:var(--color-bg-neutral);border-radius:var(--radius-card,12px);overflow:hidden;aspect-ratio:1/1}
+.pdp-hero-v1-gallery__img{width:100%;height:100%;object-fit:contain;transition:opacity .3s ease}
+.pdp-hero-v1-gallery__arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,0.15);background:var(--color-bg-white);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-dark);transition:background .2s}
+.pdp-hero-v1-gallery__arrow:hover{background:var(--color-bg-neutral)}
+.pdp-hero-v1-gallery__arrow--prev{left:12px}
+.pdp-hero-v1-gallery__arrow--next{right:12px}
+.pdp-hero-v1-gallery__thumbs{position:absolute;bottom:16px;left:16px;display:flex;flex-direction:column;gap:6px}
+.pdp-hero-v1-gallery__thumb{width:56px;height:56px;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--color-bg-white);cursor:pointer;padding:0}
+.pdp-hero-v1-gallery__thumb.active{border-color:var(--color-dark)}
+.pdp-hero-v1-gallery__thumb img{width:100%;height:100%;object-fit:cover}
+.pdp-hero-v1-info{width:480px;flex-shrink:0}
+.pdp-hero-v1-card{background:var(--color-bg-neutral);border-radius:var(--radius-card,12px);padding:36px 32px}
+.pdp-hero-v1-title{font-family:var(--font-heading);font-size:36px;font-weight:400;color:var(--color-dark);text-transform:uppercase;margin:0 0 4px;line-height:1.15}
+.pdp-hero-v1-subtitle{font-size:14px;color:var(--color-text-secondary);margin:0 0 12px}
+.pdp-hero-v1-rating{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pdp-hero-v1-rating__stars{display:flex;gap:2px}
+.pdp-hero-v1-rating__count{font-size:13px;color:var(--color-text-secondary)}
+.pdp-hero-v1-divider{border:none;border-top:1px solid rgba(0,0,0,0.12);margin:16px 0}
+.pdp-hero-v1-callout{display:flex;align-items:center;gap:10px}
+.pdp-hero-v1-callout__icon{flex-shrink:0}
+.pdp-hero-v1-callout__slider{flex:1;overflow:hidden;height:40px;position:relative}
+.pdp-hero-v1-callout__track{display:flex;flex-direction:column;transition:transform .5s ease}
+.pdp-hero-v1-callout__slide{font-size:13px;color:var(--color-dark);height:40px;display:flex;align-items:center;flex-shrink:0}
+.pdp-hero-v1-callout__next{background:none;border:none;cursor:pointer;color:var(--color-dark);padding:4px;display:flex}
+.pdp-hero-v1-desc{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin:0 0 12px}
+.pdp-hero-v1-supplement{font-size:13px;font-weight:600;color:var(--color-dark);text-decoration:underline;display:inline-block;margin-bottom:20px}
+.pdp-hero-v1-size-label{font-size:13px;font-weight:600;color:var(--color-dark);margin:0 0 10px;text-transform:uppercase}
+.pdp-hero-v1-variants{display:flex;gap:10px;margin-bottom:20px}
+.pdp-hero-v1-variant{padding:12px 28px;border:1.5px solid rgba(0,0,0,0.15);border-radius:var(--radius-button,30px);background:var(--color-bg-white);font-size:14px;font-family:var(--font-body);cursor:pointer;transition:all .2s}
+.pdp-hero-v1-variant.active{border-color:var(--color-primary);background:var(--color-primary);color:var(--color-bg-white)}
+.pdp-hero-v1-purchase{display:flex;align-items:center;gap:12px;padding:18px 20px;border:1.5px solid var(--color-dark);border-radius:10px;margin-bottom:16px;background:var(--color-bg-white)}
+.pdp-hero-v1-purchase label{font-size:14px;color:var(--color-dark);flex:1;cursor:pointer}
+.pdp-hero-v1-purchase__price{font-size:16px;font-weight:700;color:var(--color-dark)}
+.pdp-hero-v1-atc{width:100%;padding:16px 32px;background:var(--color-primary);color:var(--color-bg-white);border:none;border-radius:var(--radius-button,30px);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:var(--font-body);transition:background .2s}
+.pdp-hero-v1-atc:hover{background:var(--color-primary-dark)}
+.pdp-hero-v1-loyalty{font-size:12px;color:var(--color-text-secondary);text-align:center;margin:12px 0 0;text-transform:uppercase;letter-spacing:.5px}
+.pdp-hero-v1-accordions{border-top:1px solid rgba(0,0,0,0.12);margin-top:24px}
+.pdp-hero-v1-accordion{border-bottom:1px solid rgba(0,0,0,0.12)}
+.pdp-hero-v1-accordion__header{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px;font-weight:700;text-transform:uppercase;background:none;border:none;cursor:pointer;color:var(--color-dark);font-family:var(--font-body);letter-spacing:.5px}
+.pdp-hero-v1-accordion__header svg{transition:transform .3s}
+.pdp-hero-v1-accordion.open .pdp-hero-v1-accordion__header svg{transform:rotate(180deg)}
+.pdp-hero-v1-accordion__body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;padding:0;font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.pdp-hero-v1-accordion.open .pdp-hero-v1-accordion__body{max-height:600px;padding:0 0 20px}
+.pdp-hero-v1-accordion__body ul{margin:0;padding-left:20px}
+.pdp-hero-v1-accordion__body li{margin-bottom:6px}
+.pdp-hero-v1-faq{display:inline-block;margin-top:20px;font-size:13px;color:var(--color-primary);text-decoration:underline;font-weight:600}
+/* UGC */
+.pdp-hero-v1-ugc{margin-top:32px}
+.pdp-hero-v1-ugc__header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.pdp-hero-v1-ugc__title{font-family:var(--font-heading);font-size:32px;font-weight:400;color:var(--color-dark);margin:0}
+.pdp-hero-v1-ugc__rating{font-size:14px;color:var(--color-dark);display:flex;align-items:center;gap:4px}
+.pdp-hero-v1-ugc__grid{display:flex;gap:16px}
+.pdp-hero-v1-ugc__card{position:relative;flex:1;border-radius:var(--radius-card,12px);overflow:hidden;aspect-ratio:3/4;background:var(--color-dark-card)}
+.pdp-hero-v1-ugc__video{width:100%;height:100%;object-fit:cover}
+.pdp-hero-v1-ugc__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,0.45);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+.pdp-hero-v1-ugc__play.is-playing{opacity:0}
+.pdp-hero-v1-ugc__card:hover .pdp-hero-v1-ugc__play.is-playing{opacity:.6}
+.pdp-hero-v1-ugc__quote{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(255,255,255,0.85);backdrop-filter:blur(4px);padding:12px 16px;border-radius:8px;font-size:13px;color:var(--color-dark);line-height:1.4}
+/* 1200px */
+@media(max-width:1200px){
+  .pdp-hero-v1{padding:16px 24px 40px;gap:20px}
+  .pdp-hero-v1-info{width:420px}
+  .pdp-hero-v1-card{padding:28px 24px}
+  .pdp-hero-v1-title{font-size:30px}
+  .pdp-hero-v1-ugc__title{font-size:26px}
+}
+/* 768px */
+@media(max-width:768px){
+  .pdp-hero-v1{flex-direction:column;padding:12px 16px 32px;gap:16px}
+  .pdp-hero-v1-info{width:100%}
+  .pdp-hero-v1-gallery__thumbs{flex-direction:row;bottom:12px;left:50%;transform:translateX(-50%)}
+  .pdp-hero-v1-gallery__thumb{width:44px;height:44px}
+  .pdp-hero-v1-card{padding:24px 20px}
+  .pdp-hero-v1-title{font-size:26px}
+  .pdp-hero-v1-variant{padding:10px 20px;font-size:13px}
+  .pdp-hero-v1-ugc__header{flex-direction:column;gap:4px}
+  .pdp-hero-v1-ugc__title{font-size:24px}
+}
+</style>
+
+<script>
+(function(){"use strict";
+  const B=".pdp-hero-v1";
+  const root=document.querySelector(B);
+  if(!root)return;
+  /* Gallery */
+  const mainImg=root.querySelector(B+"-gallery__img");
+  const thumbs=root.querySelectorAll(B+"-gallery__thumb");
+  const images=Array.from(thumbs).map(t=>t.querySelector("img").src);
+  let idx=0;
+  function showImg(i){idx=(i+images.length)%images.length;mainImg.src=images[idx];thumbs.forEach((t,j)=>t.classList.toggle("active",j===idx))}
+  thumbs.forEach(t=>t.addEventListener("click",()=>showImg(+t.dataset.index)));
+  root.querySelector(B+"-gallery__arrow--prev").addEventListener("click",()=>showImg(idx-1));
+  root.querySelector(B+"-gallery__arrow--next").addEventListener("click",()=>showImg(idx+1));
+  /* Callout carousel */
+  const track=root.querySelector(B+"-callout__track");
+  const slides=track?track.children.length:0;
+  let ci=0;
+  function nextCallout(){ci=(ci+1)%slides;track.style.transform="translateY(-"+(ci*40)+"px)"}
+  let timer=setInterval(nextCallout,4000);
+  const cBtn=root.querySelector(B+"-callout__next");
+  if(cBtn)cBtn.addEventListener("click",()=>{clearInterval(timer);nextCallout();timer=setInterval(nextCallout,4000)});
+  /* Variants */
+  root.querySelectorAll(B+"-variant").forEach(v=>v.addEventListener("click",function(){
+    root.querySelectorAll(B+"-variant").forEach(b=>b.classList.remove("active"));
+    this.classList.add("active");
+    const p=root.querySelector(B+"-purchase__price");
+    if(p&&this.dataset.price)p.textContent=this.dataset.price;
+  }));
+  /* Accordions */
+  root.querySelectorAll(B+"-accordion__header").forEach(h=>h.addEventListener("click",function(){
+    const acc=this.parentElement;const wasOpen=acc.classList.contains("open");
+    root.querySelectorAll(B+"-accordion").forEach(a=>a.classList.remove("open"));
+    root.querySelectorAll(B+"-accordion__header").forEach(h2=>h2.setAttribute("aria-expanded","false"));
+    if(!wasOpen){acc.classList.add("open");this.setAttribute("aria-expanded","true")}
+  }));
+  /* UGC video */
+  root.querySelectorAll(B+"-ugc__play").forEach(btn=>{
+    btn.addEventListener("click",function(){
+      const card=this.closest(B+"-ugc__card");
+      const vid=card.querySelector("video");
+      const playing=this.classList.contains("is-playing");
+      root.querySelectorAll(B+"-ugc__card video").forEach(v=>{v.pause();v.closest(B+"-ugc__card").querySelector(B+"-ugc__play").classList.remove("is-playing")});
+      if(!playing){vid.play();this.classList.add("is-playing")}
+    });
+  });
+})();
+</script>

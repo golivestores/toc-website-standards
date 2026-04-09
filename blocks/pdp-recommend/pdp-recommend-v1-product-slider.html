@@ -1,0 +1,462 @@
+<!-- BLOCK: pdp-recommend-v1-product-slider
+     Section: PDP Recommendations
+     Layout: "You May Also Like" title. Horizontal draggable slider
+             (4 visible cards). Each card: 1:1 image with badge overlay,
+             star rating + review count, product name, description,
+             full-width CTA button with price. Bottom: progress bar
+             + prev/next arrow buttons.
+     Tags: interactive, clean-warm, conversion
+     Tokens: --font-heading, --font-body, --color-primary, --color-primary-dark,
+             --color-dark, --color-bg-white, --color-bg-neutral,
+             --color-text-secondary, --color-star, --radius-card,
+             --transition-base
+     Requires: product-badge
+     Responsive: 3-col at <=1200px, 2-col at <=768px -->
+
+<style>
+/* pdp-rec-v1: product-slider */
+
+.pdp-rec-v1-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+}
+
+.pdp-rec-v1-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--color-dark);
+  margin: 0 0 32px;
+}
+
+.pdp-rec-v1-slider {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.pdp-rec-v1-slider:active {
+  cursor: grabbing;
+}
+
+.pdp-rec-v1-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.pdp-rec-v1-card {
+  flex: 0 0 calc((100% - 48px) / 4);
+  background: var(--color-bg-white);
+  border-radius: var(--radius-card, 12px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.pdp-rec-v1-image {
+  position: relative;
+  background: var(--color-bg-neutral);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.pdp-rec-v1-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-rec-v1-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.pdp-rec-v1-info {
+  padding: 16px 16px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp-rec-v1-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.pdp-rec-v1-stars {
+  color: var(--color-star, #f5a623);
+  font-size: 14px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.pdp-rec-v1-review-count {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.pdp-rec-v1-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-dark);
+  margin: 0 0 6px;
+}
+
+.pdp-rec-v1-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  flex: 1;
+}
+
+.pdp-rec-v1-cta {
+  display: block;
+  text-align: center;
+  padding: 14px 16px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--transition-base, 0.2s ease);
+}
+
+.pdp-rec-v1-cta:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Controls: progress bar + arrows */
+.pdp-rec-v1-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.pdp-rec-v1-progress {
+  flex: 1;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  margin-right: 20px;
+  overflow: hidden;
+}
+
+.pdp-rec-v1-progress-bar {
+  height: 100%;
+  background: var(--color-dark);
+  border-radius: 2px;
+  width: 25%;
+  transition: width 0.3s ease;
+}
+
+.pdp-rec-v1-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.pdp-rec-v1-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-dark);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-base, 0.2s ease),
+              color var(--transition-base, 0.2s ease);
+  color: var(--color-dark);
+}
+
+.pdp-rec-v1-arrow:hover {
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+}
+
+.pdp-rec-v1-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pdp-rec-v1-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Responsive: 1200px — 3 columns */
+@media (max-width: 1200px) {
+  .pdp-rec-v1-section {
+    padding: 48px 30px 60px;
+  }
+
+  .pdp-rec-v1-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+}
+
+/* Responsive: 768px — 2 columns */
+@media (max-width: 768px) {
+  .pdp-rec-v1-section {
+    padding: 40px 20px 60px;
+  }
+
+  .pdp-rec-v1-title {
+    font-size: 28px;
+  }
+
+  .pdp-rec-v1-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+</style>
+
+<section class="pdp-rec-v1-section">
+  <h2 class="pdp-rec-v1-title">{{section_title}}</h2>
+
+  <div class="pdp-rec-v1-slider" data-pdp-rec-v1="slider">
+    <div class="pdp-rec-v1-track" data-pdp-rec-v1="track">
+
+      <!-- Card 1 -->
+      <div class="pdp-rec-v1-card">
+        <div class="pdp-rec-v1-image">
+          <div class="pdp-rec-v1-badges">
+            <span class="badge badge--bestseller">{{product_1_badge}}</span>
+          </div>
+          <img src="{{product_1_image}}" alt="{{product_1_alt}}" loading="lazy">
+        </div>
+        <div class="pdp-rec-v1-info">
+          <div class="pdp-rec-v1-rating">
+            <span class="pdp-rec-v1-stars">{{product_1_rating}}</span>
+            <span class="pdp-rec-v1-review-count">({{product_1_review_count}})</span>
+          </div>
+          <h3 class="pdp-rec-v1-name">{{product_1_name}}</h3>
+          <p class="pdp-rec-v1-desc">{{product_1_desc}}</p>
+        </div>
+        <a href="{{product_1_url}}" class="pdp-rec-v1-cta">SHOP NOW - {{product_1_price}}</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="pdp-rec-v1-card">
+        <div class="pdp-rec-v1-image">
+          <div class="pdp-rec-v1-badges">
+            <span class="badge badge--bestseller">{{product_2_badge}}</span>
+          </div>
+          <img src="{{product_2_image}}" alt="{{product_2_alt}}" loading="lazy">
+        </div>
+        <div class="pdp-rec-v1-info">
+          <div class="pdp-rec-v1-rating">
+            <span class="pdp-rec-v1-stars">{{product_2_rating}}</span>
+            <span class="pdp-rec-v1-review-count">({{product_2_review_count}})</span>
+          </div>
+          <h3 class="pdp-rec-v1-name">{{product_2_name}}</h3>
+          <p class="pdp-rec-v1-desc">{{product_2_desc}}</p>
+        </div>
+        <a href="{{product_2_url}}" class="pdp-rec-v1-cta">SHOP NOW - {{product_2_price}}</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="pdp-rec-v1-card">
+        <div class="pdp-rec-v1-image">
+          <div class="pdp-rec-v1-badges">
+            <span class="badge badge--bestseller">{{product_3_badge}}</span>
+          </div>
+          <img src="{{product_3_image}}" alt="{{product_3_alt}}" loading="lazy">
+        </div>
+        <div class="pdp-rec-v1-info">
+          <div class="pdp-rec-v1-rating">
+            <span class="pdp-rec-v1-stars">{{product_3_rating}}</span>
+            <span class="pdp-rec-v1-review-count">({{product_3_review_count}})</span>
+          </div>
+          <h3 class="pdp-rec-v1-name">{{product_3_name}}</h3>
+          <p class="pdp-rec-v1-desc">{{product_3_desc}}</p>
+        </div>
+        <a href="{{product_3_url}}" class="pdp-rec-v1-cta">SHOP NOW - {{product_3_price}}</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="pdp-rec-v1-card">
+        <div class="pdp-rec-v1-image">
+          <div class="pdp-rec-v1-badges">
+            <span class="badge badge--bestseller">{{product_4_badge}}</span>
+          </div>
+          <img src="{{product_4_image}}" alt="{{product_4_alt}}" loading="lazy">
+        </div>
+        <div class="pdp-rec-v1-info">
+          <div class="pdp-rec-v1-rating">
+            <span class="pdp-rec-v1-stars">{{product_4_rating}}</span>
+            <span class="pdp-rec-v1-review-count">({{product_4_review_count}})</span>
+          </div>
+          <h3 class="pdp-rec-v1-name">{{product_4_name}}</h3>
+          <p class="pdp-rec-v1-desc">{{product_4_desc}}</p>
+        </div>
+        <a href="{{product_4_url}}" class="pdp-rec-v1-cta">SHOP NOW - {{product_4_price}}</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pdp-rec-v1-controls">
+    <div class="pdp-rec-v1-progress">
+      <div class="pdp-rec-v1-progress-bar" data-pdp-rec-v1="progress"></div>
+    </div>
+    <div class="pdp-rec-v1-arrows">
+      <button class="pdp-rec-v1-arrow" data-pdp-rec-v1="prev" aria-label="Previous recommendations">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="pdp-rec-v1-arrow" data-pdp-rec-v1="next" aria-label="Next recommendations">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.querySelector('.pdp-rec-v1-section');
+  if (!root) return;
+
+  var slider = root.querySelector('[data-pdp-rec-v1="slider"]');
+  var track = root.querySelector('[data-pdp-rec-v1="track"]');
+  var prevBtn = root.querySelector('[data-pdp-rec-v1="prev"]');
+  var nextBtn = root.querySelector('[data-pdp-rec-v1="next"]');
+  var progressBar = root.querySelector('[data-pdp-rec-v1="progress"]');
+  if (!slider || !track) return;
+
+  var isDragging = false;
+  var startX = 0;
+  var scrollStart = 0;
+  var currentTranslate = 0;
+
+  function getCardWidth() {
+    var card = track.querySelector('.pdp-rec-v1-card');
+    if (!card) return 300;
+    var gap = parseInt(getComputedStyle(track).gap) || 16;
+    return card.offsetWidth + gap;
+  }
+
+  function getMaxScroll() {
+    return Math.max(0, track.scrollWidth - slider.offsetWidth);
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(Math.max(val, min), max);
+  }
+
+  function setTranslate(val, smooth) {
+    currentTranslate = clamp(val, -getMaxScroll(), 0);
+    track.style.transition = smooth
+      ? 'transform 0.4s cubic-bezier(0.25,0.1,0.25,1)'
+      : 'none';
+    track.style.transform = 'translateX(' + currentTranslate + 'px)';
+    updateProgress();
+    updateArrows();
+  }
+
+  function snapToGrid() {
+    var cardW = getCardWidth();
+    var snapped = Math.round(-currentTranslate / cardW) * cardW;
+    setTranslate(-snapped, true);
+  }
+
+  function updateProgress() {
+    if (!progressBar) return;
+    var max = getMaxScroll();
+    var pct = max > 0 ? (-currentTranslate / max) * 100 : 0;
+    var visible = slider.offsetWidth / track.scrollWidth;
+    var barW = Math.max(10, Math.min(100, visible * 100 + pct * (1 - visible)));
+    progressBar.style.width = barW + '%';
+  }
+
+  function updateArrows() {
+    if (prevBtn) prevBtn.disabled = currentTranslate >= 0;
+    if (nextBtn) nextBtn.disabled = -currentTranslate >= getMaxScroll() - 2;
+  }
+
+  /* Arrow clicks */
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      setTranslate(currentTranslate + getCardWidth(), true);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      setTranslate(currentTranslate - getCardWidth(), true);
+    });
+  }
+
+  /* Mouse drag */
+  slider.addEventListener('mousedown', function (e) {
+    isDragging = true;
+    startX = e.clientX;
+    scrollStart = currentTranslate;
+    slider.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    setTranslate(scrollStart + (e.clientX - startX), false);
+  });
+
+  window.addEventListener('mouseup', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    slider.style.cursor = 'grab';
+    snapToGrid();
+  });
+
+  /* Touch drag */
+  slider.addEventListener('touchstart', function (e) {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    scrollStart = currentTranslate;
+  }, { passive: true });
+
+  slider.addEventListener('touchmove', function (e) {
+    if (!isDragging) return;
+    setTranslate(scrollStart + (e.touches[0].clientX - startX), false);
+  }, { passive: true });
+
+  slider.addEventListener('touchend', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    snapToGrid();
+  });
+
+  /* Resize recalc */
+  window.addEventListener('resize', function () {
+    snapToGrid();
+  });
+
+  /* Init */
+  updateProgress();
+  updateArrows();
+})();
+</script>

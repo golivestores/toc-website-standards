@@ -1,0 +1,301 @@
+<!-- BLOCK: reviews-v2-image-text-pair-carousel
+     Section: Reviews / Testimonials
+     Layout: Horizontal scroll carousel of image+text pairs with snap, arrow, dots
+     Tags: clean-warm, interactive
+     Tokens: --color-dark, --color-bg-white, --color-text-secondary,
+             --color-bg-neutral, --color-text-muted, --color-star,
+             --font-heading, --font-body, --transition-base, --shadow-md
+     Requires: (none)
+     Responsive: 3 pairs → 2 at 1200px → 1 at 768px -->
+
+<style>
+  .rv2-section {
+    padding: calc(56px + 1.5rem) 0 calc(40px + 2.5rem);
+    background: var(--color-bg-white);
+    border-top: 1px solid var(--color-dark);
+    border-bottom: 1px solid var(--color-dark);
+  }
+  .rv2-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .rv2-title {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .rv2-stars-big {
+    color: var(--color-star);
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .rv2-verified {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+  }
+  .rv2-viewport {
+    position: relative;
+  }
+  .rv2-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 0 24px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .rv2-track::-webkit-scrollbar {
+    display: none;
+  }
+  .rv2-pair {
+    flex: 0 0 calc((100vw - 48px - 40px) / 3);
+    min-width: 420px;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(480px + 2rem);
+  }
+  .rv2-item {
+    height: 100%;
+  }
+  .rv2-item--media {
+    position: relative;
+    overflow: hidden;
+  }
+  .rv2-item--media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rv2-item--text {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background: var(--color-bg-neutral);
+  }
+  .rv2-item-stars {
+    color: var(--color-star);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .rv2-item-body {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 14;
+    -webkit-box-orient: vertical;
+    flex: 1;
+  }
+  .rv2-item-author {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-dark);
+    text-align: center;
+    margin-top: auto;
+  }
+  .rv2-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.92);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: var(--transition-base);
+  }
+  .rv2-arrow:hover {
+    border-color: var(--color-text-muted);
+    box-shadow: var(--shadow-md);
+  }
+  .rv2-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 0 0;
+  }
+  .rv2-dot {
+    width: 40px;
+    height: 3px;
+    border: none;
+    background: rgba(0,0,0,0.15);
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition-base);
+  }
+  .rv2-dot.is-active {
+    background: var(--color-dark);
+  }
+
+  @media (max-width: 1200px) {
+    .rv2-pair {
+      flex: 0 0 calc((100vw - 48px - 20px) / 2);
+      min-width: 360px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .rv2-pair {
+      flex: 0 0 calc(100vw - 80px);
+      min-width: 320px;
+      height: 400px;
+    }
+    .rv2-item-body {
+      font-size: 12px;
+      -webkit-line-clamp: 10;
+    }
+  }
+</style>
+
+<section class="rv2-section" data-rv2>
+  <div class="rv2-header">
+    <h2 class="rv2-title">{{section_title}}</h2>
+    <div class="rv2-stars-big">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p class="rv2-verified">{{verified_text}}</p>
+  </div>
+  <div class="rv2-viewport">
+    <div class="rv2-track" data-rv2-track>
+      <!-- Pair 1 -->
+      <div class="rv2-pair">
+        <div class="rv2-item rv2-item--media">
+          <img src="{{review_1_image}}" alt="{{review_1_image_alt}}" loading="lazy">
+        </div>
+        <div class="rv2-item rv2-item--text">
+          <div class="rv2-item-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rv2-item-body">{{review_1_body}}</p>
+          <p class="rv2-item-author">{{review_1_author}}</p>
+        </div>
+      </div>
+      <!-- Pair 2 -->
+      <div class="rv2-pair">
+        <div class="rv2-item rv2-item--media">
+          <img src="{{review_2_image}}" alt="{{review_2_image_alt}}" loading="lazy">
+        </div>
+        <div class="rv2-item rv2-item--text">
+          <div class="rv2-item-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rv2-item-body">{{review_2_body}}</p>
+          <p class="rv2-item-author">{{review_2_author}}</p>
+        </div>
+      </div>
+      <!-- Pair 3 -->
+      <div class="rv2-pair">
+        <div class="rv2-item rv2-item--media">
+          <img src="{{review_3_image}}" alt="{{review_3_image_alt}}" loading="lazy">
+        </div>
+        <div class="rv2-item rv2-item--text">
+          <div class="rv2-item-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rv2-item-body">{{review_3_body}}</p>
+          <p class="rv2-item-author">{{review_3_author}}</p>
+        </div>
+      </div>
+      <!-- Pair 4 -->
+      <div class="rv2-pair">
+        <div class="rv2-item rv2-item--media">
+          <img src="{{review_4_image}}" alt="{{review_4_image_alt}}" loading="lazy">
+        </div>
+        <div class="rv2-item rv2-item--text">
+          <div class="rv2-item-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rv2-item-body">{{review_4_body}}</p>
+          <p class="rv2-item-author">{{review_4_author}}</p>
+        </div>
+      </div>
+    </div>
+    <button class="rv2-arrow" data-rv2-arrow aria-label="{{arrow_label}}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+  <div class="rv2-dots" data-rv2-dots>
+    <button class="rv2-dot is-active" aria-label="{{dot_1_label}}"></button>
+    <button class="rv2-dot" aria-label="{{dot_2_label}}"></button>
+    <button class="rv2-dot" aria-label="{{dot_3_label}}"></button>
+    <button class="rv2-dot" aria-label="{{dot_4_label}}"></button>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+
+    var section = document.querySelector('[data-rv2]');
+    if (!section) return;
+
+    var track = section.querySelector('[data-rv2-track]');
+    var arrow = section.querySelector('[data-rv2-arrow]');
+    var dotsWrap = section.querySelector('[data-rv2-dots]');
+    var dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.rv2-dot')) : [];
+    var pairs = Array.from(track.querySelectorAll('.rv2-pair'));
+    if (!pairs.length) return;
+
+    function getVisibleCount() {
+      var trackW = track.offsetWidth;
+      var pairW = pairs[0].offsetWidth + 20;
+      return Math.max(1, Math.round(trackW / pairW));
+    }
+
+    function getActiveIndex() {
+      var scrollLeft = track.scrollLeft;
+      var pairW = pairs[0].offsetWidth + 20;
+      return Math.round(scrollLeft / pairW);
+    }
+
+    function updateDots(index) {
+      dots.forEach(function(dot, i) {
+        dot.classList.toggle('is-active', i === index);
+      });
+    }
+
+    if (arrow) {
+      arrow.addEventListener('click', function() {
+        var pairW = pairs[0].offsetWidth + 20;
+        var visible = getVisibleCount();
+        var maxScroll = (pairs.length - visible) * pairW;
+        var next = track.scrollLeft + pairW;
+        if (next > maxScroll + 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: pairW, behavior: 'smooth' });
+        }
+      });
+    }
+
+    dots.forEach(function(dot, i) {
+      dot.addEventListener('click', function() {
+        var pairW = pairs[0].offsetWidth + 20;
+        track.scrollTo({ left: i * pairW, behavior: 'smooth' });
+      });
+    });
+
+    var scrollTimer;
+    track.addEventListener('scroll', function() {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function() {
+        updateDots(getActiveIndex());
+      }, 80);
+    });
+  })();
+</script>

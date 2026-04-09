@@ -1,0 +1,252 @@
+<!-- BLOCK: story-v3-sticky-parallax-reveal
+     Section: Story / Brand Statement
+     Layout: Sticky 100vh viewport with 4 parallax images spreading from center on scroll;
+             centered title + fade-in body text with CTA button; watermark brand text background
+     Tags: interactive, animated, editorial-bold
+     Tokens: --color-bg-white, --color-text-primary, --color-text-secondary,
+             --font-heading, --font-body, --transition-base
+     Requires: (none)
+     Responsive: 1200px images slightly larger; 768px images scale up, title wraps, body narrower -->
+
+<style>
+  .story-v3-section {
+    height: 280vh;
+    position: relative;
+    background: var(--color-bg-white);
+  }
+
+  .story-v3-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .story-v3-sticky::before {
+    content: attr(data-brand-text);
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.04);
+    letter-spacing: 6px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    word-spacing: 12px;
+    pointer-events: none;
+    text-align: center;
+    overflow: hidden;
+    word-break: break-all;
+  }
+
+  .story-v3-img {
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    z-index: 2;
+    will-change: transform;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+  }
+
+  .story-v3-img-1 {
+    width: 15%;
+    aspect-ratio: 0.88;
+    left: 18%;
+    top: 6%;
+    z-index: 3;
+  }
+
+  .story-v3-img-2 {
+    width: 22%;
+    aspect-ratio: 1.25;
+    right: 3%;
+    top: 4%;
+    z-index: 2;
+  }
+
+  .story-v3-img-3 {
+    width: 17%;
+    aspect-ratio: 0.65;
+    left: 8%;
+    top: 42%;
+    z-index: 4;
+  }
+
+  .story-v3-img-4 {
+    width: 16%;
+    aspect-ratio: 0.7;
+    right: 5%;
+    top: 47%;
+    z-index: 2;
+  }
+
+  .story-v3-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding-bottom: 6vh;
+    pointer-events: none;
+  }
+
+  .story-v3-title {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 6.5vw, 92px);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-align: center;
+    margin: 0 0 22px;
+    white-space: nowrap;
+  }
+
+  .story-v3-body {
+    text-align: center;
+    max-width: 480px;
+    pointer-events: auto;
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  .story-v3-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+    margin: 0 0 26px;
+  }
+
+  .story-v3-desc strong {
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-text-primary);
+  }
+
+  .story-v3-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1.5px solid var(--color-text-primary);
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: background var(--transition-base), color var(--transition-base);
+  }
+
+  .story-v3-btn:hover {
+    background: var(--color-text-primary);
+    color: var(--color-bg-white);
+  }
+
+  /* ---- 1200px ---- */
+  @media (max-width: 1200px) {
+    .story-v3-img-1 { width: 18%; }
+    .story-v3-img-2 { width: 25%; }
+    .story-v3-img-3 { width: 20%; }
+    .story-v3-img-4 { width: 19%; }
+    .story-v3-sticky::before { font-size: 48px; }
+  }
+
+  /* ---- 768px ---- */
+  @media (max-width: 768px) {
+    .story-v3-section { height: 220vh; }
+    .story-v3-title {
+      font-size: clamp(28px, 8vw, 48px);
+      white-space: normal;
+    }
+    .story-v3-img-1 { width: 28%; left: 10%; }
+    .story-v3-img-2 { width: 34%; right: 0; }
+    .story-v3-img-3 { width: 30%; left: 2%; }
+    .story-v3-img-4 { width: 28%; right: 0; }
+    .story-v3-body { max-width: 320px; padding: 0 16px; }
+    .story-v3-desc { font-size: 13px; }
+    .story-v3-sticky::before { font-size: 36px; letter-spacing: 3px; }
+  }
+</style>
+
+<section class="story-v3-section" id="story-v3-section">
+  <div class="story-v3-sticky" data-brand-text="{{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} {{brand_text}} ">
+    <div class="story-v3-img story-v3-img-1" style="background-image:url('{{image_1}}')"></div>
+    <div class="story-v3-img story-v3-img-2" style="background-image:url('{{image_2}}')"></div>
+    <div class="story-v3-img story-v3-img-3" style="background-image:url('{{image_3}}')"></div>
+    <div class="story-v3-img story-v3-img-4" style="background-image:url('{{image_4}}')"></div>
+    <div class="story-v3-content">
+      <h2 class="story-v3-title">{{heading}}</h2>
+      <div class="story-v3-body">
+        <p class="story-v3-desc">{{description}}</p>
+        <a href="{{cta_url}}" class="story-v3-btn">{{cta_label}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    'use strict';
+
+    var section = document.getElementById('story-v3-section');
+    if (!section) return;
+
+    var images = [].slice.call(section.querySelectorAll('.story-v3-img'));
+    var body = section.querySelector('.story-v3-body');
+    var offsets = [
+      [26, 26],
+      [-32, 26],
+      [28, -14],
+      [-34, -18]
+    ];
+    var ticking = false;
+
+    function easeOutQuad(t) {
+      return t * (2 - t);
+    }
+
+    function update() {
+      var rect = section.getBoundingClientRect();
+      var scrollRange = section.offsetHeight - window.innerHeight;
+      if (scrollRange <= 0) return;
+
+      var progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
+      var eased = easeOutQuad(progress);
+
+      images.forEach(function (img, i) {
+        var sx = offsets[i][0];
+        var sy = offsets[i][1];
+        var tx = sx * (1 - eased);
+        var ty = sy * (1 - eased);
+        var scale = 1.04 - 0.04 * eased;
+        img.style.transform = 'translate(' + tx + 'vw, ' + ty + 'vh) scale(' + scale + ')';
+      });
+
+      var textP = Math.max(0, Math.min(1, (progress - 0.2) / 0.45));
+      body.style.opacity = textP;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () {
+          update();
+          ticking = false;
+        });
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>

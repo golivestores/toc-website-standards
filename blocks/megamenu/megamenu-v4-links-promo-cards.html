@@ -1,0 +1,194 @@
+<!-- BLOCK: megamenu-v4-links-promo-cards
+     Section: Mega Menu
+     Layout: Full-width dropdown. 2-col grid (280px links + 1fr cards).
+             Left: heading label, vertical link list, bordered CTA button.
+             Right: 3-col card grid with image + label per card.
+     Tags: megamenu, minimal, clean-warm
+     Tokens: --color-text-primary, --color-text-secondary, --font-heading,
+             --font-body, --radius-card, --transition-base
+     Requires: (none)
+     Responsive: reduced padding at <=1200px, hidden at <=768px -->
+
+<style>
+/* megamenu-v4: links-promo-cards */
+
+.megamenu-v4-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: min(1120px, calc(100vw - 48px));
+  margin: 0 auto;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.16);
+  top: calc(100% - 1px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  z-index: 999;
+}
+
+.megamenu-v4-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.megamenu-v4-inner {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  padding: 22px;
+}
+
+.megamenu-v4-heading {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.megamenu-v4-link {
+  display: block;
+  padding: 7px 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.megamenu-v4-link:hover {
+  color: var(--color-text-primary);
+}
+
+.megamenu-v4-cta {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: var(--radius-card);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  width: fit-content;
+  transition: border-color var(--transition-base);
+}
+
+.megamenu-v4-cta:hover {
+  border-color: rgba(0,0,0,0.3);
+}
+
+.megamenu-v4-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.megamenu-v4-card {
+  display: grid;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.megamenu-v4-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  display: block;
+}
+
+.megamenu-v4-card-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1200px) {
+  .megamenu-v4-inner {
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  .megamenu-v4-card img {
+    height: 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  .megamenu-v4-panel {
+    display: none;
+  }
+}
+</style>
+
+<div class="megamenu-v4-panel" id="megamenu-v4" role="menu">
+  <div class="megamenu-v4-inner">
+    <div class="megamenu-v4-col-links">
+      <div class="megamenu-v4-heading">{{heading}}</div>
+      <a class="megamenu-v4-link" href="{{link_1_url}}">{{link_1_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_2_url}}">{{link_2_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_3_url}}">{{link_3_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_4_url}}">{{link_4_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_5_url}}">{{link_5_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_6_url}}">{{link_6_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_7_url}}">{{link_7_text}}</a>
+      <a class="megamenu-v4-link" href="{{link_8_url}}">{{link_8_text}}</a>
+      <a class="megamenu-v4-cta" href="{{cta_url}}">{{cta_text}}</a>
+    </div>
+    <div class="megamenu-v4-cards">
+      <a class="megamenu-v4-card" href="{{card_1_url}}">
+        <img src="{{card_1_image}}" alt="{{card_1_label}}">
+        <div class="megamenu-v4-card-label">{{card_1_label}}</div>
+      </a>
+      <a class="megamenu-v4-card" href="{{card_2_url}}">
+        <img src="{{card_2_image}}" alt="{{card_2_label}}">
+        <div class="megamenu-v4-card-label">{{card_2_label}}</div>
+      </a>
+      <a class="megamenu-v4-card" href="{{card_3_url}}">
+        <img src="{{card_3_image}}" alt="{{card_3_label}}">
+        <div class="megamenu-v4-card-label">{{card_3_label}}</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  var triggers = document.querySelectorAll('[data-megamenu-v4-trigger]');
+  var panel = document.getElementById('megamenu-v4');
+  if (!panel) return;
+
+  triggers.forEach(function(trigger) {
+    trigger.addEventListener('mouseenter', function() {
+      panel.classList.add('is-open');
+    });
+    trigger.addEventListener('mouseleave', function(e) {
+      if (!panel.contains(e.relatedTarget)) {
+        panel.classList.remove('is-open');
+      }
+    });
+  });
+
+  panel.addEventListener('mouseenter', function() {
+    panel.classList.add('is-open');
+  });
+  panel.addEventListener('mouseleave', function() {
+    panel.classList.remove('is-open');
+  });
+})();
+</script>

@@ -1,0 +1,215 @@
+<!-- BLOCK: trust-v1-icon-text-marquee
+     Section: Trust Bar
+     Layout: Horizontal bar with left-side label and infinite
+             CSS marquee track of icon+text items. Fade edges
+             on left/right. Pause on hover. Duplicate items
+             for seamless loop.
+     Tags: clean-warm trust-signal animated
+     Tokens: --color-bg-white, --color-text-primary
+     Requires: (none)
+     Responsive: Label + items shrink at <=1200px, further
+                 shrink at <=768px with reduced padding -->
+
+<style>
+/* trust-v1: icon-text-marquee */
+
+.trust-v1-bar-wrapper {
+  padding: 0 40px;
+}
+
+.trust-v1-bar {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  height: 56px;
+  overflow: hidden;
+  background: var(--color-bg-white);
+}
+
+.trust-v1-label {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0 24px 0 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.trust-v1-track-wrapper {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.trust-v1-track-wrapper::before,
+.trust-v1-track-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trust-v1-track-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg-white), transparent);
+}
+
+.trust-v1-track-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg-white), transparent);
+}
+
+.trust-v1-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  height: 100%;
+  animation: trust-v1-marquee 30s linear infinite;
+  width: max-content;
+}
+
+.trust-v1-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.trust-v1-item img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.trust-v1-item span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+@keyframes trust-v1-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.trust-v1-bar:hover .trust-v1-track {
+  animation-play-state: paused;
+}
+
+/* 1200px */
+@media (max-width: 1200px) {
+  .trust-v1-bar-wrapper {
+    padding: 0 24px;
+  }
+  .trust-v1-label {
+    font-size: 12px;
+    padding: 0 18px 0 0;
+  }
+  .trust-v1-item span {
+    font-size: 12px;
+  }
+  .trust-v1-item img {
+    width: 32px;
+    height: 32px;
+  }
+  .trust-v1-track {
+    gap: 36px;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .trust-v1-bar-wrapper {
+    padding: 0 16px;
+  }
+  .trust-v1-bar {
+    height: 48px;
+  }
+  .trust-v1-label {
+    font-size: 11px;
+    padding: 0 16px 0 0;
+  }
+  .trust-v1-item span {
+    font-size: 11px;
+  }
+  .trust-v1-item img {
+    width: 28px;
+    height: 28px;
+  }
+  .trust-v1-track {
+    gap: 28px;
+  }
+  .trust-v1-track-wrapper::before,
+  .trust-v1-track-wrapper::after {
+    width: 30px;
+  }
+}
+</style>
+
+<div class="trust-v1-bar-wrapper">
+  <div class="trust-v1-bar">
+    <div class="trust-v1-label">{{trust_label}}</div>
+    <div class="trust-v1-track-wrapper">
+      <div class="trust-v1-track">
+        <!-- Set 1 -->
+        <div class="trust-v1-item">
+          <img src="{{trust_1_icon}}" alt="{{trust_1_alt}}" width="36" height="36">
+          <span>{{trust_1_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_2_icon}}" alt="{{trust_2_alt}}" width="36" height="36">
+          <span>{{trust_2_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_3_icon}}" alt="{{trust_3_alt}}" width="36" height="36">
+          <span>{{trust_3_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_4_icon}}" alt="{{trust_4_alt}}" width="36" height="36">
+          <span>{{trust_4_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_5_icon}}" alt="{{trust_5_alt}}" width="36" height="36">
+          <span>{{trust_5_text}}</span>
+        </div>
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <div class="trust-v1-item">
+          <img src="{{trust_1_icon}}" alt="{{trust_1_alt}}" width="36" height="36">
+          <span>{{trust_1_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_2_icon}}" alt="{{trust_2_alt}}" width="36" height="36">
+          <span>{{trust_2_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_3_icon}}" alt="{{trust_3_alt}}" width="36" height="36">
+          <span>{{trust_3_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_4_icon}}" alt="{{trust_4_alt}}" width="36" height="36">
+          <span>{{trust_4_text}}</span>
+        </div>
+        <div class="trust-v1-item">
+          <img src="{{trust_5_icon}}" alt="{{trust_5_alt}}" width="36" height="36">
+          <span>{{trust_5_text}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

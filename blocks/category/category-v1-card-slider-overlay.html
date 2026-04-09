@@ -1,0 +1,572 @@
+<!-- BLOCK: category-v1-card-slider-overlay
+     Section: Categories
+     Layout: Horizontal draggable card slider. Portrait cards with
+             frosted-glass labels. Click expands card to reveal
+             detail panel (icon, title, description, CTA). Progress
+             bar and arrow navigation below.
+     Tags: interactive, clean-warm, animated
+     Tokens: --color-dark, --color-bg-white, --color-bg-neutral, --color-accent,
+             --color-text-primary, --color-text-secondary, --color-text-muted,
+             --font-heading, --font-body, --radius-card
+     Requires: (none)
+     Responsive: 4-col at desktop, 3-col at 1200px, 2-col at 768px;
+                 expanded card fills full width at 768px -->
+
+<style>
+/* category-v1: card-slider-overlay */
+
+.category-v1 {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 72px 40px 48px;
+  font-family: var(--font-body);
+}
+
+.category-v1__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  gap: 24px;
+}
+
+.category-v1__title {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+}
+
+.category-v1__title em {
+  font-style: italic;
+}
+
+.category-v1__subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.category-v1__shopall {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 40px;
+  border: 1.5px solid var(--color-dark);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-dark);
+  background: none;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+  margin-top: 8px;
+}
+
+.category-v1__shopall:hover {
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+}
+
+.category-v1__slider {
+  overflow: hidden;
+  margin: 0 -8px;
+  cursor: grab;
+}
+
+.category-v1__slider:active {
+  cursor: grabbing;
+}
+
+.category-v1__track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  padding: 0 8px;
+  user-select: none;
+}
+
+.category-v1__card {
+  flex-shrink: 0;
+  width: calc((100% - 48px) / 4);
+  position: relative;
+  border-radius: var(--radius-card, 14px);
+  overflow: hidden;
+  aspect-ratio: 0.72;
+  background: var(--color-bg-neutral);
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.category-v1__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.category-v1__card:hover img {
+  transform: scale(1.04);
+}
+
+.category-v1__label {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-dark);
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+.category-v1__detail {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 28px;
+  flex-shrink: 0;
+  width: 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.1s;
+}
+
+.category-v1__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.category-v1__detail-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+}
+
+.category-v1__detail-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin: 0 0 20px;
+}
+
+.category-v1__shopnow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  border: none;
+  border-bottom: 2px solid var(--color-dark);
+  background: none;
+  padding: 0 0 2px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.category-v1__shopnow:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Expanded card state */
+.category-v1__card.category-v1__card--expanded {
+  width: calc((100% - 48px) / 4 * 2 + 16px);
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: row;
+  cursor: default;
+}
+
+.category-v1__card.category-v1__card--expanded .category-v1__detail {
+  display: flex;
+  opacity: 1;
+}
+
+.category-v1__card.category-v1__card--expanded img {
+  width: 50%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.category-v1__card.category-v1__card--expanded .category-v1__label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Controls: progress bar + arrows */
+.category-v1__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  gap: 24px;
+}
+
+.category-v1__progress {
+  flex: 1;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.category-v1__progress-bar {
+  height: 100%;
+  background: var(--color-dark);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 10%;
+}
+
+.category-v1__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.category-v1__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark);
+  transition: border-color 0.2s, opacity 0.2s;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.category-v1__arrow:hover {
+  border-color: var(--color-dark);
+}
+
+.category-v1__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.category-v1__arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1200px) {
+  .category-v1__card {
+    width: calc((100% - 32px) / 3);
+  }
+
+  .category-v1__card.category-v1__card--expanded {
+    width: calc((100% - 32px) / 3 * 2 + 16px);
+  }
+
+  .category-v1__title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-v1 {
+    padding: 48px 20px 36px;
+  }
+
+  .category-v1__header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .category-v1__title {
+    font-size: 28px;
+  }
+
+  .category-v1__card {
+    width: calc((100% - 16px) / 2);
+  }
+
+  .category-v1__card.category-v1__card--expanded {
+    width: 100%;
+  }
+
+  .category-v1__detail-title {
+    font-size: 20px;
+  }
+
+  .category-v1__detail-desc {
+    font-size: 13px;
+  }
+
+  .category-v1__detail {
+    padding: 24px 20px;
+  }
+}
+</style>
+
+<section class="category-v1">
+  <div class="category-v1__header">
+    <div>
+      <h2 class="category-v1__title">{{title}}</h2>
+      <p class="category-v1__subtitle">{{subtitle}}</p>
+    </div>
+    <a href="{{cta_url}}" class="category-v1__shopall">{{cta_text}}</a>
+  </div>
+
+  <div class="category-v1__slider" id="category-v1-slider">
+    <div class="category-v1__track" id="category-v1-track">
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_1_image}}" alt="{{category_1_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_1_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_1_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_1_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_1_description}}</p>
+          <a href="{{category_1_url}}" class="category-v1__shopnow">{{category_1_cta}}</a>
+        </div>
+      </div>
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_2_image}}" alt="{{category_2_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_2_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_2_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_2_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_2_description}}</p>
+          <a href="{{category_2_url}}" class="category-v1__shopnow">{{category_2_cta}}</a>
+        </div>
+      </div>
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_3_image}}" alt="{{category_3_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_3_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_3_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_3_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_3_description}}</p>
+          <a href="{{category_3_url}}" class="category-v1__shopnow">{{category_3_cta}}</a>
+        </div>
+      </div>
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_4_image}}" alt="{{category_4_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_4_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_4_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_4_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_4_description}}</p>
+          <a href="{{category_4_url}}" class="category-v1__shopnow">{{category_4_cta}}</a>
+        </div>
+      </div>
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_5_image}}" alt="{{category_5_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_5_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_5_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_5_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_5_description}}</p>
+          <a href="{{category_5_url}}" class="category-v1__shopnow">{{category_5_cta}}</a>
+        </div>
+      </div>
+
+      <div class="category-v1__card" data-category>
+        <img src="{{category_6_image}}" alt="{{category_6_alt}}" loading="lazy">
+        <span class="category-v1__label">{{category_6_label}}</span>
+        <div class="category-v1__detail">
+          <div class="category-v1__icon">{{category_6_icon_svg}}</div>
+          <h3 class="category-v1__detail-title">{{category_6_title}}</h3>
+          <p class="category-v1__detail-desc">{{category_6_description}}</p>
+          <a href="{{category_6_url}}" class="category-v1__shopnow">{{category_6_cta}}</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="category-v1__controls">
+    <div class="category-v1__progress">
+      <div class="category-v1__progress-bar" id="category-v1-progress-bar"></div>
+    </div>
+    <div class="category-v1__arrows">
+      <button class="category-v1__arrow" id="category-v1-prev" aria-label="Previous" disabled>
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="category-v1__arrow" id="category-v1-next" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var slider = document.getElementById('category-v1-slider');
+  var track = document.getElementById('category-v1-track');
+  var prevBtn = document.getElementById('category-v1-prev');
+  var nextBtn = document.getElementById('category-v1-next');
+  var progressBar = document.getElementById('category-v1-progress-bar');
+  var cards = track.querySelectorAll('.category-v1__card[data-category]');
+  var scrollPos = 0;
+  var isDragging = false;
+  var hasMoved = false;
+  var startX = 0;
+  var scrollStart = 0;
+  var DRAG_THRESHOLD = 5;
+
+  function getMaxScroll() {
+    return Math.max(0, track.scrollWidth - slider.offsetWidth);
+  }
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function updateProgress() {
+    var max = getMaxScroll();
+    var pct = max > 0 ? (scrollPos / max) * 100 : 0;
+    progressBar.style.width = Math.max(10, pct) + '%';
+  }
+
+  function updateButtons() {
+    prevBtn.disabled = scrollPos <= 0;
+    nextBtn.disabled = scrollPos >= getMaxScroll() - 1;
+  }
+
+  function setScroll(val, animate) {
+    scrollPos = clamp(val, 0, getMaxScroll());
+    track.style.transition = animate
+      ? 'transform 0.5s cubic-bezier(0.25,0.1,0.25,1)'
+      : 'none';
+    track.style.transform = 'translateX(' + (-scrollPos) + 'px)';
+    updateProgress();
+    updateButtons();
+  }
+
+  function getCardWidth() {
+    var card = track.querySelector('.category-v1__card:not(.category-v1__card--expanded)');
+    if (!card) card = track.querySelector('.category-v1__card');
+    if (!card) return 300;
+    var style = getComputedStyle(track);
+    var gap = parseFloat(style.gap) || 16;
+    return card.offsetWidth + gap;
+  }
+
+  /* Arrow clicks */
+  prevBtn.addEventListener('click', function() {
+    setScroll(scrollPos - getCardWidth(), true);
+  });
+  nextBtn.addEventListener('click', function() {
+    setScroll(scrollPos + getCardWidth(), true);
+  });
+
+  /* Mouse drag */
+  slider.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.clientX;
+    scrollStart = scrollPos;
+    track.style.transition = 'none';
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    var dx = startX - e.clientX;
+    if (Math.abs(dx) > DRAG_THRESHOLD) hasMoved = true;
+    if (hasMoved) setScroll(scrollStart + dx, false);
+  });
+
+  document.addEventListener('mouseup', function() {
+    if (!isDragging) return;
+    isDragging = false;
+    if (hasMoved) {
+      var cw = getCardWidth();
+      var snapped = Math.round(scrollPos / cw) * cw;
+      setScroll(snapped, true);
+    }
+  });
+
+  /* Touch drag */
+  slider.addEventListener('touchstart', function(e) {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.touches[0].clientX;
+    scrollStart = scrollPos;
+    track.style.transition = 'none';
+  }, { passive: true });
+
+  slider.addEventListener('touchmove', function(e) {
+    if (!isDragging) return;
+    var dx = startX - e.touches[0].clientX;
+    if (Math.abs(dx) > DRAG_THRESHOLD) hasMoved = true;
+    if (hasMoved) setScroll(scrollStart + dx, false);
+  }, { passive: true });
+
+  slider.addEventListener('touchend', function() {
+    if (!isDragging) return;
+    isDragging = false;
+    if (hasMoved) {
+      var cw = getCardWidth();
+      var snapped = Math.round(scrollPos / cw) * cw;
+      setScroll(snapped, true);
+    }
+  });
+
+  /* Card expand on click */
+  cards.forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      if (hasMoved) return;
+      if (e.target.closest('.category-v1__shopnow')) return;
+      var wasExpanded = card.classList.contains('category-v1__card--expanded');
+      cards.forEach(function(c) {
+        c.classList.remove('category-v1__card--expanded');
+      });
+      if (!wasExpanded) {
+        card.classList.add('category-v1__card--expanded');
+      }
+      requestAnimationFrame(function() {
+        var max = getMaxScroll();
+        scrollPos = clamp(scrollPos, 0, max);
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(' + (-scrollPos) + 'px)';
+        updateProgress();
+        updateButtons();
+      });
+    });
+  });
+
+  /* Initial state */
+  updateProgress();
+  updateButtons();
+})();
+</script>

@@ -1,0 +1,144 @@
+<!-- BLOCK: story-v2-founder-quote-card
+     Section: Story
+     Layout: 1fr/2fr grid — left founder photo, right quote card with eyebrow, blockquote, name/role, and outline CTA button
+     Tags: clean-warm, editorial-bold
+     Tokens: --color-bg-neutral, --color-text-primary, --color-dark, --color-text-muted, --color-bg-white, --color-primary-dark, --font-heading, --font-body, --transition-base
+     Requires: (none)
+     Responsive: 1200px scales padding/gap; 768px stacks to single column, smaller photo and quote -->
+
+<style>
+  .story-v2-section {
+    background: var(--color-bg-neutral);
+    border-bottom: 1px solid var(--color-text-primary);
+  }
+
+  .story-v2-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .story-v2-photo {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .story-v2-photo img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .story-v2-eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    margin: 0 0 20px;
+  }
+
+  .story-v2-quote {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-text-primary);
+    margin: 0 0 28px;
+    max-width: 700px;
+  }
+
+  .story-v2-name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0 0 2px;
+  }
+
+  .story-v2-role {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0 0 28px;
+  }
+
+  .story-v2-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 36px;
+    border: 1.5px solid var(--color-text-primary);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+  }
+
+  .story-v2-btn:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: var(--color-bg-white);
+  }
+
+  @media (max-width: 1200px) {
+    .story-v2-inner {
+      padding: 64px 32px;
+      gap: 32px;
+    }
+
+    .story-v2-photo img {
+      max-width: 340px;
+    }
+
+    .story-v2-quote {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .story-v2-inner {
+      grid-template-columns: 1fr;
+      padding: 56px 24px;
+      gap: 36px;
+    }
+
+    .story-v2-photo img {
+      max-width: 320px;
+    }
+
+    .story-v2-quote {
+      font-size: 1.15rem;
+    }
+  }
+</style>
+
+<section class="story-v2-section">
+  <div class="story-v2-inner">
+    <div class="story-v2-photo">
+      <img src="{{founder-photo-src}}" alt="{{founder-photo-alt}}" loading="lazy">
+    </div>
+    <div class="story-v2-text">
+      <p class="story-v2-eyebrow">{{eyebrow-text}}</p>
+      <blockquote class="story-v2-quote">"{{founder-quote}}"</blockquote>
+      <p class="story-v2-name">{{founder-name}}</p>
+      <p class="story-v2-role">{{founder-role}}</p>
+      <a class="story-v2-btn" href="{{cta-link}}">{{cta-text}}</a>
+    </div>
+  </div>
+</section>

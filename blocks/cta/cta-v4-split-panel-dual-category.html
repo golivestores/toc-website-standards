@@ -1,0 +1,170 @@
+<!-- BLOCK: cta-v4-split-panel-dual-category
+     Section: CTA / Featured
+     Layout: Two side-by-side full-height panels with background images,
+             gradient overlay, and sticky bottom text
+     Tags: editorial-bold, split-layout
+     Tokens: --color-bg-white, --font-heading, --font-body
+     Requires: (none)
+     Responsive: 1200px (single column, 85vh panels),
+                 768px (reduce text sizes, tighter padding) -->
+
+<style>
+  .cta-v4 {
+    background: var(--color-bg-white);
+  }
+  .cta-v4-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cta-v4-panel {
+    height: 100vh;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+  }
+  .cta-v4-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.45) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cta-v4-text-wrap {
+    position: relative;
+    height: 100%;
+    padding-top: 10rem;
+    padding-bottom: 3rem;
+    z-index: 2;
+  }
+  .cta-v4-text {
+    position: sticky;
+    top: calc(100vh - 15rem);
+    padding: 0 40px;
+    color: var(--color-bg-white);
+  }
+  .cta-v4-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .cta-v4-title {
+    font-family: var(--font-heading);
+    font-size: clamp(46px, 6.5vw, 76px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .cta-v4-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    max-width: 90%;
+  }
+  .cta-v4-ctas {
+    display: flex;
+    gap: 28px;
+  }
+  .cta-v4-cta {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-bg-white);
+    border-bottom: 1.5px solid var(--color-bg-white);
+    padding-bottom: 4px;
+    transition: opacity 0.3s;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cta-v4-cta:hover {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 1200px) {
+    .cta-v4-grid {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .cta-v4-panel {
+      height: 85vh;
+    }
+    .cta-v4-text {
+      padding: 0 24px;
+      top: calc(100vh - 14rem);
+    }
+    .cta-v4-title {
+      font-size: 36px;
+    }
+    .cta-v4-desc {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cta-v4-panel {
+      height: 75vh;
+    }
+    .cta-v4-text {
+      padding: 0 20px;
+      top: calc(100vh - 12rem);
+    }
+    .cta-v4-title {
+      font-size: clamp(28px, 8vw, 36px);
+    }
+    .cta-v4-desc {
+      font-size: 13px;
+      max-width: 100%;
+    }
+    .cta-v4-ctas {
+      gap: 20px;
+    }
+    .cta-v4-cta {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<section class="cta-v4">
+  <div class="cta-v4-grid">
+
+    <!-- Panel 1 -->
+    <div class="cta-v4-panel" style="background-image: url('{{panel_1_image_src}}')">
+      <div class="cta-v4-text-wrap">
+        <div class="cta-v4-text">
+          <span class="cta-v4-label">{{panel_1_label}}</span>
+          <h3 class="cta-v4-title">{{panel_1_title}}</h3>
+          <p class="cta-v4-desc">{{panel_1_desc}}</p>
+          <div class="cta-v4-ctas">
+            <a href="{{panel_1_cta_1_url}}" class="cta-v4-cta">{{panel_1_cta_1_text}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="cta-v4-panel" style="background-image: url('{{panel_2_image_src}}')">
+      <div class="cta-v4-text-wrap">
+        <div class="cta-v4-text">
+          <span class="cta-v4-label">{{panel_2_label}}</span>
+          <h3 class="cta-v4-title">{{panel_2_title}}</h3>
+          <p class="cta-v4-desc">{{panel_2_desc}}</p>
+          <div class="cta-v4-ctas">
+            <a href="{{panel_2_cta_1_url}}" class="cta-v4-cta">{{panel_2_cta_1_text}}</a>
+            <a href="{{panel_2_cta_2_url}}" class="cta-v4-cta">{{panel_2_cta_2_text}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

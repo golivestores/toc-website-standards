@@ -1,0 +1,228 @@
+<!-- BLOCK: nav-v1-center-logo-megamenu
+     Section: Nav
+     Layout: Sticky single-row header. Logo centered, left nav links
+             with dropdown chevron, right nav links + icon row
+             (account, search, cart). White bg, subtle bottom border.
+     Tags: clean-warm, sticky, megamenu
+     Tokens: --color-bg-white, --color-text-primary, --font-body,
+             --transition-base
+     Requires: (none)
+     Responsive: Full nav at >1200px, icons compress at <=1200px,
+                 hamburger placeholder at <=768px -->
+
+<style>
+/* nav-v1: center-logo-megamenu */
+
+.nav-v1-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--color-bg-white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.nav-v1-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 64px;
+}
+
+.nav-v1-left,
+.nav-v1-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.nav-v1-right {
+  justify-content: flex-end;
+}
+
+.nav-v1-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav-v1-logo img {
+  height: 29px;
+  width: auto;
+}
+
+.nav-v1-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity var(--transition-base);
+  padding: 0;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-v1-link:hover {
+  opacity: 0.6;
+}
+
+.nav-v1-chevron {
+  transition: transform 0.3s ease;
+}
+
+.nav-v1-dropdown:hover .nav-v1-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-v1-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-v1-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  transition: opacity var(--transition-base);
+  text-decoration: none;
+}
+
+.nav-v1-icon:hover {
+  opacity: 0.6;
+}
+
+.nav-v1-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-v1-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--color-text-primary);
+}
+
+.nav-v1-hamburger svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ── 1200px ── */
+@media (max-width: 1200px) {
+  .nav-v1-inner {
+    padding: 0 24px;
+  }
+
+  .nav-v1-left,
+  .nav-v1-right {
+    gap: 20px;
+  }
+
+  .nav-v1-icons {
+    gap: 12px;
+  }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+  .nav-v1-inner {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .nav-v1-left {
+    display: none;
+  }
+
+  .nav-v1-right {
+    gap: 16px;
+  }
+
+  .nav-v1-right .nav-v1-link {
+    display: none;
+  }
+
+  .nav-v1-hamburger {
+    display: flex;
+    align-items: center;
+    order: -1;
+  }
+
+  .nav-v1-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+<header class="nav-v1-header">
+  <nav class="nav-v1-inner">
+    <!-- Mobile hamburger -->
+    <button class="nav-v1-hamburger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="nav-v1-left">
+      <div class="nav-v1-dropdown">
+        <button class="nav-v1-link" id="nav-v1-shop-toggle" aria-expanded="false">
+          {{nav_link_1_text}}
+          <svg class="nav-v1-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <a href="{{nav_link_2_url}}" class="nav-v1-link">{{nav_link_2_text}}</a>
+    </div>
+
+    <a href="/" class="nav-v1-logo" aria-label="Home">
+      <img src="{{logo_src}}" alt="{{brand_name}}" width="250" height="29">
+    </a>
+
+    <div class="nav-v1-right">
+      <a href="{{nav_link_3_url}}" class="nav-v1-link">{{nav_link_3_text}}</a>
+      <div class="nav-v1-icons">
+        <a href="{{account_url}}" class="nav-v1-icon" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+        <a href="{{search_url}}" class="nav-v1-icon" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </a>
+        <a href="{{cart_url}}" class="nav-v1-icon" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,129 @@
+<!-- BLOCK: pdp-howitworks-v1-split-text-image
+     Section: PDP How It Works
+     Layout: Rounded-corner card with left text column (eyebrow label
+             + heading with muted continuation) and right product
+             texture image.
+     Tags: clean-warm, split-layout
+     Tokens: --color-dark, --color-bg-neutral, --color-text-muted, --font-heading, --font-body
+     Requires: (none)
+     Responsive: stacks vertically at <=768px, centered text -->
+
+<style>
+/* pdp-howitworks-v1: split-text-image */
+.pdp-hiw-v1-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 40px 0;
+}
+
+.pdp-hiw-v1-inner {
+  background: var(--color-bg-neutral);
+  border-radius: 16px;
+  padding: 64px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.pdp-hiw-v1-text {
+  flex: 1;
+  max-width: 560px;
+}
+
+.pdp-hiw-v1-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  margin-bottom: 20px;
+}
+
+.pdp-hiw-v1-heading {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-dark);
+  margin: 0;
+}
+
+.pdp-hiw-v1-heading-light {
+  color: var(--color-text-muted);
+}
+
+.pdp-hiw-v1-image {
+  flex: 0 0 340px;
+}
+
+.pdp-hiw-v1-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 1200px */
+@media (max-width: 1200px) {
+  .pdp-hiw-v1-wrap {
+    padding: 30px 30px 0;
+  }
+
+  .pdp-hiw-v1-inner {
+    gap: 40px;
+    padding: 48px 40px;
+  }
+
+  .pdp-hiw-v1-heading {
+    font-size: 30px;
+  }
+
+  .pdp-hiw-v1-image {
+    flex: 0 0 240px;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .pdp-hiw-v1-wrap {
+    padding: 20px 20px 0;
+  }
+
+  .pdp-hiw-v1-inner {
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .pdp-hiw-v1-text {
+    max-width: 100%;
+  }
+
+  .pdp-hiw-v1-heading {
+    font-size: 26px;
+  }
+
+  .pdp-hiw-v1-image {
+    flex: 0 0 auto;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+</style>
+
+<section class="pdp-hiw-v1-wrap">
+  <div class="pdp-hiw-v1-inner">
+    <div class="pdp-hiw-v1-text">
+      <span class="pdp-hiw-v1-label">{{label}}</span>
+      <h2 class="pdp-hiw-v1-heading">
+        {{heading_bold}} <span class="pdp-hiw-v1-heading-light">{{heading_light}}</span>
+      </h2>
+    </div>
+    <div class="pdp-hiw-v1-image">
+      <img src="{{image}}" alt="{{alt}}" loading="lazy">
+    </div>
+  </div>
+</section>

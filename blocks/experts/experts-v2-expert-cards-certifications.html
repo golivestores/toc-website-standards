@@ -1,0 +1,199 @@
+<!-- BLOCK: experts-v2-expert-cards-certifications
+     Section: Experts / Team
+     Layout: Centered title, flex-wrap grid of expert cards (photo +
+             quote + name + subtitle), certification badges row,
+             certifications text below
+     Tags: dark-premium, trust-signal, grid
+     Tokens: --color-bg-neutral, --color-dark, --font-heading
+     Requires: .section-title
+     Responsive: 1200px 2-col cards, 768px single-col stack -->
+
+<style>
+  .experts-v2-section {
+    padding: 100px 0;
+    background: var(--color-bg-neutral);
+    color: var(--color-dark);
+  }
+
+  .experts-v2-section .section-title {
+    text-align: center;
+    color: var(--color-dark);
+    max-width: none;
+    margin: 0 auto 60px;
+  }
+
+  .experts-v2-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0 3.125rem;
+  }
+
+  .experts-v2-card {
+    width: 100%;
+    max-width: 24.25rem;
+    border: solid 1px;
+    border-color: color-mix(in srgb, currentColor 50%, transparent);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .experts-v2-card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .experts-v2-photo-wrap {
+    width: 100%;
+    aspect-ratio: 386 / 463;
+    overflow: hidden;
+  }
+
+  .experts-v2-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .experts-v2-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    text-align: left;
+  }
+
+  .experts-v2-caption {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.25em;
+    letter-spacing: 0.006875rem;
+    color: var(--color-dark);
+    margin: 0 0 2.125rem;
+  }
+
+  .experts-v2-name {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    line-height: 1.286em;
+    font-weight: 500;
+    letter-spacing: 0.026875rem;
+    text-transform: uppercase;
+    margin: auto 0 0.1875rem;
+  }
+
+  .experts-v2-subtitle {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    line-height: 1.333em;
+    font-weight: 500;
+    letter-spacing: 0.05375rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .experts-v2-badges {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+  }
+
+  .experts-v2-badges img {
+    max-width: 408px;
+    width: 100%;
+    height: auto;
+  }
+
+  .experts-v2-certifications {
+    text-align: center;
+    margin-top: 15px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-dark);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+  }
+
+  .experts-v2-certifications p {
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 1200px) {
+    .experts-v2-grid {
+      padding: 0 2rem;
+    }
+
+    .experts-v2-card {
+      max-width: calc(50% - 0.625rem);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .experts-v2-section {
+      padding: 60px 0;
+    }
+
+    .experts-v2-grid {
+      padding: 0 20px;
+    }
+
+    .experts-v2-card {
+      max-width: 100%;
+    }
+  }
+</style>
+
+<section class="experts-v2-section reveal">
+  <h2 class="section-title">{{section_title}}</h2>
+  <div class="experts-v2-grid">
+    <div class="experts-v2-card">
+      <div class="experts-v2-card-inner">
+        <div class="experts-v2-photo-wrap">
+          <img src="{{expert_1_image}}" alt="{{expert_1_name}}" loading="lazy">
+        </div>
+        <div class="experts-v2-text">
+          <p class="experts-v2-caption">{{expert_1_quote}}</p>
+          <span class="experts-v2-name">{{expert_1_name}}</span>
+          <span class="experts-v2-subtitle">{{expert_1_title}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="experts-v2-card">
+      <div class="experts-v2-card-inner">
+        <div class="experts-v2-photo-wrap">
+          <img src="{{expert_2_image}}" alt="{{expert_2_name}}" loading="lazy">
+        </div>
+        <div class="experts-v2-text">
+          <p class="experts-v2-caption">{{expert_2_quote}}</p>
+          <span class="experts-v2-name">{{expert_2_name}}</span>
+          <span class="experts-v2-subtitle">{{expert_2_title}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="experts-v2-card">
+      <div class="experts-v2-card-inner">
+        <div class="experts-v2-photo-wrap">
+          <img src="{{expert_3_image}}" alt="{{expert_3_name}}" loading="lazy">
+        </div>
+        <div class="experts-v2-text">
+          <p class="experts-v2-caption">{{expert_3_quote}}</p>
+          <span class="experts-v2-name">{{expert_3_name}}</span>
+          <span class="experts-v2-subtitle">{{expert_3_title}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="experts-v2-badges">
+    <img src="{{certifications_image}}" alt="{{certifications_image_alt}}" loading="lazy">
+  </div>
+  <div class="experts-v2-certifications">
+    <p>{{certification_line_1}}</p>
+    <p>{{certification_line_2}}</p>
+  </div>
+</section>

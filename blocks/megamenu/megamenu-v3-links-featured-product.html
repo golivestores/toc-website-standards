@@ -1,0 +1,285 @@
+<!-- BLOCK: megamenu-v3-links-featured-product
+     Section: Mega Menu
+     Layout: Centered dropdown (59rem). 8-col grid: left 5 cols with
+             multi-column link lists, dotted dividers, CTA; right 3 cols
+             with featured product card (image + title + subtitle).
+     Tags: megamenu, clean-warm, interactive
+     Tokens: --color-bg-neutral, --color-text-primary, --color-text-secondary,
+             --color-text-muted, --color-accent, --font-heading, --font-body,
+             --radius-card, --transition-base
+     Requires: (none)
+     Responsive: reduced width/padding at <=1200px, hidden at <=768px -->
+
+<style>
+/* megamenu-v3: links-featured-product */
+
+.megamenu-v3-dropdown {
+  border-radius: var(--radius-card);
+  background-color: var(--color-bg-neutral);
+  width: 59.0625rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.625rem;
+  position: absolute;
+  top: calc(100% + 0.625rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(0.5rem);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.megamenu-v3-dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.megamenu-v3-content {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-gap: 0.9375rem;
+}
+
+.megamenu-v3-left {
+  grid-column: span 5;
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding-left: 2.8125rem;
+  padding-right: 2.8125rem;
+}
+
+.megamenu-v3-right {
+  grid-column: span 3;
+}
+
+.megamenu-v3-menu-wrap {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+
+.megamenu-v3-menu {
+  flex: 1;
+  padding-top: 2.5rem;
+}
+
+.megamenu-v3-subheading {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.megamenu-v3-quicklinks {
+  display: flex;
+  flex-flow: column;
+  gap: 0.9375rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.megamenu-v3-quicklinks a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: flex-start;
+  transition: opacity var(--transition-base);
+}
+
+.megamenu-v3-quicklinks a:hover {
+  opacity: 0.6;
+}
+
+.megamenu-v3-badge {
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  margin-left: 0.1rem;
+  color: var(--color-text-secondary);
+}
+
+.megamenu-v3-dotted-line {
+  width: 100%;
+  height: 1px;
+  background-image: repeating-linear-gradient(to right, var(--color-text-muted) 0px, var(--color-text-muted) 3px, transparent 3px, transparent 7px);
+  opacity: 0.2;
+}
+
+.megamenu-v3-cta {
+  padding-bottom: 1.5rem;
+}
+
+.megamenu-v3-cta a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity var(--transition-base);
+}
+
+.megamenu-v3-cta a:hover {
+  opacity: 0.7;
+}
+
+.megamenu-v3-product {
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  background-color: var(--color-bg-neutral);
+}
+
+.megamenu-v3-product-link {
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-primary);
+}
+
+.megamenu-v3-product-head {
+  display: flex;
+  flex-flow: column;
+  gap: 0.9375rem;
+  padding-top: 1.8rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.megamenu-v3-product-title {
+  display: flex;
+  gap: 0.2rem;
+  align-items: flex-start;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+
+.megamenu-v3-product-asset {
+  width: 100%;
+  position: relative;
+}
+
+.megamenu-v3-product-image-wrap {
+  aspect-ratio: 3 / 2.5;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  top: 1.5rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.megamenu-v3-product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1200px) {
+  .megamenu-v3-dropdown {
+    width: 48rem;
+  }
+  .megamenu-v3-left {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .megamenu-v3-dropdown {
+    display: none;
+  }
+}
+</style>
+
+<div class="megamenu-v3-dropdown" id="megamenu-v3">
+  <div class="megamenu-v3-content">
+    <div class="megamenu-v3-left">
+      <div class="megamenu-v3-menu-wrap">
+        <div class="megamenu-v3-menu">
+          <div class="megamenu-v3-subheading">{{col_1_heading}}</div>
+          <div class="megamenu-v3-quicklinks">
+            <a href="{{col_1_link_1_url}}">{{col_1_link_1_text}}<span class="megamenu-v3-badge">{{col_1_link_1_badge}}</span></a>
+            <div class="megamenu-v3-dotted-line"></div>
+            <a href="{{col_1_link_2_url}}">{{col_1_link_2_text}}<span class="megamenu-v3-badge">{{col_1_link_2_badge}}</span></a>
+            <div class="megamenu-v3-dotted-line"></div>
+            <a href="{{col_1_link_3_url}}">{{col_1_link_3_text}}<span class="megamenu-v3-badge">{{col_1_link_3_badge}}</span></a>
+          </div>
+        </div>
+        <div class="megamenu-v3-menu">
+          <div class="megamenu-v3-subheading">{{col_2_heading}}</div>
+          <div class="megamenu-v3-quicklinks">
+            <a href="{{col_2_link_1_url}}">{{col_2_link_1_text}}</a>
+            <div class="megamenu-v3-dotted-line"></div>
+            <a href="{{col_2_link_2_url}}">{{col_2_link_2_text}}</a>
+            <div class="megamenu-v3-dotted-line"></div>
+            <a href="{{col_2_link_3_url}}">{{col_2_link_3_text}}</a>
+          </div>
+        </div>
+      </div>
+      <div class="megamenu-v3-cta">
+        <a href="{{cta_url}}">{{cta_text}}</a>
+      </div>
+    </div>
+    <div class="megamenu-v3-right">
+      <div class="megamenu-v3-product">
+        <a href="{{featured_product_url}}" class="megamenu-v3-product-link">
+          <div class="megamenu-v3-product-head">
+            <div class="megamenu-v3-product-title">
+              <div>{{featured_product_title}}</div>
+            </div>
+            <div class="megamenu-v3-subheading">{{featured_product_subtitle}}</div>
+          </div>
+          <div class="megamenu-v3-product-asset">
+            <div class="megamenu-v3-product-image-wrap">
+              <img src="{{featured_product_image}}" alt="{{featured_product_title}}">
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  var triggers = document.querySelectorAll('[data-megamenu-v3-trigger]');
+  var dropdown = document.getElementById('megamenu-v3');
+  if (!dropdown) return;
+
+  triggers.forEach(function(trigger) {
+    trigger.addEventListener('mouseenter', function() {
+      dropdown.classList.add('is-open');
+    });
+    trigger.addEventListener('mouseleave', function(e) {
+      if (!dropdown.contains(e.relatedTarget)) {
+        dropdown.classList.remove('is-open');
+      }
+    });
+  });
+
+  dropdown.addEventListener('mouseenter', function() {
+    dropdown.classList.add('is-open');
+  });
+  dropdown.addEventListener('mouseleave', function() {
+    dropdown.classList.remove('is-open');
+  });
+})();
+</script>

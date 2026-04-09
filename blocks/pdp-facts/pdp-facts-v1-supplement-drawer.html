@@ -1,0 +1,332 @@
+<!-- BLOCK: pdp-facts-v1-supplement-drawer
+     Section: PDP Facts
+     Layout: Fixed right-side drawer (420px) with overlay, flex column,
+             product header + ingredient cards + "no" list grid + CTA button
+     Tags: clean-warm, interactive, conversion
+     Tokens: --color-primary, --color-primary-dark, --color-dark,
+             --color-bg-white, --color-bg-neutral, --color-text-secondary,
+             --font-heading, --font-body, --radius-card
+     Requires: (none)
+     Responsive: 1200px, 768px -->
+
+<style>
+  /* ── Overlay ── */
+  .pdp-facts-v1-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .pdp-facts-v1-overlay.pdp-facts-v1-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ── Drawer ── */
+  .pdp-facts-v1-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90vw;
+    height: 100vh;
+    background: var(--color-bg-white);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 28px;
+    font-family: var(--font-body);
+    box-sizing: border-box;
+  }
+
+  .pdp-facts-v1-drawer.pdp-facts-v1-open {
+    transform: translateX(0);
+  }
+
+  /* ── Header ── */
+  .pdp-facts-v1-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .pdp-facts-v1-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-facts-v1-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  .pdp-facts-v1-heading {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-dark);
+    margin: 0;
+  }
+
+  .pdp-facts-v1-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-dark);
+    padding: 4px;
+    transition: opacity 0.2s;
+  }
+
+  .pdp-facts-v1-close:hover {
+    opacity: 0.6;
+  }
+
+  /* ── Product Row ── */
+  .pdp-facts-v1-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .pdp-facts-v1-product-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-bg-neutral);
+  }
+
+  .pdp-facts-v1-product-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-dark);
+    margin: 0 0 2px;
+  }
+
+  .pdp-facts-v1-product-subtitle {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  /* ── Cards ── */
+  .pdp-facts-v1-card {
+    background: var(--color-bg-neutral);
+    border-radius: var(--radius-card, 12px);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .pdp-facts-v1-card-heading {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-dark);
+    margin: 0 0 12px;
+  }
+
+  .pdp-facts-v1-card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .pdp-facts-v1-card-divider {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.13);
+    margin: 20px 0;
+  }
+
+  /* ── No List ── */
+  .pdp-facts-v1-nolist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+  }
+
+  .pdp-facts-v1-nolist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--color-dark);
+  }
+
+  .pdp-facts-v1-nolist-x {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA ── */
+  .pdp-facts-v1-cta {
+    width: 100%;
+    padding: 16px;
+    background: var(--color-primary);
+    color: var(--color-bg-white);
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+
+  .pdp-facts-v1-cta:hover {
+    background: var(--color-primary-dark);
+  }
+
+  /* ── Demo trigger (remove in production) ── */
+  .pdp-facts-v1-trigger {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-primary);
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--color-primary);
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+  }
+
+  .pdp-facts-v1-trigger:hover {
+    opacity: 0.7;
+  }
+
+  /* ── 1200px ── */
+  @media (max-width: 1200px) {
+    .pdp-facts-v1-drawer {
+      padding: 20px 24px;
+    }
+  }
+
+  /* ── 768px ── */
+  @media (max-width: 768px) {
+    .pdp-facts-v1-drawer {
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    .pdp-facts-v1-nolist {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Demo trigger link (remove in production) -->
+<button class="pdp-facts-v1-trigger" data-pdp-facts-v1-open>View Supplement Facts</button>
+
+<!-- Overlay -->
+<div class="pdp-facts-v1-overlay" data-pdp-facts-v1-overlay></div>
+
+<!-- Drawer -->
+<aside class="pdp-facts-v1-drawer" data-pdp-facts-v1-drawer aria-hidden="true">
+  <div class="pdp-facts-v1-header">
+    <div class="pdp-facts-v1-header-left">
+      <span class="pdp-facts-v1-dot"></span>
+      <span class="pdp-facts-v1-heading">{{drawer_heading}}</span>
+    </div>
+    <button class="pdp-facts-v1-close" data-pdp-facts-v1-close aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="pdp-facts-v1-product">
+    <img src="{{product_image}}" alt="{{product_alt}}" class="pdp-facts-v1-product-img" width="56" height="56">
+    <div>
+      <h3 class="pdp-facts-v1-product-title">{{product_title}}</h3>
+      <p class="pdp-facts-v1-product-subtitle">{{product_subtitle}}</p>
+    </div>
+  </div>
+
+  <div class="pdp-facts-v1-card">
+    <h4 class="pdp-facts-v1-card-heading">{{ingredients_heading}}</h4>
+    <p class="pdp-facts-v1-card-text">{{ingredients_text}}</p>
+    <hr class="pdp-facts-v1-card-divider">
+    <h4 class="pdp-facts-v1-card-heading">{{manufacturer_heading}}</h4>
+    <p class="pdp-facts-v1-card-text">{{manufacturer_text}}</p>
+  </div>
+
+  <div class="pdp-facts-v1-card">
+    <h4 class="pdp-facts-v1-card-heading">{{nolist_heading}}</h4>
+    <div class="pdp-facts-v1-nolist">
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_1}}</div>
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_2}}</div>
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_3}}</div>
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_4}}</div>
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_5}}</div>
+      <div class="pdp-facts-v1-nolist-item"><span class="pdp-facts-v1-nolist-x">&times;</span> {{nolist_6}}</div>
+    </div>
+  </div>
+
+  <button class="pdp-facts-v1-cta" data-pdp-facts-v1-cta>{{cta_text}}</button>
+</aside>
+
+<script>
+  (function () {
+    'use strict';
+
+    var trigger = document.querySelector('[data-pdp-facts-v1-open]');
+    var drawer = document.querySelector('[data-pdp-facts-v1-drawer]');
+    var overlay = document.querySelector('[data-pdp-facts-v1-overlay]');
+    var closeBtn = document.querySelector('[data-pdp-facts-v1-close]');
+    var ctaBtn = document.querySelector('[data-pdp-facts-v1-cta]');
+    if (!drawer || !overlay) return;
+
+    var openClass = 'pdp-facts-v1-open';
+
+    function openDrawer(e) {
+      if (e) e.preventDefault();
+      drawer.classList.add(openClass);
+      drawer.setAttribute('aria-hidden', 'false');
+      overlay.classList.add(openClass);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove(openClass);
+      drawer.setAttribute('aria-hidden', 'true');
+      overlay.classList.remove(openClass);
+      document.body.style.overflow = '';
+    }
+
+    if (trigger) trigger.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (ctaBtn) ctaBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains(openClass)) closeDrawer();
+    });
+  })();
+</script>

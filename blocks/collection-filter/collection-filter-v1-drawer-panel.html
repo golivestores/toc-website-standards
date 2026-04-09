@@ -1,0 +1,435 @@
+<!-- BLOCK: collection-filter-v1-drawer-panel
+     Section: Collection Filter
+     Layout: Fixed left-sliding drawer panel with overlay, collapsible filter groups, checkbox options, and sticky footer with Clear/Apply buttons
+     Tags: clean-warm, interactive
+     Tokens: --color-dark, --color-bg-white, --font-heading, --radius-button
+     Requires: (none)
+     Responsive: 1200px panel width reduces; 768px panel fills 90vw -->
+
+<style>
+/* collection-filter-v1: drawer-panel */
+
+/* --- Trigger button (place in collection toolbar) --- */
+.col-filter-v1-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-button, 50px);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark);
+  background: var(--color-bg-white);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.col-filter-v1-trigger:hover {
+  border-color: var(--color-dark);
+}
+.col-filter-v1-trigger svg {
+  flex-shrink: 0;
+}
+
+/* --- Drawer container --- */
+.col-filter-v1-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  visibility: hidden;
+}
+.col-filter-v1-drawer.open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* --- Overlay --- */
+.col-filter-v1-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.col-filter-v1-drawer.open .col-filter-v1-overlay {
+  opacity: 1;
+}
+
+/* --- Panel --- */
+.col-filter-v1-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  max-width: 90vw;
+  height: 100%;
+  background: var(--color-bg-white);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.1);
+}
+.col-filter-v1-drawer.open .col-filter-v1-panel {
+  transform: translateX(0);
+}
+
+/* --- Header --- */
+.col-filter-v1-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+.col-filter-v1-header h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  color: var(--color-dark);
+}
+.col-filter-v1-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-dark);
+  transition: background 0.2s;
+}
+.col-filter-v1-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* --- Body (scrollable) --- */
+.col-filter-v1-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* --- Filter group --- */
+.col-filter-v1-group {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.col-filter-v1-group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-dark);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.col-filter-v1-group-toggle svg {
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.col-filter-v1-group-toggle.collapsed svg {
+  transform: rotate(-90deg);
+}
+
+/* --- Options list --- */
+.col-filter-v1-options {
+  padding: 0 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.col-filter-v1-options:not(.open) {
+  display: none;
+}
+
+/* --- Checkbox label --- */
+.col-filter-v1-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-dark);
+  transition: opacity 0.2s;
+}
+.col-filter-v1-check:hover {
+  opacity: 0.7;
+}
+.col-filter-v1-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+  position: relative;
+  margin: 0;
+}
+.col-filter-v1-check input[type="checkbox"]:checked {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+}
+.col-filter-v1-check input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-bg-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* --- Footer --- */
+.col-filter-v1-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+.col-filter-v1-clear {
+  flex: 1;
+  padding: 14px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-button, 50px);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-dark);
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.col-filter-v1-clear:hover {
+  border-color: var(--color-dark);
+}
+.col-filter-v1-apply {
+  flex: 1;
+  padding: 14px;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  border: none;
+  border-radius: var(--radius-button, 50px);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.col-filter-v1-apply:hover {
+  opacity: 0.85;
+}
+
+/* --- Active filter count badge --- */
+.col-filter-v1-count {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+.col-filter-v1-count.visible {
+  display: inline-flex;
+}
+
+/* ---- Responsive: 1200px ---- */
+@media (max-width: 1200px) {
+  .col-filter-v1-panel {
+    width: 340px;
+  }
+}
+
+/* ---- Responsive: 768px ---- */
+@media (max-width: 768px) {
+  .col-filter-v1-panel {
+    width: 90vw;
+    max-width: none;
+  }
+  .col-filter-v1-header {
+    padding: 16px 20px;
+  }
+  .col-filter-v1-group-toggle {
+    padding: 16px 20px;
+  }
+  .col-filter-v1-options {
+    padding: 0 20px 16px;
+  }
+  .col-filter-v1-footer {
+    padding: 14px 20px;
+  }
+}
+</style>
+
+<!-- Trigger button: place this in the collection toolbar.
+     Coupled with collection-tabs block via class .col-filter-v1-trigger
+     or via a data-filter-trigger attribute on the toolbar button. -->
+<button class="col-filter-v1-trigger" aria-label="Open filters">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <path d="M2 4h14M5 9h8M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <span>{{filter_trigger_label}}</span>
+  <span class="col-filter-v1-count"></span>
+</button>
+
+<!-- Filter Drawer -->
+<div class="col-filter-v1-drawer">
+  <div class="col-filter-v1-overlay"></div>
+  <div class="col-filter-v1-panel">
+    <div class="col-filter-v1-header">
+      <h3>{{drawer_title}}</h3>
+      <button class="col-filter-v1-close" aria-label="Close filters">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="col-filter-v1-body">
+
+      <!-- Filter Group 1 -->
+      <div class="col-filter-v1-group" data-group="{{group_1_key}}">
+        <button class="col-filter-v1-group-toggle">
+          <span>{{group_1_label}}</span>
+          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="col-filter-v1-options open">
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_1_option_1_value}}"><span>{{group_1_option_1_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_1_option_2_value}}"><span>{{group_1_option_2_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_1_option_3_value}}"><span>{{group_1_option_3_label}}</span></label>
+        </div>
+      </div>
+
+      <!-- Filter Group 2 -->
+      <div class="col-filter-v1-group" data-group="{{group_2_key}}">
+        <button class="col-filter-v1-group-toggle">
+          <span>{{group_2_label}}</span>
+          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="col-filter-v1-options open">
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_2_option_1_value}}"><span>{{group_2_option_1_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_2_option_2_value}}"><span>{{group_2_option_2_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_2_option_3_value}}"><span>{{group_2_option_3_label}}</span></label>
+        </div>
+      </div>
+
+      <!-- Filter Group 3 -->
+      <div class="col-filter-v1-group" data-group="{{group_3_key}}">
+        <button class="col-filter-v1-group-toggle">
+          <span>{{group_3_label}}</span>
+          <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="col-filter-v1-options open">
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_3_option_1_value}}"><span>{{group_3_option_1_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_3_option_2_value}}"><span>{{group_3_option_2_label}}</span></label>
+          <label class="col-filter-v1-check"><input type="checkbox" value="{{group_3_option_3_value}}"><span>{{group_3_option_3_label}}</span></label>
+        </div>
+      </div>
+
+    </div>
+    <div class="col-filter-v1-footer">
+      <button class="col-filter-v1-clear">{{clear_label}}</button>
+      <button class="col-filter-v1-apply">{{apply_label}}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  var drawer = document.querySelector('.col-filter-v1-drawer');
+  if (!drawer) return;
+
+  var trigger = document.querySelector('.col-filter-v1-trigger');
+  var overlay = drawer.querySelector('.col-filter-v1-overlay');
+  var closeBtn = drawer.querySelector('.col-filter-v1-close');
+  var applyBtn = drawer.querySelector('.col-filter-v1-apply');
+  var clearBtn = drawer.querySelector('.col-filter-v1-clear');
+  var countBadge = document.querySelector('.col-filter-v1-count');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function updateCount() {
+    if (!countBadge) return;
+    var checked = drawer.querySelectorAll('input[type="checkbox"]:checked').length;
+    if (checked > 0) {
+      countBadge.textContent = checked;
+      countBadge.classList.add('visible');
+    } else {
+      countBadge.classList.remove('visible');
+    }
+  }
+
+  /* Open */
+  if (trigger) trigger.addEventListener('click', openDrawer);
+
+  /* Close via X, overlay, or Apply */
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  if (applyBtn) applyBtn.addEventListener('click', function() {
+    updateCount();
+    closeDrawer();
+  });
+
+  /* Clear all checkboxes */
+  if (clearBtn) clearBtn.addEventListener('click', function() {
+    var checkboxes = drawer.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(function(cb) { cb.checked = false; });
+    updateCount();
+  });
+
+  /* Escape key */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  /* Group toggle (expand/collapse) */
+  var groupToggles = drawer.querySelectorAll('.col-filter-v1-group-toggle');
+  groupToggles.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var options = btn.nextElementSibling;
+      if (options.classList.contains('open')) {
+        options.classList.remove('open');
+        btn.classList.add('collapsed');
+      } else {
+        options.classList.add('open');
+        btn.classList.remove('collapsed');
+      }
+    });
+  });
+})();
+</script>

@@ -1,0 +1,290 @@
+<!-- BLOCK: nav-v2-two-tier-department
+     Section: Nav
+     Layout: Fixed two-tier header. Top tier: left utility links +
+             centered logo text + right icons (search, currency,
+             account, cart with count badge). Bottom tier: centered
+             horizontal nav links with underline on hover/active.
+     Tags: editorial-bold, sticky, minimal
+     Tokens: --color-bg-white, --color-text-primary, --color-dark,
+             --font-body, --transition-base
+     Requires: (none)
+     Responsive: Two tiers at >1200px, compressed gaps at <=1200px,
+                 single tier with hamburger at <=768px -->
+
+<style>
+/* nav-v2: two-tier-department */
+
+.nav-v2-header {
+  background: var(--color-bg-white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: transform 0.35s ease;
+}
+
+.nav-v2-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.nav-v2-top-left {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+}
+
+.nav-v2-top-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity var(--transition-base);
+}
+
+.nav-v2-top-link:hover {
+  opacity: 0.6;
+}
+
+.nav-v2-top-center {
+  flex: 0 0 auto;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-v2-logo {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.nav-v2-top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.nav-v2-currency {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.nav-v2-icon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity var(--transition-base);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.nav-v2-icon:hover {
+  opacity: 0.6;
+}
+
+.nav-v2-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-v2-cart {
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-v2-cart-count {
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  font-size: 9px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+}
+
+.nav-v2-bottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+}
+
+.nav-v2-nav {
+  display: flex;
+  gap: 36px;
+  padding: 14px 0;
+}
+
+.nav-v2-nav-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: 0.5px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-base);
+  text-decoration: none;
+}
+
+.nav-v2-nav-link:hover,
+.nav-v2-nav-link.nav-v2-active {
+  border-bottom-color: var(--color-text-primary);
+}
+
+.nav-v2-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--color-text-primary);
+}
+
+.nav-v2-hamburger svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ── 1200px ── */
+@media (max-width: 1200px) {
+  .nav-v2-top {
+    padding: 12px 24px;
+  }
+
+  .nav-v2-top-left {
+    gap: 16px;
+  }
+
+  .nav-v2-top-right {
+    gap: 14px;
+  }
+
+  .nav-v2-nav {
+    gap: 24px;
+    padding: 12px 16px;
+  }
+
+  .nav-v2-logo {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+  .nav-v2-top {
+    padding: 12px 16px;
+  }
+
+  .nav-v2-top-left {
+    display: none;
+  }
+
+  .nav-v2-top-center {
+    position: static;
+    transform: none;
+    flex: 1;
+  }
+
+  .nav-v2-logo {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-v2-currency {
+    display: none;
+  }
+
+  .nav-v2-bottom {
+    display: none;
+  }
+
+  .nav-v2-hamburger {
+    display: flex;
+    align-items: center;
+  }
+}
+</style>
+
+<header class="nav-v2-header" id="nav-v2-site-header">
+  <!-- Top tier -->
+  <div class="nav-v2-top">
+    <!-- Mobile hamburger -->
+    <button class="nav-v2-hamburger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="nav-v2-top-left">
+      <a href="{{nav_link_1_url}}" class="nav-v2-top-link">{{nav_link_1_text}}</a>
+      <a href="{{nav_link_2_url}}" class="nav-v2-top-link">{{nav_link_2_text}}</a>
+      <a href="{{nav_link_3_url}}" class="nav-v2-top-link">{{nav_link_3_text}}</a>
+    </div>
+
+    <div class="nav-v2-top-center">
+      <a href="/" class="nav-v2-logo">{{brand_name}}</a>
+    </div>
+
+    <div class="nav-v2-top-right">
+      <a href="{{search_url}}" class="nav-v2-icon" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </a>
+      <span class="nav-v2-currency">🌐 {{currency_label}}</span>
+      <a href="{{account_url}}" class="nav-v2-icon" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <a href="{{cart_url}}" class="nav-v2-icon nav-v2-cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        {{cart_label}}<span class="nav-v2-cart-count">{{cart_count}}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom tier: main nav -->
+  <div class="nav-v2-bottom">
+    <nav class="nav-v2-nav">
+      <a href="{{dept_link_1_url}}" class="nav-v2-nav-link" data-menu="{{dept_link_1_key}}">{{dept_link_1_text}}</a>
+      <a href="{{dept_link_2_url}}" class="nav-v2-nav-link" data-menu="{{dept_link_2_key}}">{{dept_link_2_text}}</a>
+      <a href="{{dept_link_3_url}}" class="nav-v2-nav-link" data-menu="{{dept_link_3_key}}">{{dept_link_3_text}}</a>
+      <a href="{{dept_link_4_url}}" class="nav-v2-nav-link" data-menu="{{dept_link_4_key}}">{{dept_link_4_text}}</a>
+      <a href="{{dept_link_5_url}}" class="nav-v2-nav-link" data-menu="{{dept_link_5_key}}">{{dept_link_5_text}}</a>
+    </nav>
+  </div>
+</header>

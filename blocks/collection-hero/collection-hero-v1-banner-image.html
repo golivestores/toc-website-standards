@@ -1,0 +1,102 @@
+<!-- BLOCK: collection-hero-v1-banner-image
+     Section: Collection Hero
+     Layout: Full-width rounded banner image with left-aligned text overlay (title + description)
+     Tags: clean-warm, minimal
+     Tokens: --color-dark, --font-heading
+     Requires: (none)
+     Responsive: 1200px shrinks title/padding; 768px further reduces sizing and padding -->
+
+<style>
+/* collection-hero-v1: banner-image */
+.col-hero-v1-section {
+  padding: 0 40px;
+}
+
+.col-hero-v1-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.col-hero-v1-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.col-hero-v1-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  padding: 0 60px;
+  z-index: 2;
+}
+
+.col-hero-v1-title {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--color-dark);
+}
+
+.col-hero-v1-title em {
+  font-style: italic;
+}
+
+.col-hero-v1-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.55);
+  max-width: 340px;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .col-hero-v1-title {
+    font-size: 36px;
+  }
+
+  .col-hero-v1-text {
+    padding: 0 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-hero-v1-section {
+    padding: 0 16px;
+  }
+
+  .col-hero-v1-inner {
+    border-radius: 12px;
+  }
+
+  .col-hero-v1-text {
+    padding: 0 24px;
+  }
+
+  .col-hero-v1-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .col-hero-v1-desc {
+    font-size: 13px;
+    max-width: 200px;
+  }
+}
+</style>
+
+<section class="col-hero-v1-section">
+  <div class="col-hero-v1-inner">
+    <img class="col-hero-v1-bg" src="{{collection_hero_image}}" alt="{{collection_hero_image_alt}}">
+    <div class="col-hero-v1-text">
+      <h1 class="col-hero-v1-title"><em>{{collection_title}}</em></h1>
+      <p class="col-hero-v1-desc">{{collection_description}}</p>
+    </div>
+  </div>
+</section>

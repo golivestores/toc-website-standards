@@ -1,0 +1,460 @@
+<!-- BLOCK: products-v3-info-top-slider
+     Section: Products / Shop The Collection
+     Layout: Centered title with border rules. Horizontal scroll-snap
+             track (~5 cards visible). Each card: top info overlay
+             (badge + name + subtitle) over dual hover-swap images,
+             bottom foot with star rating + ATC button. Right arrow
+             button + pagination dots below.
+     Tags: interactive, clean-warm, conversion
+     Tokens: --color-bg-white, --color-text-primary, --color-text-muted,
+             --color-text-secondary, --color-dark, --font-body,
+             --transition-base
+     Requires: star-rating
+     Responsive: ~3 cards at <=1200px, ~2.3 cards at <=768px -->
+
+<style>
+/* products-v3: info-top-slider */
+
+.products-v3-section {
+  padding: 48px 0 calc(40px + 1rem);
+  background: var(--color-bg-white);
+  border-top: 1px solid var(--color-text-primary);
+  border-bottom: 1px solid var(--color-text-primary);
+}
+
+.products-v3-title {
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-primary);
+  margin: 0 0 32px;
+}
+
+.products-v3-viewport {
+  position: relative;
+}
+
+.products-v3-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 40px;
+  scrollbar-width: none;
+}
+
+.products-v3-track::-webkit-scrollbar {
+  display: none;
+}
+
+.products-v3-card {
+  flex: 0 0 calc((100vw - 112px) / 5.2);
+  min-width: 220px;
+  min-height: calc(520px + 6rem);
+  scroll-snap-align: start;
+  border: 1px solid rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.products-v3-info {
+  padding: 16px 18px 10px;
+  position: relative;
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+.products-v3-card:hover .products-v3-info {
+  background: transparent;
+}
+
+.products-v3-badge {
+  display: inline-block;
+  background: rgba(0,0,0,0.5);
+  color: var(--color-bg-white);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  transition: background 0.4s ease;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.products-v3-card:hover .products-v3-badge {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.products-v3-name {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+  margin-bottom: 2px;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.products-v3-card:hover .products-v3-name {
+  color: var(--color-bg-white);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.products-v3-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  transition: color 0.4s ease;
+}
+
+.products-v3-card:hover .products-v3-sub {
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.products-v3-img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.products-v3-img-1,
+.products-v3-img-2 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease;
+}
+
+.products-v3-img-1 {
+  display: block;
+}
+
+.products-v3-img-2 {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.products-v3-card:hover .products-v3-img-1 {
+  opacity: 0;
+}
+
+.products-v3-card:hover .products-v3-img-2 {
+  opacity: 1;
+}
+
+.products-v3-foot {
+  border-top: 1px solid rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+
+.products-v3-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+}
+
+.products-v3-section .star-rating {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.products-v3-score {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.products-v3-atc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.products-v3-atc:hover {
+  background: var(--color-text-secondary);
+}
+
+.products-v3-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.92);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: border-color 0.3s ease;
+}
+
+.products-v3-arrow:hover {
+  border-color: var(--color-text-primary);
+}
+
+.products-v3-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-text-primary);
+  fill: none;
+  stroke-width: 2;
+}
+
+.products-v3-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0 0;
+}
+
+.products-v3-dot {
+  width: 40px;
+  height: 3px;
+  border: none;
+  background: rgba(0,0,0,0.12);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s;
+}
+
+.products-v3-dot.is-active {
+  background: var(--color-text-primary);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+  .products-v3-card {
+    flex: 0 0 calc((100vw - 80px) / 3.2);
+  }
+}
+
+@media (max-width: 768px) {
+  .products-v3-section {
+    padding: 32px 0 calc(32px + 1rem);
+  }
+
+  .products-v3-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .products-v3-track {
+    padding: 0 24px;
+  }
+
+  .products-v3-card {
+    flex: 0 0 calc((100vw - 64px) / 2.3);
+    min-height: calc(420px + 4rem);
+  }
+
+  .products-v3-arrow {
+    width: 40px;
+    height: 40px;
+    right: 8px;
+  }
+}
+</style>
+
+<section class="products-v3-section">
+  <h2 class="products-v3-title">{{title}}</h2>
+
+  <div class="products-v3-viewport">
+    <div class="products-v3-track" data-products-v3-track>
+
+      <!-- Card 1 -->
+      <div class="products-v3-card">
+        <div class="products-v3-info">
+          <span class="products-v3-badge">{{product_1_badge}}</span>
+          <h3 class="products-v3-name">{{product_1_title}}</h3>
+          <p class="products-v3-sub">{{product_1_subtitle}}</p>
+        </div>
+        <div class="products-v3-img">
+          <img class="products-v3-img-1" src="{{product_1_image}}" alt="{{product_1_alt}}">
+          <img class="products-v3-img-2" src="{{product_1_image_hover}}" alt="{{product_1_alt}}">
+        </div>
+        <div class="products-v3-foot">
+          <div class="products-v3-rating">
+            <span class="star-rating">{{product_1_stars}}</span>
+            <span class="products-v3-score">{{product_1_rating}}</span>
+          </div>
+          <button class="products-v3-atc">{{add_to_cart_text}} — {{product_1_price}}</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="products-v3-card">
+        <div class="products-v3-info">
+          <span class="products-v3-badge">{{product_2_badge}}</span>
+          <h3 class="products-v3-name">{{product_2_title}}</h3>
+          <p class="products-v3-sub">{{product_2_subtitle}}</p>
+        </div>
+        <div class="products-v3-img">
+          <img class="products-v3-img-1" src="{{product_2_image}}" alt="{{product_2_alt}}">
+          <img class="products-v3-img-2" src="{{product_2_image_hover}}" alt="{{product_2_alt}}">
+        </div>
+        <div class="products-v3-foot">
+          <div class="products-v3-rating">
+            <span class="star-rating">{{product_2_stars}}</span>
+            <span class="products-v3-score">{{product_2_rating}}</span>
+          </div>
+          <button class="products-v3-atc">{{add_to_cart_text}} — {{product_2_price}}</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="products-v3-card">
+        <div class="products-v3-info">
+          <span class="products-v3-badge">{{product_3_badge}}</span>
+          <h3 class="products-v3-name">{{product_3_title}}</h3>
+          <p class="products-v3-sub">{{product_3_subtitle}}</p>
+        </div>
+        <div class="products-v3-img">
+          <img class="products-v3-img-1" src="{{product_3_image}}" alt="{{product_3_alt}}">
+          <img class="products-v3-img-2" src="{{product_3_image_hover}}" alt="{{product_3_alt}}">
+        </div>
+        <div class="products-v3-foot">
+          <div class="products-v3-rating">
+            <span class="star-rating">{{product_3_stars}}</span>
+            <span class="products-v3-score">{{product_3_rating}}</span>
+          </div>
+          <button class="products-v3-atc">{{add_to_cart_text}} — {{product_3_price}}</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="products-v3-card">
+        <div class="products-v3-info">
+          <span class="products-v3-badge">{{product_4_badge}}</span>
+          <h3 class="products-v3-name">{{product_4_title}}</h3>
+          <p class="products-v3-sub">{{product_4_subtitle}}</p>
+        </div>
+        <div class="products-v3-img">
+          <img class="products-v3-img-1" src="{{product_4_image}}" alt="{{product_4_alt}}">
+          <img class="products-v3-img-2" src="{{product_4_image_hover}}" alt="{{product_4_alt}}">
+        </div>
+        <div class="products-v3-foot">
+          <div class="products-v3-rating">
+            <span class="star-rating">{{product_4_stars}}</span>
+            <span class="products-v3-score">{{product_4_rating}}</span>
+          </div>
+          <button class="products-v3-atc">{{add_to_cart_text}} — {{product_4_price}}</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="products-v3-card">
+        <div class="products-v3-info">
+          <span class="products-v3-badge">{{product_5_badge}}</span>
+          <h3 class="products-v3-name">{{product_5_title}}</h3>
+          <p class="products-v3-sub">{{product_5_subtitle}}</p>
+        </div>
+        <div class="products-v3-img">
+          <img class="products-v3-img-1" src="{{product_5_image}}" alt="{{product_5_alt}}">
+          <img class="products-v3-img-2" src="{{product_5_image_hover}}" alt="{{product_5_alt}}">
+        </div>
+        <div class="products-v3-foot">
+          <div class="products-v3-rating">
+            <span class="star-rating">{{product_5_stars}}</span>
+            <span class="products-v3-score">{{product_5_rating}}</span>
+          </div>
+          <button class="products-v3-atc">{{add_to_cart_text}} — {{product_5_price}}</button>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="products-v3-arrow" data-products-v3-arrow aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+    </button>
+  </div>
+
+  <div class="products-v3-dots" data-products-v3-dots>
+    <button class="products-v3-dot is-active" aria-label="Page 1"></button>
+    <button class="products-v3-dot" aria-label="Page 2"></button>
+    <button class="products-v3-dot" aria-label="Page 3"></button>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var track = document.querySelector('[data-products-v3-track]');
+  var arrow = document.querySelector('[data-products-v3-arrow]');
+  var dotsWrap = document.querySelector('[data-products-v3-dots]');
+  if (!track || !arrow || !dotsWrap) return;
+
+  var dots = dotsWrap.querySelectorAll('.products-v3-dot');
+  var cardCount = track.children.length;
+
+  function getScrollPage() {
+    var scrollLeft = track.scrollLeft;
+    var maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 0) return 0;
+    var ratio = scrollLeft / maxScroll;
+    return Math.round(ratio * (dots.length - 1));
+  }
+
+  function syncDots() {
+    var page = getScrollPage();
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('is-active', i === page);
+    }
+  }
+
+  arrow.addEventListener('click', function() {
+    var card = track.querySelector('.products-v3-card');
+    if (!card) return;
+    var scrollAmount = card.offsetWidth + 16;
+    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', syncDots);
+
+  for (var d = 0; d < dots.length; d++) {
+    (function(idx) {
+      dots[idx].addEventListener('click', function() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        var target = (maxScroll / (dots.length - 1)) * idx;
+        track.scrollTo({ left: target, behavior: 'smooth' });
+      });
+    })(d);
+  }
+})();
+</script>

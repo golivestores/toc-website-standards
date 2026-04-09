@@ -1,0 +1,444 @@
+<!-- BLOCK: reviews-v3-video-cards-interactive
+     Section: Reviews / Testimonials
+     Layout: Left caption column + horizontal scrolling video card grid
+     Tags: dark-premium, interactive
+     Tokens: --color-dark, --color-dark-lighter, --color-bg-neutral,
+             --font-heading, --font-body, --transition-base
+     Requires: (none)
+     Responsive: 1200px (reduce card width, caption width),
+                 768px (stack caption above grid, reduce padding) -->
+
+<style>
+  .reviews-v3 {
+    background: var(--color-bg-neutral);
+    color: var(--color-dark);
+    padding: 100px 0 80px;
+  }
+  .reviews-v3-inner {
+    max-width: 100%;
+    padding: 0 5rem;
+  }
+  .reviews-v3-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.2vw, 3.25rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    max-width: 45%;
+  }
+  .reviews-v3-body {
+    display: flex;
+    gap: 1.875rem;
+    align-items: flex-start;
+  }
+  .reviews-v3-caption-col {
+    flex: 0 0 auto;
+    max-width: 280px;
+    min-width: 200px;
+    padding-top: 0.5rem;
+  }
+  .reviews-v3-caption {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--color-dark);
+  }
+  .reviews-v3-grid {
+    flex: 1;
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+  }
+  .reviews-v3-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .reviews-v3-card {
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+  }
+  .reviews-v3-card-inner {
+    border: 1px solid var(--color-dark);
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .reviews-v3-video-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 250 / 360;
+    background: var(--color-dark-lighter);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.9375rem;
+    border-bottom: 1px solid var(--color-dark);
+  }
+  .reviews-v3-video-wrap video,
+  .reviews-v3-video-wrap img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .reviews-v3-video-wrap img {
+    transition: opacity 0.3s;
+    z-index: 1;
+  }
+  .reviews-v3-video-wrap.is-playing img {
+    opacity: 0;
+  }
+  .reviews-v3-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    pointer-events: none;
+  }
+  .reviews-v3-overlay-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .reviews-v3-tag {
+    font-family: var(--font-heading);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-bg-neutral);
+    background: transparent;
+    padding: 0.1875rem 0.4375rem;
+  }
+  .reviews-v3-controls {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .reviews-v3-controls button {
+    pointer-events: auto;
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-bg-neutral);
+    background: transparent;
+    color: var(--color-bg-neutral);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-base);
+  }
+  .reviews-v3-controls button:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  .reviews-v3-overlay-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .reviews-v3-product-name {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-bg-neutral);
+  }
+  .reviews-v3-shop-btn {
+    pointer-events: auto;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    background: var(--color-bg-neutral);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+  }
+  .reviews-v3-shop-btn:hover {
+    opacity: 0.85;
+  }
+  .reviews-v3-quote {
+    padding: 1rem 0.9375rem 1.25rem;
+    background: var(--color-bg-neutral);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .reviews-v3-quote-text {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
+    color: var(--color-dark);
+    flex: 1;
+  }
+  .reviews-v3-quote-name {
+    font-family: var(--font-heading);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 1200px) {
+    .reviews-v3-title {
+      max-width: 60%;
+    }
+    .reviews-v3-card {
+      flex: 0 0 220px;
+    }
+    .reviews-v3-caption-col {
+      max-width: 240px;
+      min-width: 180px;
+    }
+    .reviews-v3-inner {
+      padding: 0 3rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reviews-v3 {
+      padding: 50px 0 40px;
+    }
+    .reviews-v3-inner {
+      padding: 0 1.5rem;
+    }
+    .reviews-v3-title {
+      max-width: 100%;
+    }
+    .reviews-v3-body {
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .reviews-v3-caption-col {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .reviews-v3-card {
+      flex: 0 0 220px;
+    }
+  }
+</style>
+
+<section class="reviews-v3 reveal">
+  <div class="reviews-v3-inner">
+    <h2 class="reviews-v3-title">{{section_title}}</h2>
+    <div class="reviews-v3-body">
+      <div class="reviews-v3-caption-col">
+        <p class="reviews-v3-caption">{{section_caption}}</p>
+      </div>
+      <div class="reviews-v3-grid">
+
+        <!-- Card 1 -->
+        <div class="reviews-v3-card">
+          <div class="reviews-v3-card-inner">
+            <div class="reviews-v3-video-wrap" data-video-src="{{card_1_video_src}}">
+              <img src="{{card_1_poster_src}}" alt="{{card_1_poster_alt}}" loading="lazy">
+              <div class="reviews-v3-overlay">
+                <div class="reviews-v3-overlay-top">
+                  <span class="reviews-v3-tag">{{card_1_tag}}</span>
+                  <div class="reviews-v3-controls">
+                    <button class="reviews-v3-play-btn" aria-label="Play">&#9654;</button>
+                    <button class="reviews-v3-mute-btn" aria-label="Mute">&#128263;</button>
+                  </div>
+                </div>
+                <div class="reviews-v3-overlay-bottom">
+                  <span class="reviews-v3-product-name">{{card_1_product_name}}</span>
+                  <a href="{{card_1_shop_url}}" class="reviews-v3-shop-btn">{{card_1_shop_label}}</a>
+                </div>
+              </div>
+            </div>
+            <div class="reviews-v3-quote">
+              <p class="reviews-v3-quote-text">"{{card_1_quote}}"</p>
+              <p class="reviews-v3-quote-name">{{card_1_reviewer}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reviews-v3-card">
+          <div class="reviews-v3-card-inner">
+            <div class="reviews-v3-video-wrap" data-video-src="{{card_2_video_src}}">
+              <img src="{{card_2_poster_src}}" alt="{{card_2_poster_alt}}" loading="lazy">
+              <div class="reviews-v3-overlay">
+                <div class="reviews-v3-overlay-top">
+                  <span class="reviews-v3-tag">{{card_2_tag}}</span>
+                  <div class="reviews-v3-controls">
+                    <button class="reviews-v3-play-btn" aria-label="Play">&#9654;</button>
+                    <button class="reviews-v3-mute-btn" aria-label="Mute">&#128263;</button>
+                  </div>
+                </div>
+                <div class="reviews-v3-overlay-bottom">
+                  <span class="reviews-v3-product-name">{{card_2_product_name}}</span>
+                  <a href="{{card_2_shop_url}}" class="reviews-v3-shop-btn">{{card_2_shop_label}}</a>
+                </div>
+              </div>
+            </div>
+            <div class="reviews-v3-quote">
+              <p class="reviews-v3-quote-text">"{{card_2_quote}}"</p>
+              <p class="reviews-v3-quote-name">{{card_2_reviewer}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reviews-v3-card">
+          <div class="reviews-v3-card-inner">
+            <div class="reviews-v3-video-wrap" data-video-src="{{card_3_video_src}}">
+              <img src="{{card_3_poster_src}}" alt="{{card_3_poster_alt}}" loading="lazy">
+              <div class="reviews-v3-overlay">
+                <div class="reviews-v3-overlay-top">
+                  <span class="reviews-v3-tag">{{card_3_tag}}</span>
+                  <div class="reviews-v3-controls">
+                    <button class="reviews-v3-play-btn" aria-label="Play">&#9654;</button>
+                    <button class="reviews-v3-mute-btn" aria-label="Mute">&#128263;</button>
+                  </div>
+                </div>
+                <div class="reviews-v3-overlay-bottom">
+                  <span class="reviews-v3-product-name">{{card_3_product_name}}</span>
+                  <a href="{{card_3_shop_url}}" class="reviews-v3-shop-btn">{{card_3_shop_label}}</a>
+                </div>
+              </div>
+            </div>
+            <div class="reviews-v3-quote">
+              <p class="reviews-v3-quote-text">"{{card_3_quote}}"</p>
+              <p class="reviews-v3-quote-name">{{card_3_reviewer}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="reviews-v3-card">
+          <div class="reviews-v3-card-inner">
+            <div class="reviews-v3-video-wrap" data-video-src="{{card_4_video_src}}">
+              <img src="{{card_4_poster_src}}" alt="{{card_4_poster_alt}}" loading="lazy">
+              <div class="reviews-v3-overlay">
+                <div class="reviews-v3-overlay-top">
+                  <span class="reviews-v3-tag">{{card_4_tag}}</span>
+                  <div class="reviews-v3-controls">
+                    <button class="reviews-v3-play-btn" aria-label="Play">&#9654;</button>
+                    <button class="reviews-v3-mute-btn" aria-label="Mute">&#128263;</button>
+                  </div>
+                </div>
+                <div class="reviews-v3-overlay-bottom">
+                  <span class="reviews-v3-product-name">{{card_4_product_name}}</span>
+                  <a href="{{card_4_shop_url}}" class="reviews-v3-shop-btn">{{card_4_shop_label}}</a>
+                </div>
+              </div>
+            </div>
+            <div class="reviews-v3-quote">
+              <p class="reviews-v3-quote-text">"{{card_4_quote}}"</p>
+              <p class="reviews-v3-quote-name">{{card_4_reviewer}}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+
+    var section = document.querySelector('.reviews-v3');
+    if (!section) return;
+
+    var wraps = section.querySelectorAll('.reviews-v3-video-wrap');
+
+    wraps.forEach(function(wrap) {
+      var videoSrc = wrap.getAttribute('data-video-src');
+      var poster = wrap.querySelector('img');
+      var playBtn = wrap.querySelector('.reviews-v3-play-btn');
+      var muteBtn = wrap.querySelector('.reviews-v3-mute-btn');
+      var video = null;
+      var isPlaying = false;
+      var isMuted = true;
+
+      function ensureVideo() {
+        if (video) return video;
+        if (!videoSrc) return null;
+        video = document.createElement('video');
+        video.src = videoSrc;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.preload = 'metadata';
+        wrap.insertBefore(video, wrap.firstChild);
+        return video;
+      }
+
+      function togglePlay(e) {
+        e.stopPropagation();
+        var v = ensureVideo();
+        if (!v) return;
+        if (isPlaying) {
+          v.pause();
+          wrap.classList.remove('is-playing');
+          playBtn.innerHTML = '&#9654;';
+          isPlaying = false;
+        } else {
+          pauseAllOthers(wrap);
+          v.play();
+          wrap.classList.add('is-playing');
+          playBtn.innerHTML = '&#9646;&#9646;';
+          isPlaying = true;
+        }
+      }
+
+      function toggleMute(e) {
+        e.stopPropagation();
+        var v = ensureVideo();
+        if (!v) return;
+        isMuted = !isMuted;
+        v.muted = isMuted;
+        muteBtn.innerHTML = isMuted ? '&#128263;' : '&#128266;';
+      }
+
+      if (playBtn) playBtn.addEventListener('click', togglePlay);
+      if (muteBtn) muteBtn.addEventListener('click', toggleMute);
+
+      wrap.addEventListener('click', function() {
+        var fakeEvent = { stopPropagation: function() {} };
+        togglePlay(fakeEvent);
+      });
+    });
+
+    function pauseAllOthers(currentWrap) {
+      wraps.forEach(function(w) {
+        if (w === currentWrap) return;
+        var v = w.querySelector('video');
+        if (v && !v.paused) {
+          v.pause();
+          w.classList.remove('is-playing');
+          var pb = w.querySelector('.reviews-v3-play-btn');
+          if (pb) pb.innerHTML = '&#9654;';
+        }
+      });
+    }
+  })();
+</script>

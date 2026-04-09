@@ -1,0 +1,111 @@
+<!-- BLOCK: announcement-v2-marquee-scroll
+     Section: Announcement / Marquee
+     Layout: Full-width bar with infinite horizontal scrolling text.
+             Duplicate track for seamless CSS-only loop.
+     Tags: dark-premium, animated, trust-signal
+     Tokens: --color-dark, --color-bg-white, --font-body
+     Requires: marquee-track
+     Responsive: Font size reduced at <=1200px, further reduced at <=768px -->
+
+<style>
+/* announcement-v2: marquee-scroll */
+
+.announcement-v2-bar {
+  z-index: 2;
+  background-color: var(--color-dark);
+  color: var(--color-bg-white);
+  width: 100%;
+  height: 1.6rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+}
+
+.announcement-v2-bar .marquee-track {
+  --marquee-duration: 35s;
+  align-items: center;
+}
+
+.announcement-v2-item {
+  flex: 0 0 auto;
+  align-items: center;
+  padding-right: 5em;
+  display: flex;
+}
+
+.announcement-v2-text {
+  font-family: var(--font-body);
+  color: var(--color-bg-white);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0;
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+@media (max-width: 1200px) {
+  .announcement-v2-text {
+    font-size: 0.65em;
+    letter-spacing: 0.15em;
+  }
+
+  .announcement-v2-item {
+    padding-right: 4em;
+  }
+}
+
+@media (max-width: 768px) {
+  .announcement-v2-bar {
+    height: 1.4rem;
+  }
+
+  .announcement-v2-text {
+    font-size: 0.6em;
+    letter-spacing: 0.1em;
+  }
+
+  .announcement-v2-item {
+    padding-right: 3em;
+  }
+}
+</style>
+
+<div class="announcement-v2-bar" data-load-marquee>
+  <div class="marquee-track">
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_1_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_2_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_3_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_4_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_5_text}}</p>
+    </div>
+  </div>
+  <!-- Duplicate track for seamless loop -->
+  <div class="marquee-track" aria-hidden="true">
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_1_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_2_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_3_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_4_text}}</p>
+    </div>
+    <div class="announcement-v2-item">
+      <p class="announcement-v2-text">{{marquee_5_text}}</p>
+    </div>
+  </div>
+</div>

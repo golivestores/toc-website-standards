@@ -1,0 +1,567 @@
+<!-- BLOCK: category-v2-split-collection-showcase
+     Section: Category / Collection Showcase
+     Layout: 2-column split grid (66% left, 34% right). Left has header row
+             (eyebrow + title + CTA button) and 3-card product carousel with
+             arrows. Right has full-height hero image. Collapses to single
+             column at 1200px, 2-card layout at 768px.
+     Tags: split-layout, interactive, conversion
+     Tokens: --color-bg-neutral, --color-text-primary, --color-text-secondary,
+             --color-text-muted, --color-bg-white, --color-dark, --font-heading,
+             --font-body, --shadow-sm, --shadow-md, --transition-base,
+             --color-sale, --color-badge-bg, --color-badge-text, --radius-card,
+             --radius-button
+     Requires: (none)
+     Responsive: hero hides at <=1200px single-col; 2-card + stacked header at <=768px -->
+
+<style>
+/* category-v2: split-collection-showcase */
+
+.category-v2-section {
+  background: var(--color-bg-neutral);
+}
+
+.category-v2-layout {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+}
+
+.category-v2-main {
+  padding: 50px 30px 55px 50px;
+}
+
+.category-v2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+.category-v2-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.category-v2-title {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.category-v2-view-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+  transition: background var(--transition-base);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.category-v2-view-btn:hover {
+  background: var(--color-text-primary);
+}
+
+.category-v2-carousel-wrap {
+  position: relative;
+}
+
+.category-v2-viewport {
+  overflow: hidden;
+}
+
+.category-v2-track {
+  display: flex;
+  gap: 18px;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-v2-arrow {
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  border: 1px solid rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-base);
+  color: var(--color-text-secondary);
+  padding: 0;
+}
+
+.category-v2-arrow:hover {
+  border-color: rgba(0,0,0,0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-v2-arrow.category-v2-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.category-v2-arrow-prev {
+  left: -21px;
+}
+
+.category-v2-arrow-next {
+  right: -21px;
+}
+
+.category-v2-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  border: 1px solid rgba(0,0,0,0.12);
+  background: var(--color-bg-white);
+  cursor: pointer;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.category-v2-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.category-v2-image-area {
+  position: relative;
+  padding-top: 105%;
+  overflow: hidden;
+}
+
+.category-v2-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.category-v2-img.category-v2-img-active {
+  opacity: 1;
+}
+
+.category-v2-badges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.category-v2-badge-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-badge-text);
+  background: var(--color-badge-bg);
+  line-height: 1;
+}
+
+.category-v2-quick-view {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s, transform 0.25s;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-secondary);
+  padding: 0;
+}
+
+.category-v2-card:hover .category-v2-quick-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.category-v2-add-to-cart {
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  padding: 13px 0;
+  background: var(--color-dark);
+  color: var(--color-bg-white);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 5;
+  border: none;
+  border-radius: var(--radius-button);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s, background var(--transition-base);
+}
+
+.category-v2-card:hover .category-v2-add-to-cart {
+  transform: translateY(-14px);
+  opacity: 1;
+}
+
+.category-v2-add-to-cart:hover {
+  background: var(--color-text-primary);
+}
+
+.category-v2-info {
+  padding: 14px 14px 18px;
+  text-align: center;
+}
+
+.category-v2-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  line-height: 1.5;
+  min-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.category-v2-name-variant {
+  color: var(--color-text-muted);
+  font-weight: 300;
+  font-size: 12px;
+}
+
+.category-v2-pricing {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.category-v2-price-original {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  margin-right: 8px;
+  font-size: 13px;
+}
+
+.category-v2-price-sale {
+  color: var(--color-sale);
+  font-weight: 500;
+}
+
+.category-v2-price-current {
+  color: var(--color-text-primary);
+  font-weight: 400;
+}
+
+.category-v2-swatches {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 22px;
+}
+
+.category-v2-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  padding: 0;
+  outline: none;
+  position: relative;
+}
+
+.category-v2-swatch::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.category-v2-swatch:hover {
+  transform: scale(1.2);
+}
+
+.category-v2-swatch.category-v2-swatch-active {
+  border-color: var(--color-text-muted);
+}
+
+.category-v2-swatch-more {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-left: 2px;
+}
+
+.category-v2-hero-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.category-v2-hero-inner {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 1200px ── */
+@media (max-width: 1200px) {
+  .category-v2-layout {
+    grid-template-columns: 1fr;
+  }
+  .category-v2-hero-img {
+    display: none;
+  }
+  .category-v2-main {
+    padding: 40px 30px;
+  }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+  .category-v2-main {
+    padding: 30px 20px;
+  }
+  .category-v2-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .category-v2-title {
+    font-size: 26px;
+  }
+  .category-v2-card {
+    flex: 0 0 calc((100% - 12px) / 2);
+  }
+  .category-v2-arrow {
+    width: 34px;
+    height: 34px;
+  }
+  .category-v2-arrow-prev {
+    left: -10px;
+  }
+  .category-v2-arrow-next {
+    right: -10px;
+  }
+}
+</style>
+
+<section class="category-v2-section">
+  <div class="category-v2-layout">
+    <!-- Left: Product carousel area -->
+    <div class="category-v2-main">
+      <div class="category-v2-header">
+        <div class="category-v2-header-text">
+          <span class="category-v2-label">{{category_v2_label}}</span>
+          <h2 class="category-v2-title">{{category_v2_title}}</h2>
+        </div>
+        <a href="{{category_v2_cta_url}}" class="category-v2-view-btn">{{category_v2_cta_text}}</a>
+      </div>
+      <div class="category-v2-carousel-wrap">
+        <button class="category-v2-arrow category-v2-arrow-prev category-v2-disabled" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="category-v2-viewport">
+          <div class="category-v2-track">
+
+            <!-- Product 1 -->
+            <div class="category-v2-card">
+              <div class="category-v2-image-area">
+                <img class="category-v2-img category-v2-img-active" src="{{product_1_image}}" alt="{{product_1_alt}}">
+                <div class="category-v2-badges">
+                  <span></span>
+                  <div>
+                    <span class="category-v2-badge-tag">{{product_1_badge}}</span>
+                  </div>
+                </div>
+                <button class="category-v2-quick-view" aria-label="Quick view">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="category-v2-add-to-cart">{{add_to_cart_text}}</button>
+              </div>
+              <div class="category-v2-info">
+                <div class="category-v2-name">
+                  <span class="category-v2-name-base">{{product_1_name}}</span>
+                  <span class="category-v2-name-variant">{{product_1_variant}}</span>
+                </div>
+                <div class="category-v2-pricing">
+                  <span class="category-v2-price-original">{{product_1_compare_price}}</span>
+                  <span class="category-v2-price-sale">{{product_1_price}}</span>
+                </div>
+                <div class="category-v2-swatches">
+                  <button class="category-v2-swatch category-v2-swatch-active" style="background:{{product_1_swatch_1}}" aria-label="Color 1"></button>
+                  <button class="category-v2-swatch" style="background:{{product_1_swatch_2}}" aria-label="Color 2"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="category-v2-card">
+              <div class="category-v2-image-area">
+                <img class="category-v2-img category-v2-img-active" src="{{product_2_image}}" alt="{{product_2_alt}}">
+                <div class="category-v2-badges">
+                  <span></span>
+                  <div>
+                    <span class="category-v2-badge-tag">{{product_2_badge}}</span>
+                  </div>
+                </div>
+                <button class="category-v2-quick-view" aria-label="Quick view">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="category-v2-add-to-cart">{{add_to_cart_text}}</button>
+              </div>
+              <div class="category-v2-info">
+                <div class="category-v2-name">
+                  <span class="category-v2-name-base">{{product_2_name}}</span>
+                  <span class="category-v2-name-variant">{{product_2_variant}}</span>
+                </div>
+                <div class="category-v2-pricing">
+                  <span class="category-v2-price-current">{{product_2_price}}</span>
+                </div>
+                <div class="category-v2-swatches">
+                  <button class="category-v2-swatch category-v2-swatch-active" style="background:{{product_2_swatch_1}}" aria-label="Color 1"></button>
+                  <button class="category-v2-swatch" style="background:{{product_2_swatch_2}}" aria-label="Color 2"></button>
+                  <span class="category-v2-swatch-more">+2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="category-v2-card">
+              <div class="category-v2-image-area">
+                <img class="category-v2-img category-v2-img-active" src="{{product_3_image}}" alt="{{product_3_alt}}">
+                <div class="category-v2-badges">
+                  <span></span>
+                  <div>
+                    <span class="category-v2-badge-tag">{{product_3_badge}}</span>
+                  </div>
+                </div>
+                <button class="category-v2-quick-view" aria-label="Quick view">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="category-v2-add-to-cart">{{add_to_cart_text}}</button>
+              </div>
+              <div class="category-v2-info">
+                <div class="category-v2-name">
+                  <span class="category-v2-name-base">{{product_3_name}}</span>
+                  <span class="category-v2-name-variant">{{product_3_variant}}</span>
+                </div>
+                <div class="category-v2-pricing">
+                  <span class="category-v2-price-original">{{product_3_compare_price}}</span>
+                  <span class="category-v2-price-sale">{{product_3_price}}</span>
+                </div>
+                <div class="category-v2-swatches">
+                  <button class="category-v2-swatch category-v2-swatch-active" style="background:{{product_3_swatch_1}}" aria-label="Color 1"></button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <button class="category-v2-arrow category-v2-arrow-next" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Hero image -->
+    <div class="category-v2-hero-img">
+      <img class="category-v2-hero-inner" src="{{category_v2_hero_image}}" alt="{{category_v2_hero_alt}}">
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var wrap = document.querySelector('.category-v2-carousel-wrap');
+  if (!wrap) return;
+
+  var track = wrap.querySelector('.category-v2-track');
+  var prevBtn = wrap.querySelector('.category-v2-arrow-prev');
+  var nextBtn = wrap.querySelector('.category-v2-arrow-next');
+  var cards = wrap.querySelectorAll('.category-v2-card');
+  var offset = 0;
+  var gap = 18;
+
+  function getVisibleCount() {
+    return window.innerWidth <= 768 ? 2 : 3;
+  }
+
+  function getCardWidth() {
+    if (!cards.length) return 0;
+    return cards[0].getBoundingClientRect().width;
+  }
+
+  function maxOffset() {
+    var visible = getVisibleCount();
+    return Math.max(0, cards.length - visible);
+  }
+
+  function update() {
+    var cardW = getCardWidth();
+    track.style.transform = 'translateX(' + (-(cardW + gap) * offset) + 'px)';
+    prevBtn.classList.toggle('category-v2-disabled', offset <= 0);
+    nextBtn.classList.toggle('category-v2-disabled', offset >= maxOffset());
+  }
+
+  prevBtn.addEventListener('click', function() {
+    if (offset > 0) { offset--; update(); }
+  });
+
+  nextBtn.addEventListener('click', function() {
+    if (offset < maxOffset()) { offset++; update(); }
+  });
+
+  window.addEventListener('resize', function() {
+    if (offset > maxOffset()) offset = maxOffset();
+    update();
+  });
+
+  update();
+})();
+</script>
